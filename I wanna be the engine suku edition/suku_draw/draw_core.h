@@ -66,6 +66,13 @@ namespace suku
 			ScaleMode _scaleMode = ScaleMode::Linear
 		);
 		
+		void drawText(
+			const WCHAR* _text,
+			const ComPtr<IDWriteTextFormat>& _format,
+			const D2D1_RECT_F& _destRect,
+			const ComPtr<ID2D1Brush>& _brush
+		);
+
 		ComPtr<ID2D1Bitmap1> createBitmapFromWicBitmap(const ComPtr<IWICBitmap>& _wicBitmap);
 		ComPtr<ID2D1Bitmap1> createBitmap(UINT _width, UINT _height);
 		ComPtr<ID2D1Bitmap1> createLayerBitmap(UINT _width, UINT _height);

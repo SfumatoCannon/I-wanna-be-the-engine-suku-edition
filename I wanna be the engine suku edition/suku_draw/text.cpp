@@ -209,14 +209,8 @@ namespace suku
 		}
 		D2D1_RECT_F textBoxArea = getAreaFromPoint(_x, _y, textAlign_);
 
-		graphics_core::setPaintingTransform(_transform);
-		graphics_core::pD2DContext->DrawTextW(
-			_text.content,
-			static_cast<UINT32>(wcslen(_text.content)),
-			pTextFormat_.Get(),
-			textBoxArea,
-			_brush.getD2DBrush().Get()
-		);
+		graphics_core::setPaintingTransform(_transform);		
+		graphics_core::drawText(_text.content, pTextFormat_, textBoxArea, _brush.getD2DBrush());
 	}
 
 	void TextStyle::paint(String _text, float _x, float _y, float _width, float _height, Transform _transform)const
@@ -234,13 +228,7 @@ namespace suku
 	void TextStyle::paint(String _text, float _x, float _y, float _width, float _height, const Brush& _brush, Transform _transform)const
 	{
 		graphics_core::setPaintingTransform(_transform);
-		graphics_core::pD2DContext->DrawTextW(
-			_text.content,
-			static_cast<UINT32>(wcslen(_text.content)),
-			pTextFormat_.Get(),
-			D2D1::RectF(_x, _y, _x + _width, _y + _height),
-			_brush.getD2DBrush().Get()
-		);
+		graphics_core::drawText(_text.content, pTextFormat_, D2D1::RectF(_x, _y, _x + _width, _y + _height), _brush.getD2DBrush());
 	}
 
 	void TextStyle::paint(String _text, float _x, float _y, TextStyle::Align _align, Transform _transform) const
@@ -267,13 +255,7 @@ namespace suku
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, _align);
 
 		graphics_core::setPaintingTransform(_transform);
-		graphics_core::pD2DContext->DrawTextW(
-			_text.content,
-			static_cast<UINT32>(wcslen(_text.content)),
-			format.Get(),
-			textBoxArea,
-			_brush.getD2DBrush().Get()
-		);
+		graphics_core::drawText(_text.content, format, textBoxArea, _brush.getD2DBrush());
 
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, textAlign_);
 	}
@@ -302,13 +284,7 @@ namespace suku
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, _align);
 
 		graphics_core::setPaintingTransform(_transform);
-		graphics_core::pD2DContext->DrawTextW(
-			_text.content,
-			static_cast<UINT32>(wcslen(_text.content)),
-			format.Get(),
-			D2D1::RectF(_x, _y, _x + _width, _y + _height),
-			_brush.getD2DBrush().Get()
-		);
+		graphics_core::drawText(_text.content, format, D2D1::RectF(_x, _y, _x + _width, _y + _height), _brush.getD2DBrush());
 
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, textAlign_);
 	}
