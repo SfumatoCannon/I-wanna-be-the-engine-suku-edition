@@ -8,8 +8,8 @@ namespace suku
 		float configElementWidth = width_;
 		float configElementHeight = 48;
 		setPaintId(1000);
+		make({ GameLoopConfig::renderFPS, "Render FPS" }, configElementWidth, configElementHeight);
 		make({
-				{ GameLoopConfig::renderFPS, "Render FPS" },
 				{ GameLoopConfig::isVSyncOn, "Vsync", "abcdddffffffffffffffffffffff\nddddddddddddddddddddd"},
 				{ GameLoopConfig::vsyncFrameRate, "Vsync Frame Rate" },
 				{ GameWindowConfig::isFullScreen, "Fullscreen"}

@@ -14,6 +14,7 @@ namespace suku
 	public:
 		UILayoutVertical<T>(real _x, real _y, real _width = 0, real _height = 0, Room* _inRoom = nullptr) : UIElement(_x, _y, _width, _height, _inRoom) { setUpdateId(-1); }
 		void addElement(std::shared_ptr<T> _element);
+		T* make(const T& _element, int _elementWidth, int _elementHeight);
 		void make(std::initializer_list<T> _elements, int _elementWidth, int _elementHeight);
 		void clear();
 

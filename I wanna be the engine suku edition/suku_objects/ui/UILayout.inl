@@ -15,9 +15,33 @@ namespace suku
 
 	template<typename T>
 		requires std::is_base_of_v<UIElement, T>
+	inline T* UILayoutVertical<T>::make(const T& _element, int _elementWidth, int _elementHeight)
+	{
+		if (inRoom_ == nullptr)
+		{
+			ERRORWINDOW("Failed to create sub element because inRoom is NULL");
+			return nullptr;
+		}
+		auto newElement = inRoom_->create<T>(_element);
+		if (newElement == nullptr)
+		{
+			WARNINGWINDOW("Failed to create sub element");
+			return nullptr;
+		}
+		newElement->setPaintId(paintId_);
+		newElement->x = x;
+		newElement->y = y + subElements_.size() * _elementHeight;
+		newElement->setWidth(_elementWidth);
+		newElement->setHeight(_elementHeight);
+		addElement(newElement);
+		return newElement.get();
+	}
+
+	template<typename T>
+		requires std::is_base_of_v<UIElement, T>
 	void UILayoutVertical<T>::make(std::initializer_list<T> _elements, int _elementWidth, int _elementHeight)
 	{
-		clear();
+		int subElementCountBefore = static_cast<int>(subElements_.size());
 		int i = 0;
 		if (inRoom_ == nullptr)
 		{
@@ -34,7 +58,7 @@ namespace suku
 			}
 			newElement->setPaintId(paintId_);
 			newElement->x = x;
-			newElement->y = y + i * _elementHeight;
+			newElement->y = y + (subElementCountBefore + i) * _elementHeight;
 			newElement->setWidth(_elementWidth);
 			newElement->setHeight(_elementHeight);
 			addElement(newElement);
@@ -97,18 +121,18 @@ namespace suku
 	}
 
 	template<typename T>
-		requires std::is_base_of_v<UIElement, T> && std::is_base_of_v<IFocusable, T>
+		requires std::is_base_of_v<UIElement, T>&& std::is_base_of_v<IFocusable, T>
 	void UILayoutVerticalSelectable<T>::focus()
 	{
 		isFocused_ = true;
 		if (this->subElements_.size() == 0)
 			return;
-		
+
 		this->subElements_[selectedElementIndex]->focus();
 	}
 
 	template<typename T>
-		requires std::is_base_of_v<UIElement, T> && std::is_base_of_v<IFocusable, T>
+		requires std::is_base_of_v<UIElement, T>&& std::is_base_of_v<IFocusable, T>
 	inline void UILayoutVerticalSelectable<T>::unfocus()
 	{
 		if (!isFocused())

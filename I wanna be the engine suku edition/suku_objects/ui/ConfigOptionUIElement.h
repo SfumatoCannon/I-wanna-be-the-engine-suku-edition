@@ -14,10 +14,10 @@ namespace suku
 		ConfigOptionUIElement* prev = nullptr;
 		ConfigOptionUIElement* next = nullptr;
 
-		template<typename T> ConfigOptionUIElement(
+		template<suku_config_var_type T> ConfigOptionUIElement(
 			ConfigElement<T>& _bindedConfig, String _label, real _x, real _y, real _width, real _height, String _info = String());
-		template<typename T> ConfigOptionUIElement(ConfigElement<T>& _bindedConfig, String _label) : ConfigOptionUIElement(_bindedConfig, _label, 0, 0, 256, 32) {}
-		template<typename T> ConfigOptionUIElement(ConfigElement<T>& _bindedConfig, String _label, String _info) : ConfigOptionUIElement(_bindedConfig, _label, 0, 0, 256, 32, _info) {}
+		template<suku_config_var_type T> ConfigOptionUIElement(ConfigElement<T>& _bindedConfig, String _label) : ConfigOptionUIElement(_bindedConfig, _label, 0, 0, 256, 32) {}
+		template<suku_config_var_type T> ConfigOptionUIElement(ConfigElement<T>& _bindedConfig, String _label, String _info) : ConfigOptionUIElement(_bindedConfig, _label, 0, 0, 256, 32, _info) {}
 
 		// Implement IFocusable interface
 		virtual void focus() override;
@@ -41,7 +41,7 @@ namespace suku
 		real originalHeight_;
 	};
 
-	template<typename T>
+	template<suku_config_var_type T>
 	inline ConfigOptionUIElement::ConfigOptionUIElement(ConfigElement<T>& _bindedConfig, String _label, real _x, real _y, real _width, real _height, String _info)
 		: UIElement(_x, _y, _width, _height), label_(_label), originalHeight_(_height),
 		labelText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleLeft }), valueText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleRight }), infoText_({ "Consolas", 16, TextStyle::Align::TopLeft }),
