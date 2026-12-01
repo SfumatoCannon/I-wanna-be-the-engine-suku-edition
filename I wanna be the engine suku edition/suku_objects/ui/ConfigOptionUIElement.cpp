@@ -2,22 +2,20 @@
 
 namespace suku
 {
-	void ConfigOptionUIElement::focus()
+	void ConfigOptionUIElement::onFocus()
 	{
-		isFocused_ = true;
 		if (hasInfo_)
 			height_ = originalHeight_ + 8 + infoText_.getContentHeight(getWidth() - 16);
 	}
 
-	void ConfigOptionUIElement::unfocus()
+	void ConfigOptionUIElement::onUnfocus()
 	{
-		isFocused_ = false;
 		height_ = originalHeight_;
 	}
 
 	void ConfigOptionUIElement::onUpdate()
 	{
-		if (!isFocused_)
+		if (!isFocused())
 			return;
 
 		if (input::isKeyDown(VK_LEFT))
@@ -35,7 +33,7 @@ namespace suku
 	void ConfigOptionUIElement::onPaint()
 	{
 		RectangleShape area(getWidth(), getHeight());
-		area.setFill(isFocused_ ? Color(128, 128, 128, 0.5f) : Color(64, 64, 64, 0.5f));
+		area.setFill(isFocused() ? Color(128, 128, 128, 0.5f) : Color(64, 64, 64, 0.5f));
 		area.paint(x, y, getTransform());
 
 		// label text
@@ -48,7 +46,7 @@ namespace suku
 		valueText_.text = pBindedConfig_->getValueString();
 		valueText_.paint(x + 16, y + 8, getWidth() - 32, originalHeight_ - 16);
 
-		if (hasInfo_ && isFocused_)
+		if (hasInfo_ && isFocused())
 		{
 			float height = infoText_.getContentHeight(getWidth() - 16);
 			infoText_.paint(x + 16, y + originalHeight_ + 4, getWidth() - 32, height);

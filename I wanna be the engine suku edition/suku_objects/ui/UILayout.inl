@@ -122,9 +122,8 @@ namespace suku
 
 	template<typename T>
 		requires std::is_base_of_v<UIElement, T>&& std::is_base_of_v<IFocusable, T>
-	void UILayoutVerticalSelectable<T>::focus()
+	void UILayoutVerticalSelectable<T>::onFocus()
 	{
-		isFocused_ = true;
 		if (this->subElements_.size() == 0)
 			return;
 
@@ -133,20 +132,19 @@ namespace suku
 
 	template<typename T>
 		requires std::is_base_of_v<UIElement, T>&& std::is_base_of_v<IFocusable, T>
-	inline void UILayoutVerticalSelectable<T>::unfocus()
+	inline void UILayoutVerticalSelectable<T>::onUnfocus()
 	{
 		if (!isFocused())
 			return;
 
 		this->subElements_[selectedElementIndex]->unfocus();
-		isFocused_ = false;
 	}
 
 	template<typename T>
 		requires std::is_base_of_v<UIElement, T>&& std::is_base_of_v<IFocusable, T>
 	inline void UILayoutVerticalSelectable<T>::onUpdateEnd()
 	{
-		if (isFocused())
+		if (isFocused() && this->subElements_.size() > 0)
 		{
 			if (input::isKeyDown(VK_DOWN))
 			{

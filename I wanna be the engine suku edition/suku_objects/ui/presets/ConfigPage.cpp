@@ -9,7 +9,7 @@ namespace suku
 		float configElementHeight = 48;
 		setDefaultSubElementSize(configElementWidth, configElementHeight);
 
-		make({ GameLoopConfig::renderFPS, "Render FPS" })
+		make({ GameLoopConfig::renderFPS, "Max Render FPS" })
 			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
 
 		make({ GameLoopConfig::isVSyncOn, "Vsync", "abcdddffffffffffffffffffffff\nddddddddddddddddddddd" })
@@ -23,15 +23,15 @@ namespace suku
 		unfocus();
 	}
 
-	void ConfigPage::focus()
+	void ConfigPage::onFocus()
 	{
-		UILayoutVerticalSelectable<ConfigOptionUIElement>::focus();
+		UILayoutVerticalSelectable<ConfigOptionUIElement>::onFocus();
 		setLayoutVisible(true);
 	}
 
-	void ConfigPage::unfocus()
+	void ConfigPage::onUnfocus()
 	{
-		UILayoutVerticalSelectable<ConfigOptionUIElement>::unfocus();
+		UILayoutVerticalSelectable<ConfigOptionUIElement>::onUnfocus();
 		setLayoutVisible(false);
 	}
 

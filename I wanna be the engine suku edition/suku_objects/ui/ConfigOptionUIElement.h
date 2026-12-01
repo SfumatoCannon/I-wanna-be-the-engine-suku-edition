@@ -9,7 +9,7 @@ namespace suku
 {
 	class OptionPool;
 
-	class ConfigOptionUIElement : public UIElement, public IFocusable
+	class ConfigOptionUIElement : public UIElement, public FocusableBase
 	{
 	public:
 		ConfigOptionUIElement* prev = nullptr;
@@ -25,9 +25,8 @@ namespace suku
 		void onValueChanged(std::function<void()> _onValueChanged) { onValueChanged_ = _onValueChanged; }
 
 		// Implement IFocusable interface
-		virtual void focus() override;
-		virtual void unfocus() override;
-		virtual bool isFocused() const override { return isFocused_; }
+		virtual void onFocus() override;
+		virtual void onUnfocus() override;
 
 		virtual void onUpdate() override;
 		virtual void onPaint() override;
@@ -43,7 +42,6 @@ namespace suku
 		bool hasInfo_ = false;
 		String info_;
 		Text infoText_;
-		bool isFocused_ = false;
 		real originalHeight_;
 	};
 

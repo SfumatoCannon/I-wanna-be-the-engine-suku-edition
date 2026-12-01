@@ -42,20 +42,18 @@ namespace suku
 
 	template<typename T>
 		requires std::is_base_of_v<UIElement, T> && std::is_base_of_v<IFocusable, T>
-	class UILayoutVerticalSelectable : public UILayoutVertical<T>, IFocusable
+	class UILayoutVerticalSelectable : public UILayoutVertical<T>, public FocusableBase
 	{
 	public:
 		UILayoutVerticalSelectable<T>(real _x, real _y, real _width = 0, real _height = 0, Room* _inRoom = nullptr) : UILayoutVertical<T>(_x, _y, _width, _height, _inRoom) { this->setUpdateId(1); }
 		int getSelectedElementIndex() const { return selectedElementIndex; }
 
 		// Implement IFocusable interface
-		virtual void focus() override;
-		virtual void unfocus() override;
-		virtual bool isFocused() const override { return isFocused_; }
+		virtual void onFocus() override;
+		virtual void onUnfocus() override;
 
 		virtual void onUpdateEnd() override;
 	private:
-		bool isFocused_ = false;
 		int selectedElementIndex = 0;
 	};
 }

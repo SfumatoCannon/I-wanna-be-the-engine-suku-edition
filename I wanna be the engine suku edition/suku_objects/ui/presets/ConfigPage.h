@@ -12,8 +12,8 @@ namespace suku
 	public:
 		ConfigPage(Room* _inRoom);
 
-		virtual void focus() override;
-		virtual void unfocus() override;
+		virtual void onFocus() override;
+		virtual void onUnfocus() override;
 
 		virtual void onUpdate() override;
 	};

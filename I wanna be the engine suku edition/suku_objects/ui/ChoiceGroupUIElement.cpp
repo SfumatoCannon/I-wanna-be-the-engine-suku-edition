@@ -99,7 +99,7 @@ namespace suku
 
 	void ChoiceGroupUIElement::onUpdate()
 	{
-		if (!isFocused_)
+		if (!isFocused())
 			return;
 		if (selectedIndex_ == UINT_MAX)
 			return;

@@ -7,7 +7,7 @@
 
 namespace suku
 {
-	class ChoiceGroupUIElement : public UIElement, public IFocusableImplBasic
+	class ChoiceGroupUIElement : public UIElement, public FocusableBase
 	{
 	public:
 		ChoiceGroupUIElement(std::vector<String>&& _options, unsigned int _defaultIndex = 0);
