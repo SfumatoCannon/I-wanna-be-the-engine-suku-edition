@@ -8,14 +8,18 @@ namespace suku
 		float configElementWidth = width_;
 		float configElementHeight = 48;
 		setDefaultSubElementSize(configElementWidth, configElementHeight);
-		make({ GameLoopConfig::renderFPS, "Render FPS", std::function<void(int)>([](int) { GeneralGameLoopController::requestRestart(); }) });
-		makeList({
-				{ GameLoopConfig::isVSyncOn, "Vsync", "abcdddffffffffffffffffffffff\nddddddddddddddddddddd" },
-				{ GameLoopConfig::vsyncFrameRate, "Vsync Frame Rate" },
-				{ GameWindowConfig::isFullScreen, "Fullscreen" }
-			}, 
-			configElementWidth, configElementHeight
-		);
+
+		make({ GameLoopConfig::renderFPS, "Render FPS" })
+			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
+
+		make({ GameLoopConfig::isVSyncOn, "Vsync", "abcdddffffffffffffffffffffff\nddddddddddddddddddddd" })
+			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
+
+		make({ GameLoopConfig::vsyncFrameRate, "Vsync Frame Rate" })
+			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
+
+		make({ GameWindowConfig::isFullScreen, "Fullscreen" });
+
 		unfocus();
 	}
 
