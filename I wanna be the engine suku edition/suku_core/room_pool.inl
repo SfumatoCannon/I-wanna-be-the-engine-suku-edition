@@ -22,7 +22,9 @@ namespace suku
 			return it->second.get();
 		}
 		roomPool_[typecode] = std::make_unique<T>();
-		roomPool_[typecode]->name_ = typeid(T).name();
+		std::string name = typeid(T).name();
+		name = name.substr(name.find_last_of(' ') + 1, name.length() - name.find_last_of(' ') - 1);
+		roomPool_[typecode]->name_ = name;
 		roomPool_[typecode]->id_ = typecode(T);
 		return roomPool_[typecode].get();
 	}
