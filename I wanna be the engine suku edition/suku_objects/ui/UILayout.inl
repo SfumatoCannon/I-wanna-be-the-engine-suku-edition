@@ -15,7 +15,7 @@ namespace suku
 
 	template<typename T>
 		requires std::is_base_of_v<UIElement, T>
-	inline T* UILayoutVertical<T>::make(const T& _element, int _elementWidth, int _elementHeight)
+	inline T* UILayoutVertical<T>::make(const T& _element, real _elementWidth, real _elementHeight)
 	{
 		if (inRoom_ == nullptr)
 		{
@@ -39,7 +39,7 @@ namespace suku
 
 	template<typename T>
 		requires std::is_base_of_v<UIElement, T>
-	void UILayoutVertical<T>::make(std::initializer_list<T> _elements, int _elementWidth, int _elementHeight)
+	void UILayoutVertical<T>::makeList(std::initializer_list<T> _elements, real _elementWidth, real _elementHeight)
 	{
 		int subElementCountBefore = static_cast<int>(subElements_.size());
 		int i = 0;

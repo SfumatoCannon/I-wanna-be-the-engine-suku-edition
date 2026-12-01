@@ -63,6 +63,16 @@ namespace suku
 		pThreadRenderLoop_->request_stop();
 	}
 
+	void GameLoopSender::stopAndWait()
+	{
+		pThreadUpdateLoop_->request_stop();
+		pThreadRenderLoop_->request_stop();
+		if (pThreadUpdateLoop_->joinable())
+			pThreadUpdateLoop_->join();
+		if (pThreadRenderLoop_->joinable())
+			pThreadRenderLoop_->join();
+	}
+
 	void GameLoopVsyncSender::start(int _frameRate)
 	{
 		::gameLoopMode = GameLoopMode::Vsync;
@@ -83,9 +93,33 @@ namespace suku
 		pThreadUpdateRenderLoop_->request_stop();
 	}
 
+	void GameLoopVsyncSender::stopAndWait()
+	{
+		pThreadUpdateRenderLoop_->request_stop();
+		if (pThreadUpdateRenderLoop_->joinable())
+			pThreadUpdateRenderLoop_->join();
+	}
+
 	GameLoopMode GeneralGameLoopController::getMode()
 	{
 		return ::gameLoopMode;
+	}
+
+	void GeneralGameLoopController::start()
+	{
+		if (GameLoopConfig::isVSyncOn.value())
+		{
+			GameLoopVsyncSender::getInstance().start(GameLoopConfig::vsyncFrameRate.value());
+		}
+		else
+		{
+			GameLoopSender::getInstance().start();
+		}
+	}
+
+	void GeneralGameLoopController::requestRestart()
+	{
+		PostMessage(GameWindow::hWnd, WM_REFRESH_GAMELOOP, 0, 0);
 	}
 
 	void GeneralGameLoopController::stop()
@@ -97,6 +131,18 @@ namespace suku
 		else // GameLoopMode::Vsync
 		{
 			GameLoopVsyncSender::getInstance().stop();
+		}
+	}
+
+	void GeneralGameLoopController::stopAndWait()
+	{
+		if (getMode() == GameLoopMode::Normal)
+		{
+			GameLoopSender::getInstance().stopAndWait();
+		}
+		else // GameLoopMode::Vsync
+		{
+			GameLoopVsyncSender::getInstance().stopAndWait();
 		}
 	}
 }

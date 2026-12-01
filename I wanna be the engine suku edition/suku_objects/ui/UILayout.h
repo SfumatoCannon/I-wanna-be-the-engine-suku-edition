@@ -12,10 +12,16 @@ namespace suku
 	class UILayoutVertical : public UIElement
 	{
 	public:
-		UILayoutVertical<T>(real _x, real _y, real _width = 0, real _height = 0, Room* _inRoom = nullptr) : UIElement(_x, _y, _width, _height, _inRoom) { setUpdateId(-1); }
+		UILayoutVertical<T>(real _x, real _y, real _width = 0, real _height = 0, Room* _inRoom = nullptr) : UIElement(_x, _y, _width, _height, _inRoom), defaultSubElementWidth_(_width), defaultSubElementHeight_(_height / 4) { setUpdateId(-1); }
+		
+		void setDefaultSubElementSize(real _width, real _height) { defaultSubElementWidth_ = _width; defaultSubElementHeight_ = _height; }
+		Vector getDefaultSubElementSize() const { return { defaultSubElementWidth_, defaultSubElementHeight_ }; }
+		
 		void addElement(std::shared_ptr<T> _element);
-		T* make(const T& _element, int _elementWidth, int _elementHeight);
-		void make(std::initializer_list<T> _elements, int _elementWidth, int _elementHeight);
+		T* make(const T& _element, real _elementWidth, real _elementHeight);
+		T* make(const T& _element) { return make(_element, defaultSubElementWidth_, defaultSubElementHeight_); }
+		void makeList(std::initializer_list<T> _elements, real _elementWidth, real _elementHeight);
+		void makeList(std::initializer_list<T> _elements) { makeList(_elements, defaultSubElementWidth_, defaultSubElementHeight_); }
 		void clear();
 
 		void setLayoutVisible(bool _visible);
@@ -29,6 +35,8 @@ namespace suku
 		virtual void onUpdateEnd() override;
 		virtual void onPaint() override { }
 	protected:
+		real defaultSubElementWidth_ = 0;
+		real defaultSubElementHeight_ = 0;
 		std::vector<std::shared_ptr<T>> subElements_;
 	};
 

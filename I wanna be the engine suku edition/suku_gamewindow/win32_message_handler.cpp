@@ -8,7 +8,7 @@
 #include "game_loop.h"
 #include <suku_core/room_pool.h>
 
-#define WM_CREATEFINISHED (WM_USER + 1)
+#define WM_CREATEFINISHED (WM_USER + 0x0001)
 
 RAWINPUTDEVICE rid;
 
@@ -43,10 +43,11 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		//soundInit();
 		init();
 		suku::RoomPool::gotoTitleRoom();
-		if (GameLoopConfig::isVSyncOn.value())
-			GameLoopVsyncSender::getInstance().start(GameLoopConfig::vsyncFrameRate.value());
-		else
-			GameLoopSender::getInstance().start();
+		GeneralGameLoopController::start();
+		break;
+	case WM_REFRESH_GAMELOOP:
+		GeneralGameLoopController::stopAndWait();
+		GeneralGameLoopController::start();
 		break;
 	case WM_INPUT:
 	{

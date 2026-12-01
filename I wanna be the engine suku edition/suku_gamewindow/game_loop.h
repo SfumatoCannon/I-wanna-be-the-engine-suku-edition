@@ -3,6 +3,8 @@
 #include <thread>
 #include <memory>
 
+#define WM_REFRESH_GAMELOOP (WM_APP + 0x0001)
+
 namespace suku
 {
 	double getUpdateFPS();
@@ -19,7 +21,10 @@ namespace suku
 	{
 	public:
 		static GameLoopMode getMode();
+		static void start(); // start with the current config settings
+		static void requestRestart();
 		static void stop();
+		static void stopAndWait();
 	private:
 		GeneralGameLoopController() = delete;
 		GeneralGameLoopController(const GeneralGameLoopController&) = delete;
@@ -34,6 +39,7 @@ namespace suku
 		static GameLoopSender& getInstance() { static GameLoopSender instance; return instance; }
 		void start();
 		void stop();
+		void stopAndWait();
 
 	private:
 		GameLoopSender() = default;
@@ -50,6 +56,7 @@ namespace suku
 		static GameLoopVsyncSender& getInstance() { static GameLoopVsyncSender instance; return instance; }
 		void start(int _frameRate);
 		void stop();
+		void stopAndWait();
 		int getFrameRate()const { return frameRate_; }
 	private:
 		GameLoopVsyncSender() = default;
