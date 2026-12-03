@@ -51,5 +51,11 @@ namespace suku
 			float height = infoText_.getContentHeight(getWidth() - 16);
 			infoText_.paint(x + 16, y + originalHeight_ + 4, getWidth() - 32, height);
 		}
+
+		if (isLocked())
+		{
+			area.setFill(Color(0, 0, 0, 0.4f));
+			area.paint(x, y, getTransform());
+		}
 	}
 }

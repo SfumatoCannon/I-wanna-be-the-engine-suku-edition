@@ -18,11 +18,18 @@ namespace suku
 		Vector getDefaultSubElementSize() const { return { defaultSubElementWidth_, defaultSubElementHeight_ }; }
 		
 		void addElement(std::shared_ptr<T> _element);
+		T* make(const T& _element, const std::string& _name, real _elementWidth, real _elementHeight);
+		T* make(const T& _element, const std::string& _name);
 		T* make(const T& _element, real _elementWidth, real _elementHeight);
 		T* make(const T& _element) { return make(_element, defaultSubElementWidth_, defaultSubElementHeight_); }
 		void makeList(std::initializer_list<T> _elements, real _elementWidth, real _elementHeight);
 		void makeList(std::initializer_list<T> _elements) { makeList(_elements, defaultSubElementWidth_, defaultSubElementHeight_); }
 		void clear();
+
+		T* getElement(size_t _index) const { return subElements_[_index].get(); }
+		T* getElement(const std::string& _name) const;
+		T* operator[](size_t _index) const { return getElement(_index); }
+		T* operator[](const std::string& _name) const { return getElement(_name); }
 
 		void setLayoutVisible(bool _visible);
 
@@ -38,6 +45,7 @@ namespace suku
 		real defaultSubElementWidth_ = 0;
 		real defaultSubElementHeight_ = 0;
 		std::vector<std::shared_ptr<T>> subElements_;
+		std::map<std::string, size_t> subElementsNameMap_;
 	};
 
 	template<typename T>
@@ -46,7 +54,12 @@ namespace suku
 	{
 	public:
 		UILayoutVerticalSelectable<T>(real _x, real _y, real _width = 0, real _height = 0, Room* _inRoom = nullptr) : UILayoutVertical<T>(_x, _y, _width, _height, _inRoom) { this->setUpdateId(1); }
-		int getSelectedElementIndex() const { return selectedElementIndex; }
+		int getSelectedElementIndex() const { return selectedElementIndex_; }
+
+		void lockElement(size_t _index);
+		void lockElement(const std::string& _name) { auto element = this->getElement(_name); if (element) element->lock(); }
+		void unlockElement(size_t _index);
+		void unlockElement(const std::string& _name) { auto element = this->getElement(_name); if (element) element->unlock(); }
 
 		// Implement IFocusable interface
 		virtual void onFocus() override;
@@ -54,7 +67,7 @@ namespace suku
 
 		virtual void onUpdateEnd() override;
 	private:
-		int selectedElementIndex = 0;
+		int selectedElementIndex_ = 0;
 	};
 }
 
