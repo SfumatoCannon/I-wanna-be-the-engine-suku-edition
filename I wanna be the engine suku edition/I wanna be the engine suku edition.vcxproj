@@ -238,7 +238,6 @@
     <ClInclude Include="suku_preset_objects\ui\UIElement.h" />
     <ClInclude Include="suku_preset_objects\ui\UILayout.h" />
     <ClInclude Include="suku_preset_rooms\includes.h" />
-    <ClInclude Include="suku_preset_rooms\RoomConfigPage.hpp" />
     <ClInclude Include="suku_preset_rooms\RoomSelectSave.h" />
     <ClInclude Include="suku_preset_rooms\RoomTitle.h" />
     <ClInclude Include="suku_preset_rooms\skins.hpp" />

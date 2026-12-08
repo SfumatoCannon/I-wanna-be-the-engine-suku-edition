@@ -51,7 +51,7 @@ namespace suku
 		real _x, real _y, real _width, real _height, 
 		String _info, std::function<void(T)> _onValueChanged)
 		: UIElement(_x, _y, _width, _height), label_(_label), originalHeight_(_height),
-		labelText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleLeft }), valueText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleRight }), infoText_({ "Consolas", 16, TextStyle::Align::TopLeft }),
+		labelText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleLeft }), valueText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleRight }), infoText_({ "Consolas", 16, TextStyle::Align::TopLeft, TextStyle::WrapOption::WrapWord }),
 		pBindedConfig_(&_bindedConfig)
 	{
 		if (!_info.isEmpty())

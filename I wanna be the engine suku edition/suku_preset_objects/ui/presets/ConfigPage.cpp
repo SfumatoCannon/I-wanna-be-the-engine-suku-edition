@@ -9,13 +9,17 @@ namespace suku
 		float configElementHeight = 48;
 		setDefaultSubElementSize(configElementWidth, configElementHeight);
 
-		make({ GameLoopConfig::renderFPS, "Max Render FPS" }, "render-fps")
+		make({ GameLoopConfig::isVSyncOn, "Vsync"}, "vsync")
 			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
 
-		make({ GameLoopConfig::isVSyncOn, "Vsync", "abcdddffffffffffffffffffffff\nddddddddddddddddddddd" }, "vsync")
+		make({ GameLoopConfig::vsyncFrameRate, "Vsync Frame Rate", 
+			"When Vsync is enabled, this sets how many times rendering runs between two logic frames. For example, if set to 2, the game performs two draw calls per frame interval, resulting in an actual frame rate of 50 * 2 = 100 fps. Setting it to 1 uses standard rendering behavior."
+			}, "vsync-frame-rate")
 			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
 
-		make({ GameLoopConfig::vsyncFrameRate, "Vsync Frame Rate" }, "vsync-frame-rate")
+		make({ GameLoopConfig::renderFPS, "Max Render FPS", 
+			"Sets the maximum frames per second for rendering. (Needs Vsync off)" 
+			}, "render-fps")
 			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
 
 		make({ GameWindowConfig::isFullScreen, "Fullscreen" }, "fullscreen");
