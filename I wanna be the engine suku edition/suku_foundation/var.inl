@@ -169,7 +169,7 @@ namespace suku
 		try
 		{
 			Var res;
-			res.assign<T>(std::any_cast<T>(value_) + _x);
+			res.setValue<T>(std::any_cast<T>(value_) + _x);
 			return res;
 		}
 		catch (std::bad_any_cast& e)
@@ -206,7 +206,7 @@ namespace suku
 	}
 
 	template<typename T>
-	inline void Var::assign(T _x)
+	inline void Var::setValue(T _x)
 	{
 		value_ = _x;
 		pTypeInfo_ = &typeid(T);

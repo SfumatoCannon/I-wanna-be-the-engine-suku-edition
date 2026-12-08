@@ -14,6 +14,7 @@ namespace suku
 		virtual ~IConfigElement() = default;
 		virtual const String& getName()const = 0;
 		virtual const String& getCategory()const = 0;
+		virtual Var getValueVar()const = 0;
 		virtual String getValueString()const = 0;
 		virtual void selectPrev() = 0;
 		virtual void selectNext() = 0;
@@ -43,6 +44,7 @@ namespace suku
 
 		virtual const String& getName()const override { return name_; }
 		virtual const String& getCategory()const override { return category_; }
+		virtual Var getValueVar()const override { return Var(value_); }
 		virtual String getValueString()const override;
 		virtual void selectPrev() override;
 		virtual void selectNext() override;

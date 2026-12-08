@@ -20,8 +20,6 @@ namespace suku
 
 		make({ GameWindowConfig::isFullScreen, "Fullscreen" }, "fullscreen");
 
-		lockElement("render-fps");
-
 		unfocus();
 	}
 
@@ -37,8 +35,23 @@ namespace suku
 		setLayoutVisible(false);
 	}
 
+	void ConfigPage::refreshSubElementLockState()
+	{
+		if (getElement("vsync")->getValue().get<bool>() == true)
+		{
+			lockElement("render-fps");
+			unlockElement("vsync-frame-rate");
+		}
+		else
+		{
+			unlockElement("render-fps");
+			lockElement("vsync-frame-rate");
+		}
+	}
+
 	void ConfigPage::onUpdate()
 	{
+		refreshSubElementLockState();
 		UILayoutVerticalSelectable<ConfigOptionUIElement>::onUpdate();
 		if (!isFocused())
 			return;

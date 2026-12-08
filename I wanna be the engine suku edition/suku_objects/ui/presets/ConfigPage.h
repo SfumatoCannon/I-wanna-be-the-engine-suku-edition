@@ -15,6 +15,7 @@ namespace suku
 		virtual void onFocus() override;
 		virtual void onUnfocus() override;
 
+		void refreshSubElementLockState();
 		virtual void onUpdate() override;
 	};
 	OBJ_PAINT_ORDER(Object, ConfigPage);

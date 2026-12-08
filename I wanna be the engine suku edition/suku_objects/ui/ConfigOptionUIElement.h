@@ -22,6 +22,7 @@ namespace suku
 		template<suku_config_var_type T> ConfigOptionUIElement(ConfigElement<T>& _bindedConfig, String _label, std::function<void(T)> _onValueChanged = nullptr) : ConfigOptionUIElement(_bindedConfig, _label, 0, 0, 256, 32, String(), _onValueChanged) {}
 		template<suku_config_var_type T> ConfigOptionUIElement(ConfigElement<T>& _bindedConfig, String _label, String _info, std::function<void(T)> _onValueChanged = nullptr) : ConfigOptionUIElement(_bindedConfig, _label, 0, 0, 256, 32, _info, _onValueChanged) {}
 
+		Var getValue()const { return pBindedConfig_->getValueVar(); }
 		void onValueChanged(std::function<void()> _onValueChanged) { onValueChanged_ = _onValueChanged; }
 
 		// Implement IFocusable interface

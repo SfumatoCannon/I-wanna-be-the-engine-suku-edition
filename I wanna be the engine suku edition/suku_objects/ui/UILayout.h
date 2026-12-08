@@ -28,8 +28,11 @@ namespace suku
 
 		T* getElement(size_t _index) const { return subElements_[_index].get(); }
 		T* getElement(const std::string& _name) const;
-		T* operator[](size_t _index) const { return getElement(_index); }
-		T* operator[](const std::string& _name) const { return getElement(_name); }
+		// alias
+			T* getSubElement(size_t _index) const { return getElement(_index); }
+			T* getSubElement(const std::string& _name) const { return getElement(_name); }
+			T* operator[](size_t _index) const { return getElement(_index); }
+			T* operator[](const std::string& _name) const { return getElement(_name); }
 
 		void setLayoutVisible(bool _visible);
 
