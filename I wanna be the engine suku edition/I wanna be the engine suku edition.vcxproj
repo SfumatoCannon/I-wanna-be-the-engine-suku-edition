@@ -192,8 +192,8 @@
     <ClInclude Include="suku_draw\brush.h" />
     <ClInclude Include="resources\suku_font_pool.h" />
     <ClInclude Include="suku_foundation\update_id_register.h" />
-    <ClInclude Include="suku_objects\basic\Block.hpp" />
-    <ClInclude Include="suku_objects\basic\common_objects.hpp" />
+    <ClInclude Include="suku_preset_objects\basic\Block.hpp" />
+    <ClInclude Include="suku_preset_objects\basic\common_objects.hpp" />
     <ClInclude Include="suku_core\view.h" />
     <ClInclude Include="suku_draw\bitmap.h" />
     <ClInclude Include="suku_draw\color.h" />
@@ -226,17 +226,17 @@
     <ClInclude Include="suku_gamewindow\includes.h" />
     <ClInclude Include="suku_gamewindow\win32_message_handler.h" />
     <ClInclude Include="suku_gamewindow\win32_window_creator.h" />
-    <ClInclude Include="suku_objects\basic\player.h" />
-    <ClInclude Include="suku_objects\basic\Save.h" />
-    <ClInclude Include="suku_objects\includes.h" />
-    <ClInclude Include="suku_objects\map_loader.h" />
-    <ClInclude Include="suku_objects\ui\ChoiceGroupUIElement.h" />
-    <ClInclude Include="suku_objects\ui\interfaces\IFocusable.h" />
-    <ClInclude Include="suku_objects\ui\ConfigOptionUIElement.h" />
-    <ClInclude Include="suku_objects\ui\presets\ConfigPage.h" />
-    <ClInclude Include="suku_objects\ui\presets\PausePage.h" />
-    <ClInclude Include="suku_objects\ui\UIElement.h" />
-    <ClInclude Include="suku_objects\ui\UILayout.h" />
+    <ClInclude Include="suku_preset_objects\basic\player.h" />
+    <ClInclude Include="suku_preset_objects\basic\Save.h" />
+    <ClInclude Include="suku_preset_objects\includes.h" />
+    <ClInclude Include="suku_preset_objects\map_loader.h" />
+    <ClInclude Include="suku_preset_objects\ui\ChoiceGroupUIElement.h" />
+    <ClInclude Include="suku_preset_objects\ui\interfaces\IFocusable.h" />
+    <ClInclude Include="suku_preset_objects\ui\ConfigOptionUIElement.h" />
+    <ClInclude Include="suku_preset_objects\ui\presets\ConfigPage.h" />
+    <ClInclude Include="suku_preset_objects\ui\presets\PausePage.h" />
+    <ClInclude Include="suku_preset_objects\ui\UIElement.h" />
+    <ClInclude Include="suku_preset_objects\ui\UILayout.h" />
     <ClInclude Include="suku_preset_rooms\includes.h" />
     <ClInclude Include="suku_preset_rooms\RoomConfigPage.hpp" />
     <ClInclude Include="suku_preset_rooms\RoomSelectSave.h" />
@@ -385,24 +385,24 @@
     <ClCompile Include="suku_gamewindow\game_window.cpp" />
     <ClCompile Include="suku_gamewindow\win32_message_handler.cpp" />
     <ClCompile Include="suku_gamewindow\win32_window_creator.cpp" />
-    <ClCompile Include="suku_objects\basic\player.cpp">
+    <ClCompile Include="suku_preset_objects\basic\player.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_objects\basic\Save.cpp" />
-    <ClCompile Include="suku_objects\map_loader.cpp">
+    <ClCompile Include="suku_preset_objects\basic\Save.cpp" />
+    <ClCompile Include="suku_preset_objects\map_loader.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_objects\ui\ChoiceGroupUIElement.cpp" />
-    <ClCompile Include="suku_objects\ui\ConfigOptionUIElement.cpp" />
-    <ClCompile Include="suku_objects\ui\presets\ConfigPage.cpp" />
-    <ClCompile Include="suku_objects\ui\presets\PausePage.cpp" />
-    <ClCompile Include="suku_objects\ui\UIElement.cpp" />
+    <ClCompile Include="suku_preset_objects\ui\ChoiceGroupUIElement.cpp" />
+    <ClCompile Include="suku_preset_objects\ui\ConfigOptionUIElement.cpp" />
+    <ClCompile Include="suku_preset_objects\ui\presets\ConfigPage.cpp" />
+    <ClCompile Include="suku_preset_objects\ui\presets\PausePage.cpp" />
+    <ClCompile Include="suku_preset_objects\ui\UIElement.cpp" />
     <ClCompile Include="suku_preset_rooms\RoomSelectSave.cpp" />
     <ClCompile Include="suku_preset_rooms\RoomTitle.cpp" />
     <ClCompile Include="suku_sounds\audio_core.cpp" />
@@ -426,7 +426,7 @@
     <None Include="suku_foundation\suku_save.inl" />
     <None Include="suku_foundation\suku_type.inl" />
     <None Include="suku_foundation\var.inl" />
-    <None Include="suku_objects\ui\UILayout.inl" />
+    <None Include="suku_preset_objects\ui\UILayout.inl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="suku_icon.ico" />

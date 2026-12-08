@@ -5,7 +5,7 @@
 #include "../suku_gamewindow/game_window.h"
 #include "object_collision_pool.h"
 #include <suku_foundation/maths.h>
-#include <suku_objects/map_loader.h>
+#include <suku_preset_objects/map_loader.h>
 #include <suku_draw/shape.h>
 #include <suku_foundation/suku_save.h>
 #include <suku_foundation/input.h>

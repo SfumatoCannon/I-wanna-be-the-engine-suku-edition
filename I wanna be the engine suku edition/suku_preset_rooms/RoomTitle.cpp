@@ -1,6 +1,6 @@
 #include "RoomTitle.h"
 #include "RoomSelectSave.h"
-#include <suku_objects/ui/presets/ConfigPage.h>
+#include <suku_preset_objects/ui/presets/ConfigPage.h>
 
 RoomTitle::RoomTitle()
 {

@@ -1,6 +1,6 @@
 #include "RoomSelectSave.h"
 #include <resources/suku_font_pool.h>
-#include <suku_objects/ui/presets/ConfigPage.h>
+#include <suku_preset_objects/ui/presets/ConfigPage.h>
 
 namespace
 {
