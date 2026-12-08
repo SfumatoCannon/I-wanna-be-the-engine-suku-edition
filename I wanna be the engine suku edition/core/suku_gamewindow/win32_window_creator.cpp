@@ -2,9 +2,9 @@
 #include "win32_window_creator.h"
 #include "win32_message_handler.h"
 #include "game_window.h"
-#include "../suku_config/includes.h"
-#include "../Resource.h"
-#include "../suku_foundation/codec.h"
+#include <suku_config/includes.h>
+#include <Resource.h>
+#include <suku_foundation/codec.h>
 
 #define MAX_LOADSTRING 100
 

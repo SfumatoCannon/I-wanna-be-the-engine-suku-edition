@@ -1,6 +1,6 @@
 #pragma once
-#include "../framework.h"
-#include "../suku_draw/includes.h"
+#include <framework.h>
+#include <suku_draw/includes.h>
 
 
 namespace suku

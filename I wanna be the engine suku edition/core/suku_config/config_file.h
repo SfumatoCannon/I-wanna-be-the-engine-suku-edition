@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include "../suku_foundation/suku_string.h"
+#include <suku_foundation/suku_string.h>
 #include "suku_config_concepts.h"
 
 namespace suku

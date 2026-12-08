@@ -1,5 +1,5 @@
 #include "config_file.h"
-#include "../suku_foundation/file.h"
+#include <suku_foundation/file.h>
 #include <type_traits>
 #include <Windows.h>
 

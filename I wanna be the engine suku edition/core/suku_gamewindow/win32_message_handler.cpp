@@ -1,10 +1,10 @@
 #include "pch.h"
 #include "win32_message_handler.h"
 #include "game_window.h"
-#include "../suku_draw/includes.h"
-#include "../suku_foundation/includes.h"
-#include "../suku_sounds/includes.h"
-#include "../suku_config/includes.h"
+#include <suku_draw/includes.h>
+#include <suku_foundation/includes.h>
+#include <suku_sounds/includes.h>
+#include <suku_config/includes.h>
 #include "game_loop.h"
 #include <suku_core/room_pool.h>
 

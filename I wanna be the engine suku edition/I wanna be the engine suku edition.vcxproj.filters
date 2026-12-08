@@ -15,202 +15,202 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="framework.h">
+    <ClInclude Include="core\framework.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="targetver.h">
+    <ClInclude Include="core\targetver.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="Resource.h">
+    <ClInclude Include="core\Resource.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="I wanna be the engine suku edition.h">
+    <ClInclude Include="core\I wanna be the engine suku edition.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\transform.h">
+    <ClInclude Include="core\suku_draw\transform.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\shape.h">
+    <ClInclude Include="core\suku_draw\shape.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\bitmap.h">
+    <ClInclude Include="core\suku_draw\bitmap.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\color.h">
+    <ClInclude Include="core\suku_draw\color.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\includes.h">
+    <ClInclude Include="core\suku_draw\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\sprite.h">
+    <ClInclude Include="core\suku_core\sprite.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\collision_box.h">
+    <ClInclude Include="core\suku_core\collision_box.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\group.h">
+    <ClInclude Include="core\suku_core\group.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\object.h">
+    <ClInclude Include="core\suku_core\object.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\room.h">
+    <ClInclude Include="core\suku_core\room.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\includes.h">
+    <ClInclude Include="core\suku_core\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\draw_core.h">
+    <ClInclude Include="core\suku_draw\draw_core.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\paint_layer.h">
+    <ClInclude Include="core\suku_draw\paint_layer.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\includes.h">
+    <ClInclude Include="core\suku_foundation\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\input.h">
+    <ClInclude Include="core\suku_foundation\input.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\maths.h">
+    <ClInclude Include="core\suku_foundation\maths.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\array.h">
+    <ClInclude Include="core\suku_foundation\array.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\message.h">
+    <ClInclude Include="core\suku_foundation\message.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\suku_save.h">
+    <ClInclude Include="core\suku_foundation\suku_save.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\var.h">
+    <ClInclude Include="core\suku_foundation\var.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\shape_builder.h">
+    <ClInclude Include="core\suku_draw\shape_builder.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="pch.h">
+    <ClInclude Include="core\pch.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\d3d_draw_core.h">
+    <ClInclude Include="core\suku_draw\d3d_draw_core.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\bitmap_scale_mode.h">
+    <ClInclude Include="core\suku_draw\bitmap_scale_mode.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\effect.h">
+    <ClInclude Include="core\suku_draw\effect.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\scale_mode.h">
+    <ClInclude Include="core\suku_draw\scale_mode.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\view.h">
+    <ClInclude Include="core\suku_core\view.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\object_collision_pool.h">
+    <ClInclude Include="core\suku_core\object_collision_pool.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\file.h">
+    <ClInclude Include="core\suku_foundation\file.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\codec.h">
+    <ClInclude Include="core\suku_foundation\codec.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\text.h">
+    <ClInclude Include="core\suku_draw\text.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\action.h">
+    <ClInclude Include="core\suku_core\action.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\input_mouse.h">
+    <ClInclude Include="core\suku_foundation\input_mouse.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_gamewindow\game_loop.h">
+    <ClInclude Include="core\suku_gamewindow\game_loop.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_gamewindow\game_window.h">
+    <ClInclude Include="core\suku_gamewindow\game_window.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_gamewindow\includes.h">
+    <ClInclude Include="core\suku_gamewindow\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_gamewindow\win32_message_handler.h">
+    <ClInclude Include="core\suku_gamewindow\win32_message_handler.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_gamewindow\win32_window_creator.h">
+    <ClInclude Include="core\suku_gamewindow\win32_window_creator.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\includes.h">
+    <ClInclude Include="core\suku_preset_objects\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\suku_string.h">
+    <ClInclude Include="core\suku_foundation\suku_string.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\basic\player.h">
+    <ClInclude Include="core\suku_preset_objects\basic\player.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\map_loader.h">
+    <ClInclude Include="core\suku_preset_objects\map_loader.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_config\config_file.h">
+    <ClInclude Include="core\suku_config\config_file.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_constants.h">
+    <ClInclude Include="core\suku_constants.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_config\config_element.h">
+    <ClInclude Include="core\suku_config\config_element.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_config\includes.h">
+    <ClInclude Include="core\suku_config\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\suku_property.h">
+    <ClInclude Include="core\suku_core\suku_property.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\transition.h">
+    <ClInclude Include="core\suku_core\transition.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\room_pool.h">
+    <ClInclude Include="core\suku_core\room_pool.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\ui\UIElement.h">
+    <ClInclude Include="core\suku_preset_objects\ui\UIElement.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\suku_core_concepts.h">
+    <ClInclude Include="core\suku_core\suku_core_concepts.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_config\suku_config_concepts.h">
+    <ClInclude Include="core\suku_config\suku_config_concepts.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="suku_preset_rooms\RoomConfigPage.hpp">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\ui\UILayout.h">
+    <ClInclude Include="core\suku_preset_objects\ui\UILayout.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\ui\presets\PausePage.h">
+    <ClInclude Include="core\suku_preset_objects\ui\presets\PausePage.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_sounds\suku_sounds.h">
+    <ClInclude Include="core\suku_sounds\suku_sounds.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_sounds\includes.h">
+    <ClInclude Include="core\suku_sounds\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\update_id_register.h">
+    <ClInclude Include="core\suku_foundation\update_id_register.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_foundation\suku_type.h">
+    <ClInclude Include="core\suku_foundation\suku_type.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_sounds\audio_core.h">
+    <ClInclude Include="core\suku_sounds\audio_core.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\camera.h">
+    <ClInclude Include="core\suku_core\camera.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\ui\presets\ConfigPage.h">
+    <ClInclude Include="core\suku_preset_objects\ui\presets\ConfigPage.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="suku_preset_rooms\RoomTitle.h">
@@ -222,40 +222,40 @@
     <ClInclude Include="suku_preset_rooms\RoomSelectSave.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_core\tile.h">
+    <ClInclude Include="core\suku_core\tile.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\basic\Block.hpp">
+    <ClInclude Include="core\suku_preset_objects\basic\Block.hpp">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="suku_preset_rooms\skins.hpp">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_draw\brush.h">
+    <ClInclude Include="core\suku_draw\brush.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="resources\suku_font_pool.h">
+    <ClInclude Include="core\resources\suku_font_pool.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\ui\ChoiceGroupUIElement.h">
+    <ClInclude Include="core\suku_preset_objects\ui\ChoiceGroupUIElement.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\ui\interfaces\IFocusable.h">
+    <ClInclude Include="core\suku_preset_objects\ui\interfaces\IFocusable.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\ui\ConfigOptionUIElement.h">
+    <ClInclude Include="core\suku_preset_objects\ui\ConfigOptionUIElement.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="resources\suku_sound_pool.h">
+    <ClInclude Include="core\resources\suku_sound_pool.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="resources\includes.h">
+    <ClInclude Include="core\resources\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\basic\Save.h">
+    <ClInclude Include="core\suku_preset_objects\basic\Save.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="suku_objects\basic\common_objects.hpp">
+    <ClInclude Include="core\suku_preset_objects\basic\common_objects.hpp">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
@@ -263,436 +263,208 @@
     <ClCompile Include="main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\transform.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\bitmap.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\color.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\shape.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_core\collision_box.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_core\group.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_core\object.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_core\room.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_core\sprite.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\draw_core.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\paint_layer.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\input.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\maths.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\suku_save.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\var.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_engine_link.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\pch.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\d3d_draw_core.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\effect.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_core\object_collision_pool.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\codec.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\file.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_draw\text.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_core\action.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\input_mouse.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\message.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_gamewindow\game_window.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_gamewindow\win32_window_creator.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_gamewindow\win32_message_handler.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_gamewindow\game_loop.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_foundation\suku_string.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_preset_objects\basic\player.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_preset_objects\map_loader.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_core\transition.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_preset_objects\ui\UIElement.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_preset_objects\ui\presets\PausePage.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_sounds\suku_sounds.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
+    <ClCompile Include="core\suku_sounds\audio_core.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="soloud\src\**\*.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\transform.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\bitmap.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\color.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\shape.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\collision_box.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\group.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\object.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\room.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\sprite.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\draw_core.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\paint_layer.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\input.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\maths.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\suku_save.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\var.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_engine_link.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="pch.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\d3d_draw_core.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\effect.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\object_collision_pool.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\codec.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\file.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_draw\text.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\action.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\input_mouse.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\message.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_gamewindow\game_window.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_gamewindow\win32_window_creator.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_gamewindow\win32_message_handler.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_gamewindow\game_loop.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_foundation\suku_string.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_objects\basic\player.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_objects\map_loader.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\transition.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_objects\ui\UIElement.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_objects\ui\presets\PausePage.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_sounds\suku_sounds.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_sounds\audio_core.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="suku_core\camera.cpp">
+    <ClCompile Include="core\suku_core\camera.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="suku_preset_rooms\RoomTitle.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="suku_core\room_pool.cpp">
+    <ClCompile Include="core\suku_core\room_pool.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="suku_preset_rooms\RoomSelectSave.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="suku_core\tile.cpp">
+    <ClCompile Include="core\suku_core\tile.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="suku_draw\brush.cpp">
+    <ClCompile Include="core\suku_draw\brush.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="suku_objects\ui\ChoiceGroupUIElement.cpp">
+    <ClCompile Include="core\suku_preset_objects\ui\ChoiceGroupUIElement.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="suku_objects\ui\ConfigOptionUIElement.cpp">
+    <ClCompile Include="core\suku_preset_objects\ui\ConfigOptionUIElement.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="suku_objects\basic\Save.cpp">
+    <ClCompile Include="core\suku_preset_objects\basic\Save.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="suku_objects\ui\presets\ConfigPage.cpp">
+    <ClCompile Include="core\suku_preset_objects\ui\presets\ConfigPage.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="I wanna be the engine suku edition.rc">
+    <ResourceCompile Include="core\I wanna be the engine suku edition.rc">
       <Filter>资源文件</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="suku_core\sprite.inl">
+    <None Include="core\suku_core\sprite.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_core\room.inl">
+    <None Include="core\suku_core\room.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_core\object.inl">
+    <None Include="core\suku_core\object.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_foundation\var.inl">
+    <None Include="core\suku_foundation\var.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_draw\scale_mode.inl">
+    <None Include="core\suku_draw\scale_mode.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_foundation\suku_save.inl">
+    <None Include="core\suku_foundation\suku_save.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_core\object_collision_pool.inl">
+    <None Include="core\suku_core\object_collision_pool.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_config\config_element.inl">
+    <None Include="core\suku_config\config_element.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_config\config_file.inl">
+    <None Include="core\suku_config\config_file.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_core\suku_property.inl">
+    <None Include="core\suku_core\suku_property.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_core\room_pool.inl">
+    <None Include="core\suku_core\room_pool.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_objects\ui\UILayout.inl">
+    <None Include="core\suku_preset_objects\ui\UILayout.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_foundation\suku_type.inl">
+    <None Include="core\suku_foundation\suku_type.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_core\tile.inl">
+    <None Include="core\suku_core\tile.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="suku_core\action.inl">
+    <None Include="core\suku_core\action.inl">
       <Filter>头文件</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="suku_icon.ico">
+    <Image Include="core\suku_icon.ico">
       <Filter>资源文件</Filter>
     </Image>
-    <Image Include="suku_icon_small.ico">
+    <Image Include="core\suku_icon_small.ico">
       <Filter>资源文件</Filter>
     </Image>
   </ItemGroup>

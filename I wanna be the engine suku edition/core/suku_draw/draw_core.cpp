@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "draw_core.h"
 #include "includes.h"
-#include "../suku_foundation/includes.h"
+#include <suku_foundation/includes.h>
 #include "d3d_draw_core.h"
 #include "scale_mode.h"
 #include <wincodec.h>

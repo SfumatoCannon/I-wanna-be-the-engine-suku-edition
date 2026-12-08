@@ -1,6 +1,6 @@
 #include "PausePage.h"
-#include "../../../suku_gamewindow/includes.h"
-#include "../../../suku_foundation/input.h"
+#include <suku_gamewindow/includes.h>
+#include <suku_foundation/input.h>
 
 namespace suku
 {

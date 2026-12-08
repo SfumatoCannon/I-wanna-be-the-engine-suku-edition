@@ -1,9 +1,9 @@
 #pragma once
-#include "../suku_draw/paint_layer.h"
-#include "../suku_foundation/suku_type.h"
+#include <suku_draw/paint_layer.h>
+#include <suku_foundation/suku_type.h>
 #include <map>
 #include <memory>
-#include "../suku_foundation/suku_string.h"
+#include <suku_foundation/suku_string.h>
 #include "suku_core_concepts.h"
 #include <suku_draw/bitmap.h>
 #include <suku_sounds/suku_sounds.h>

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../UILayout.h"
-#include "../ConfigOptionUIElement.h"
-#include "../interfaces/IFocusable.h"
+#include <suku_preset_objects/ui/UILayout.h>
+#include <suku_preset_objects/ui/ConfigOptionUIElement.h>
+#include <suku_preset_objects/ui/interfaces/IFocusable.h>
 #include <suku_core/action.h>
 
 namespace suku

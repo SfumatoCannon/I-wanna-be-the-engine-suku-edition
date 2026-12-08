@@ -3,7 +3,7 @@
 #include <utility>
 #include <windows.h>
 #include <fstream>
-#include "../suku_core/suku_property.h"
+#include <suku_core/suku_property.h>
 
 namespace suku
 {

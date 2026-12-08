@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../suku_constants.h"
+#include <suku_constants.h>
 #include "suku_property.h"
 #include <functional>
 #include <suku_draw/transform.h>

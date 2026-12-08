@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "../suku_foundation/var.h"
+#include <suku_foundation/var.h>
 #include "suku_config_concepts.h"
 
 namespace suku

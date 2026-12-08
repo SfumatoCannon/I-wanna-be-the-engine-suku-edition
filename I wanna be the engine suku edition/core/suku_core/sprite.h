@@ -1,11 +1,11 @@
 #pragma once
-#include "../framework.h"
-#include "../suku_foundation/suku_string.h"
-#include "../suku_draw/shape.h"
-#include "../suku_draw/bitmap.h"
+#include <framework.h>
+#include <suku_foundation/suku_string.h>
+#include <suku_draw/shape.h>
+#include <suku_draw/bitmap.h>
 #include "collision_box.h"
-#include "../suku_draw/color.h"
-#include "../suku_draw/transform.h"
+#include <suku_draw/color.h>
+#include <suku_draw/transform.h>
 #include <suku_foundation/maths.h>
 
 namespace suku

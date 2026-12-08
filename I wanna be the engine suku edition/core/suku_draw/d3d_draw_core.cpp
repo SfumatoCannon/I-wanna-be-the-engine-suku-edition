@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "d3d_draw_core.h"
-#include "../suku_foundation/includes.h"
+#include <suku_foundation/includes.h>
 
 namespace
 {

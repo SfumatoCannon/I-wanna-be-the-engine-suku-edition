@@ -1,6 +1,6 @@
 #include "config_element.h"
 #include "config_file.h"
-#include "../suku_foundation/suku_string.h"
+#include <suku_foundation/suku_string.h>
 
 namespace suku
 {

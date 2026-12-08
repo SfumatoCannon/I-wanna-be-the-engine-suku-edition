@@ -1,8 +1,8 @@
 #pragma once
 #include <windows.h>
-#include "../suku_foundation/suku_string.h"
-#include "../suku_constants.h"
-#include "../suku_draw/transform.h"
+#include <suku_foundation/suku_string.h>
+#include <suku_constants.h>
+#include <suku_draw/transform.h>
 #include <suku_config/config_element.h>
 #include <utility>
 

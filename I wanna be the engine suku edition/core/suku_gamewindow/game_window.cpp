@@ -1,8 +1,8 @@
 #include "pch.h"
 #include "game_window.h"
-#include "../suku_foundation/message.h"
-#include "../suku_draw/draw_core.h"
-#include "../suku_config/includes.h"
+#include <suku_foundation/message.h>
+#include <suku_draw/draw_core.h>
+#include <suku_config/includes.h>
 
 namespace suku
 {

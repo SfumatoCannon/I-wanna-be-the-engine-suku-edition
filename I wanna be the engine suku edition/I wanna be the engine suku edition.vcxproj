@@ -94,7 +94,7 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(ProjectDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)core</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp23</LanguageStandard>
       <DisableSpecificWarnings>4244</DisableSpecificWarnings>
     </ClCompile>
@@ -113,7 +113,7 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(ProjectDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)core</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp23</LanguageStandard>
       <DisableSpecificWarnings>4244</DisableSpecificWarnings>
     </ClCompile>
@@ -131,7 +131,7 @@
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS;WITH_NULL</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)core</AdditionalIncludeDirectories>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
@@ -155,7 +155,7 @@
       <LanguageStandard>stdcpp23</LanguageStandard>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(ProjectDir)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)core</AdditionalIncludeDirectories>
       <DisableSpecificWarnings>4244</DisableSpecificWarnings>
     </ClCompile>
     <Link>
@@ -166,66 +166,66 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="framework.h" />
-    <ClInclude Include="resources\includes.h" />
-    <ClInclude Include="suku_config\suku_config_concepts.h" />
-    <ClInclude Include="suku_constants.h" />
-    <ClInclude Include="pch.h" />
-    <ClInclude Include="suku_config\config_element.h" />
-    <ClInclude Include="suku_config\config_file.h" />
-    <ClInclude Include="suku_config\includes.h" />
-    <ClInclude Include="suku_core\action.h" />
-    <ClInclude Include="suku_core\camera.h" />
-    <ClInclude Include="suku_core\collision_box.h" />
-    <ClInclude Include="suku_core\group.h" />
-    <ClInclude Include="suku_core\includes.h" />
-    <ClInclude Include="suku_core\object.h" />
-    <ClInclude Include="suku_core\room.h" />
-    <ClInclude Include="suku_core\object_collision_pool.h" />
-    <ClInclude Include="suku_core\room_pool.h" />
-    <ClInclude Include="suku_core\sprite.h" />
-    <ClInclude Include="I wanna be the engine suku edition.h" />
-    <ClInclude Include="suku_core\suku_core_concepts.h" />
-    <ClInclude Include="suku_core\suku_property.h" />
-    <ClInclude Include="suku_core\tile.h" />
-    <ClInclude Include="suku_core\transition.h" />
-    <ClInclude Include="suku_draw\brush.h" />
-    <ClInclude Include="resources\suku_font_pool.h" />
-    <ClInclude Include="suku_foundation\update_id_register.h" />
+    <ClInclude Include="core\framework.h" />
+    <ClInclude Include="core\resources\includes.h" />
+    <ClInclude Include="core\suku_config\suku_config_concepts.h" />
+    <ClInclude Include="core\suku_constants.h" />
+    <ClInclude Include="core\pch.h" />
+    <ClInclude Include="core\suku_config\config_element.h" />
+    <ClInclude Include="core\suku_config\config_file.h" />
+    <ClInclude Include="core\suku_config\includes.h" />
+    <ClInclude Include="core\suku_core\action.h" />
+    <ClInclude Include="core\suku_core\camera.h" />
+    <ClInclude Include="core\suku_core\collision_box.h" />
+    <ClInclude Include="core\suku_core\group.h" />
+    <ClInclude Include="core\suku_core\includes.h" />
+    <ClInclude Include="core\suku_core\object.h" />
+    <ClInclude Include="core\suku_core\room.h" />
+    <ClInclude Include="core\suku_core\object_collision_pool.h" />
+    <ClInclude Include="core\suku_core\room_pool.h" />
+    <ClInclude Include="core\suku_core\sprite.h" />
+    <ClInclude Include="core\I wanna be the engine suku edition.h" />
+    <ClInclude Include="core\suku_core\suku_core_concepts.h" />
+    <ClInclude Include="core\suku_core\suku_property.h" />
+    <ClInclude Include="core\suku_core\tile.h" />
+    <ClInclude Include="core\suku_core\transition.h" />
+    <ClInclude Include="core\suku_draw\brush.h" />
+    <ClInclude Include="core\resources\suku_font_pool.h" />
+    <ClInclude Include="core\suku_foundation\update_id_register.h" />
     <ClInclude Include="suku_preset_objects\basic\Block.hpp" />
     <ClInclude Include="suku_preset_objects\basic\common_objects.hpp" />
-    <ClInclude Include="suku_core\view.h" />
-    <ClInclude Include="suku_draw\bitmap.h" />
-    <ClInclude Include="suku_draw\color.h" />
-    <ClInclude Include="suku_draw\d3d_draw_core.h" />
-    <ClInclude Include="suku_draw\draw_core.h" />
-    <ClInclude Include="suku_draw\effect.h" />
-    <ClInclude Include="suku_draw\includes.h" />
-    <ClInclude Include="suku_draw\paint_layer.h" />
-    <ClInclude Include="suku_draw\bitmap_scale_mode.h" />
-    <ClInclude Include="suku_draw\scale_mode.h" />
-    <ClInclude Include="suku_draw\shape.h" />
-    <ClInclude Include="suku_draw\shape_builder.h" />
-    <ClInclude Include="suku_draw\text.h" />
-    <ClInclude Include="suku_draw\transform.h" />
-    <ClInclude Include="Resource.h" />
-    <ClInclude Include="suku_foundation\file.h" />
-    <ClInclude Include="suku_foundation\includes.h" />
-    <ClInclude Include="suku_foundation\input.h" />
-    <ClInclude Include="suku_foundation\maths.h" />
-    <ClInclude Include="suku_foundation\array.h" />
-    <ClInclude Include="suku_foundation\message.h" />
-    <ClInclude Include="suku_foundation\input_mouse.h" />
-    <ClInclude Include="suku_foundation\suku_save.h" />
-    <ClInclude Include="suku_foundation\suku_string.h" />
-    <ClInclude Include="suku_foundation\suku_type.h" />
-    <ClInclude Include="suku_foundation\var.h" />
-    <ClInclude Include="suku_foundation\codec.h" />
-    <ClInclude Include="suku_gamewindow\game_loop.h" />
-    <ClInclude Include="suku_gamewindow\game_window.h" />
-    <ClInclude Include="suku_gamewindow\includes.h" />
-    <ClInclude Include="suku_gamewindow\win32_message_handler.h" />
-    <ClInclude Include="suku_gamewindow\win32_window_creator.h" />
+    <ClInclude Include="core\suku_core\view.h" />
+    <ClInclude Include="core\suku_draw\bitmap.h" />
+    <ClInclude Include="core\suku_draw\color.h" />
+    <ClInclude Include="core\suku_draw\d3d_draw_core.h" />
+    <ClInclude Include="core\suku_draw\draw_core.h" />
+    <ClInclude Include="core\suku_draw\effect.h" />
+    <ClInclude Include="core\suku_draw\includes.h" />
+    <ClInclude Include="core\suku_draw\paint_layer.h" />
+    <ClInclude Include="core\suku_draw\bitmap_scale_mode.h" />
+    <ClInclude Include="core\suku_draw\scale_mode.h" />
+    <ClInclude Include="core\suku_draw\shape.h" />
+    <ClInclude Include="core\suku_draw\shape_builder.h" />
+    <ClInclude Include="core\suku_draw\text.h" />
+    <ClInclude Include="core\suku_draw\transform.h" />
+    <ClInclude Include="core\Resource.h" />
+    <ClInclude Include="core\suku_foundation\file.h" />
+    <ClInclude Include="core\suku_foundation\includes.h" />
+    <ClInclude Include="core\suku_foundation\input.h" />
+    <ClInclude Include="core\suku_foundation\maths.h" />
+    <ClInclude Include="core\suku_foundation\array.h" />
+    <ClInclude Include="core\suku_foundation\message.h" />
+    <ClInclude Include="core\suku_foundation\input_mouse.h" />
+    <ClInclude Include="core\suku_foundation\suku_save.h" />
+    <ClInclude Include="core\suku_foundation\suku_string.h" />
+    <ClInclude Include="core\suku_foundation\suku_type.h" />
+    <ClInclude Include="core\suku_foundation\var.h" />
+    <ClInclude Include="core\suku_foundation\codec.h" />
+    <ClInclude Include="core\suku_gamewindow\game_loop.h" />
+    <ClInclude Include="core\suku_gamewindow\game_window.h" />
+    <ClInclude Include="core\suku_gamewindow\includes.h" />
+    <ClInclude Include="core\suku_gamewindow\win32_message_handler.h" />
+    <ClInclude Include="core\suku_gamewindow\win32_window_creator.h" />
     <ClInclude Include="suku_preset_objects\basic\player.h" />
     <ClInclude Include="suku_preset_objects\basic\Save.h" />
     <ClInclude Include="suku_preset_objects\includes.h" />
@@ -241,58 +241,58 @@
     <ClInclude Include="suku_preset_rooms\RoomSelectSave.h" />
     <ClInclude Include="suku_preset_rooms\RoomTitle.h" />
     <ClInclude Include="suku_preset_rooms\skins.hpp" />
-    <ClInclude Include="suku_sounds\audio_core.h" />
-    <ClInclude Include="suku_sounds\includes.h" />
-    <ClInclude Include="resources\suku_sound_pool.h" />
-    <ClInclude Include="suku_sounds\suku_sounds.h" />
-    <ClInclude Include="targetver.h" />
+    <ClInclude Include="core\suku_sounds\audio_core.h" />
+    <ClInclude Include="core\suku_sounds\includes.h" />
+    <ClInclude Include="core\resources\suku_sound_pool.h" />
+    <ClInclude Include="core\suku_sounds\suku_sounds.h" />
+    <ClInclude Include="core\targetver.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="pch.cpp">
+    <ClCompile Include="core\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_core\action.cpp">
+    <ClCompile Include="core\suku_core\action.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_core\camera.cpp" />
-    <ClCompile Include="suku_core\collision_box.cpp">
+    <ClCompile Include="core\suku_core\camera.cpp" />
+    <ClCompile Include="core\suku_core\collision_box.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_core\group.cpp">
+    <ClCompile Include="core\suku_core\group.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_core\object.cpp">
+    <ClCompile Include="core\suku_core\object.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_core\room.cpp">
+    <ClCompile Include="core\suku_core\room.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_core\object_collision_pool.cpp">
+    <ClCompile Include="core\suku_core\object_collision_pool.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_core\room_pool.cpp" />
-    <ClCompile Include="suku_core\sprite.cpp">
+    <ClCompile Include="core\suku_core\room_pool.cpp" />
+    <ClCompile Include="core\suku_core\sprite.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
@@ -304,86 +304,86 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_core\tile.cpp" />
-    <ClCompile Include="suku_core\transition.cpp">
+    <ClCompile Include="core\suku_core\tile.cpp" />
+    <ClCompile Include="core\suku_core\transition.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_draw\brush.cpp" />
-    <ClCompile Include="suku_draw\bitmap.cpp">
+    <ClCompile Include="core\suku_draw\brush.cpp" />
+    <ClCompile Include="core\suku_draw\bitmap.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">pch.h</PrecompiledHeaderFile>
     </ClCompile>
-    <ClCompile Include="suku_draw\color.cpp">
+    <ClCompile Include="core\suku_draw\color.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">pch.h</PrecompiledHeaderFile>
     </ClCompile>
-    <ClCompile Include="suku_draw\d3d_draw_core.cpp" />
-    <ClCompile Include="suku_draw\draw_core.cpp">
+    <ClCompile Include="core\suku_draw\d3d_draw_core.cpp" />
+    <ClCompile Include="core\suku_draw\draw_core.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">pch.h</PrecompiledHeaderFile>
     </ClCompile>
-    <ClCompile Include="suku_draw\effect.cpp" />
-    <ClCompile Include="suku_draw\paint_layer.cpp">
+    <ClCompile Include="core\suku_draw\effect.cpp" />
+    <ClCompile Include="core\suku_draw\paint_layer.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">pch.h</PrecompiledHeaderFile>
     </ClCompile>
-    <ClCompile Include="suku_draw\shape.cpp">
+    <ClCompile Include="core\suku_draw\shape.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">pch.h</PrecompiledHeaderFile>
     </ClCompile>
-    <ClCompile Include="suku_draw\text.cpp" />
-    <ClCompile Include="suku_draw\transform.cpp">
+    <ClCompile Include="core\suku_draw\text.cpp" />
+    <ClCompile Include="core\suku_draw\transform.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">pch.h</PrecompiledHeaderFile>
     </ClCompile>
-    <ClCompile Include="suku_engine_link.cpp">
+    <ClCompile Include="core\suku_engine_link.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_foundation\codec.cpp">
+    <ClCompile Include="core\suku_foundation\codec.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_foundation\file.cpp">
+    <ClCompile Include="core\suku_foundation\file.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_foundation\input.cpp">
+    <ClCompile Include="core\suku_foundation\input.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_foundation\maths.cpp">
+    <ClCompile Include="core\suku_foundation\maths.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_foundation\input_mouse.cpp" />
-    <ClCompile Include="suku_foundation\message.cpp">
+    <ClCompile Include="core\suku_foundation\input_mouse.cpp" />
+    <ClCompile Include="core\suku_foundation\message.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_foundation\suku_save.cpp">
+    <ClCompile Include="core\suku_foundation\suku_save.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_foundation\suku_string.cpp">
+    <ClCompile Include="core\suku_foundation\suku_string.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_foundation\var.cpp">
+    <ClCompile Include="core\suku_foundation\var.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="suku_gamewindow\game_loop.cpp" />
-    <ClCompile Include="suku_gamewindow\game_window.cpp" />
-    <ClCompile Include="suku_gamewindow\win32_message_handler.cpp" />
-    <ClCompile Include="suku_gamewindow\win32_window_creator.cpp" />
+    <ClCompile Include="core\suku_gamewindow\game_loop.cpp" />
+    <ClCompile Include="core\suku_gamewindow\game_window.cpp" />
+    <ClCompile Include="core\suku_gamewindow\win32_message_handler.cpp" />
+    <ClCompile Include="core\suku_gamewindow\win32_window_creator.cpp" />
     <ClCompile Include="suku_preset_objects\basic\player.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
@@ -404,32 +404,32 @@
     <ClCompile Include="suku_preset_objects\ui\UIElement.cpp" />
     <ClCompile Include="suku_preset_rooms\RoomSelectSave.cpp" />
     <ClCompile Include="suku_preset_rooms\RoomTitle.cpp" />
-    <ClCompile Include="suku_sounds\audio_core.cpp" />
-    <ClCompile Include="suku_sounds\suku_sounds.cpp" />
+    <ClCompile Include="core\suku_sounds\audio_core.cpp" />
+    <ClCompile Include="core\suku_sounds\suku_sounds.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="I wanna be the engine suku edition.rc" />
+    <ResourceCompile Include="core\I wanna be the engine suku edition.rc" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="suku_config\config_element.inl" />
-    <None Include="suku_config\config_file.inl" />
-    <None Include="suku_core\action.inl" />
-    <None Include="suku_core\object.inl" />
-    <None Include="suku_core\room.inl" />
-    <None Include="suku_core\object_collision_pool.inl" />
-    <None Include="suku_core\room_pool.inl" />
-    <None Include="suku_core\sprite.inl" />
-    <None Include="suku_core\suku_property.inl" />
-    <None Include="suku_core\tile.inl" />
-    <None Include="suku_draw\scale_mode.inl" />
-    <None Include="suku_foundation\suku_save.inl" />
-    <None Include="suku_foundation\suku_type.inl" />
-    <None Include="suku_foundation\var.inl" />
+    <None Include="core\suku_config\config_element.inl" />
+    <None Include="core\suku_config\config_file.inl" />
+    <None Include="core\suku_core\action.inl" />
+    <None Include="core\suku_core\object.inl" />
+    <None Include="core\suku_core\room.inl" />
+    <None Include="core\suku_core\object_collision_pool.inl" />
+    <None Include="core\suku_core\room_pool.inl" />
+    <None Include="core\suku_core\sprite.inl" />
+    <None Include="core\suku_core\suku_property.inl" />
+    <None Include="core\suku_core\tile.inl" />
+    <None Include="core\suku_draw\scale_mode.inl" />
+    <None Include="core\suku_foundation\suku_save.inl" />
+    <None Include="core\suku_foundation\suku_type.inl" />
+    <None Include="core\suku_foundation\var.inl" />
     <None Include="suku_preset_objects\ui\UILayout.inl" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="suku_icon.ico" />
-    <Image Include="suku_icon_small.ico" />
+    <Image Include="core\suku_icon.ico" />
+    <Image Include="core\suku_icon_small.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
