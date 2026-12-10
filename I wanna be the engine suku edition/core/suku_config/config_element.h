@@ -38,7 +38,10 @@ namespace suku
 		ConfigElement(const String& _category, const String& _name, T _defaultValue, std::vector<T> _valueList);
 		void setValue(T _value);
 		T value()const;
-		T getValue()const { return value(); }
+		// alias
+			T getValue()const { return value(); }
+			T get()const { return value(); }
+
 		bool hasRangeConstraint()const { return hasRangeConstraint_; }
 		bool hasListConstraint()const { return hasListConstraint_; }
 

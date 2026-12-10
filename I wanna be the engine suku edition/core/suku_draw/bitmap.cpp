@@ -765,49 +765,54 @@ namespace suku
 	{
 		if (d2dBitmap_ == nullptr)
 			return 0;
-		return d2dBitmap_->GetPixelSize().width;
+		return d2dBitmap_->GetPixelSize().width / sizeScaler_;
 	}
 
 	UINT RenderBitmap::getHeight() const
 	{
 		if (d2dBitmap_ == nullptr)
 			return 0;
-		return d2dBitmap_->GetPixelSize().height;
+		return d2dBitmap_->GetPixelSize().height / sizeScaler_;
 	}
 
 	void RenderBitmap::paint(float _alpha) const
 	{
-		setPaintingTransform(translation(0, 0));
+		float scaler = 1.0f / static_cast<float>(sizeScaler_);
+		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(0, 0));
 		drawBitmap(d2dBitmap_);
 	}
 
 	void RenderBitmap::paint(float _x, float _y, float _alpha) const
 	{
-		setPaintingTransform(translation(_x, _y));
+		float scaler = 1.0f / static_cast<float>(sizeScaler_);
+		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(_x, _y));
 		drawBitmap(d2dBitmap_, _alpha);
 	}
 
 	void RenderBitmap::paint(float _x, float _y, Transform _transform, float _alpha) const
 	{
-		setPaintingTransform(translation(_x, _y) + _transform);
+		float scaler = 1.0f / static_cast<float>(sizeScaler_);
+		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(_x, _y) + _transform);
 		drawBitmap(d2dBitmap_, _alpha);
 	}
 
 	void RenderBitmap::paint(Transform _transform, float _alpha) const
 	{
-		setPaintingTransform(_transform);
+		float scaler = 1.0f / static_cast<float>(sizeScaler_);
+		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + _transform);
 		drawBitmap(d2dBitmap_, _alpha);
 	}
 
 	void RenderBitmap::paint(float _x, float _y, float _partX, float _partY, float _partWidth, float _partHeight, float _alpha)
 	{
-		setPaintingTransform(translation(_x, _y));
+		float scaler = 1.0f / static_cast<float>(sizeScaler_);
+		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(_x, _y));
 		drawBitmap(d2dBitmap_,
 			D2D1_RECT_F{
-				_partX,
-				_partY,
-				_partX + _partWidth,
-				_partY + _partHeight
+				_partX * scaler,
+				_partY * scaler,
+				_partX * scaler + _partWidth * scaler,
+				_partY * scaler + _partHeight * scaler
 			},
 			_alpha
 		);
@@ -815,13 +820,14 @@ namespace suku
 
 	void RenderBitmap::paint(float _x, float _y, float _partX, float _partY, float _partWidth, float _partHeight, Transform _transform, float _alpha)
 	{
-		setPaintingTransform(translation(_x, _y) + _transform);
+		float scaler = 1.0f / static_cast<float>(sizeScaler_);
+		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(_x, _y) + _transform);
 		drawBitmap(d2dBitmap_,
 			D2D1_RECT_F{
-				_partX,
-				_partY,
-				_partX + _partWidth,
-				_partY + _partHeight
+				_partX * scaler,
+				_partY * scaler,
+				_partX * scaler + _partWidth * scaler,
+				_partY * scaler + _partHeight * scaler
 			},
 			_alpha
 		);
@@ -829,13 +835,14 @@ namespace suku
 
 	void RenderBitmap::paint(float _partX, float _partY, float _partWidth, float _partHeight, Transform _transform, float _alpha)
 	{
-		setPaintingTransform(_transform);
+		float scaler = 1.0f / static_cast<float>(sizeScaler_);
+		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + _transform);
 		drawBitmap(d2dBitmap_,
 			D2D1_RECT_F{
-				_partX,
-				_partY,
-				_partX + _partWidth,
-				_partY + _partHeight
+				_partX * scaler,
+				_partY * scaler,
+				_partX * scaler + _partWidth * scaler,
+				_partY * scaler + _partHeight * scaler
 			},
 			_alpha
 		);

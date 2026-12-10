@@ -92,10 +92,9 @@ namespace suku
 	public:
 		RenderBitmap() = default;
 		// Create bitmap from D2D bitmap
-		explicit RenderBitmap(ComPtr<ID2D1Bitmap1> _d2dBitmap) : d2dBitmap_(_d2dBitmap) {}
-		// Constructors from COM bitmaps: use ComPtr to avoid raw COM pointers
-		RenderBitmap(const RenderBitmap& _otherBitmap) : d2dBitmap_(_otherBitmap.d2dBitmap_) {}
-		RenderBitmap(RenderBitmap&& _otherBitmap)noexcept : d2dBitmap_(std::move(_otherBitmap.d2dBitmap_)) {}
+		explicit RenderBitmap(ComPtr<ID2D1Bitmap1> _d2dBitmap, int _sizeScaler = 1) : d2dBitmap_(_d2dBitmap), sizeScaler_(_sizeScaler) {}
+		RenderBitmap(const RenderBitmap& _otherBitmap) : d2dBitmap_(_otherBitmap.d2dBitmap_), sizeScaler_(_otherBitmap.sizeScaler_) {}
+		RenderBitmap(RenderBitmap&& _otherBitmap)noexcept : d2dBitmap_(std::move(_otherBitmap.d2dBitmap_)), sizeScaler_(_otherBitmap.sizeScaler_) {}
 
 		ComPtr<ID2D1Bitmap1> getD2DBitmap() { return d2dBitmap_; }
 		UINT getWidth()const;
@@ -113,5 +112,6 @@ namespace suku
 		friend class PaintLayer;
 	private:
 		ComPtr<ID2D1Bitmap1> d2dBitmap_ = nullptr;
+		int sizeScaler_ = 1;
 	};
 }

@@ -5,6 +5,7 @@
 #include <stack>
 #include <wrl/client.h>
 #include <suku_draw/transform.h>
+#include <suku_config/config_element.h>
 #include <vector>
 
 namespace suku
@@ -54,5 +55,11 @@ namespace suku
 		ComPtr<ID2D1Bitmap1> pLayerBitmap_;
 		UINT width_ = 0;
 		UINT height_ = 0;
+	};
+
+	class PaintLayerConfig
+	{
+	public:
+		inline static ConfigElement<int> layerScaler{ "Graphics", "layerScaler", 2, 1, 4 };
 	};
 }
