@@ -237,8 +237,6 @@ namespace suku
 		requires std::is_base_of_v<UIElement, T>&& std::is_base_of_v<IFocusable, T>
 	inline void UILayoutVerticalSelectable<T>::onUnfocus()
 	{
-		if (!isFocused())
-			return;
 		if (selectedElementIndex_ == -1)
 			return;
 		this->subElements_[selectedElementIndex_]->unfocus();
