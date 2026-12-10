@@ -124,8 +124,14 @@ namespace suku
 		void setPaintingTransform(Transform _transform)
 		{
 			auto paintLayer = PaintLayer::getCurrentPaintLayer();
-			auto basicTransform = paintLayer ? paintLayer->getBasicTransform() : Transform();
-			pD2DContext->SetTransform((basicTransform + _transform).getMatrix());
+			Transform basicTransform = Transform();
+			if (paintLayer != nullptr)
+			{
+				basicTransform = scale(0, 0, PaintLayerConfig::layerScaler.get()) + paintLayer->getBasicTransform();
+			}
+			pD2DContext->SetTransform(
+				(basicTransform + _transform).getMatrix()
+			);
 		}
 		
 		ComPtr<ID2D1SolidColorBrush> createSolidColorBrush(Color _color)

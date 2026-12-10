@@ -27,6 +27,7 @@ namespace suku
 
 	Transform translation(float _shiftX, float _shiftY);
 	Transform rotation(float _rotateCenterX, float _rotateCenterY, float _angle);
+	Transform scale(float _centerX, float _centerY, float _scale);
 	Transform scale(float _centerX, float _centerY, float _scaleX, float _scaleY);
 	Transform skew(float _centerX, float _centerY, float _angleX, float _angleY);
 

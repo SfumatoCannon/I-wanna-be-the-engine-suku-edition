@@ -36,6 +36,8 @@ namespace suku
 		//void paint(Transform _transform)const;
 	protected:
 		ComPtr<ID2D1Effect> pEffect_ = nullptr;
+		int renderBitmapScaler_ = 1;
+		std::unique_ptr<Effect> renderBitmapScaleEffect_ = nullptr;
 	};
 
 	class EffectCut : public Effect

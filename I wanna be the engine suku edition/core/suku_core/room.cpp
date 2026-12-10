@@ -402,30 +402,7 @@ namespace suku
 		auto& targetPaintArray = paintArray_[&_layer];
 		_layer.beginDraw();
 		onPaintStart(_layer);
-		//auto work = [&]() {
-		//	for (auto& [id, objArray] : targetPaintArray)
-		//	{
-		//		for (auto iter = objArray.begin(); iter != objArray.end();)
-		//		{
-		//			Object* obj = (*iter).get();
-		//			if (obj->removeTag_)
-		//			{
-		//				iter = objArray.erase(iter);
-		//				continue;
-		//			}
 
-		//			if (!obj->visible)
-		//			{
-		//				iter++;
-		//				continue;
-		//			}
-
-		//			obj->onPaint();
-
-		//			iter++;
-		//		}
-		//	}
-		//	};
 		auto work = [=]() { ActionManager::getPntInstance().execute(this); };
 		work();
 		if (&_layer == &displayLayer)
@@ -459,8 +436,8 @@ namespace suku
 		onPaintStart();
 
 		displayLayer.setBasicTransform(camera.getTransformToLayer());
-
-		auto pic = paintOnLayer(displayLayer);
+		
+		RenderBitmap pic = paintOnLayer(displayLayer);
 		static EffectTransform scaleEffect(ScaleMode::HighQualityCubic, false);
 		scaleEffect.setTransform(GameWindow::getPixelMappingTransform());
 		scaleEffect.setInput(pic);

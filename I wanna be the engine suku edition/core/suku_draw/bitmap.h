@@ -92,15 +92,15 @@ namespace suku
 	public:
 		RenderBitmap() = default;
 		// Create bitmap from D2D bitmap
-		explicit RenderBitmap(ComPtr<ID2D1Bitmap1> _d2dBitmap) : d2dBitmap_(_d2dBitmap) {}
-		// Constructors from COM bitmaps: use ComPtr to avoid raw COM pointers
-		RenderBitmap(const RenderBitmap& _otherBitmap) : d2dBitmap_(_otherBitmap.d2dBitmap_) {}
-		RenderBitmap(RenderBitmap&& _otherBitmap)noexcept : d2dBitmap_(std::move(_otherBitmap.d2dBitmap_)) {}
+		explicit RenderBitmap(ComPtr<ID2D1Bitmap1> _d2dBitmap, int _renderScaler = 1) : d2dBitmap_(_d2dBitmap), renderScaler_(_renderScaler) {}
+		RenderBitmap(const RenderBitmap& _otherBitmap) : d2dBitmap_(_otherBitmap.d2dBitmap_), renderScaler_(_otherBitmap.renderScaler_) {}
+		RenderBitmap(RenderBitmap&& _otherBitmap)noexcept : d2dBitmap_(std::move(_otherBitmap.d2dBitmap_)), renderScaler_(_otherBitmap.renderScaler_) {}
 
 		ComPtr<ID2D1Bitmap1> getD2DBitmap() { return d2dBitmap_; }
 		UINT getWidth()const;
 		UINT getHeight()const;
 		std::pair<UINT, UINT> getSize()const { return { getWidth(), getHeight() }; }
+		int getRenderScaler()const { return renderScaler_; }
 
 		void paint(float _alpha = 1.0f) const;
 		void paint(float _x, float _y, float _alpha = 1.0f) const;
@@ -113,5 +113,6 @@ namespace suku
 		friend class PaintLayer;
 	private:
 		ComPtr<ID2D1Bitmap1> d2dBitmap_ = nullptr;
+		int renderScaler_ = 1;
 	};
 }

@@ -16,6 +16,7 @@ namespace suku
 	void Effect::setInput(RenderBitmap& _renderBitmap, int _index)
 	{
 		pEffect_->SetInput(_index, _renderBitmap.getD2DBitmap().Get());
+		renderBitmapScaler_ = _renderBitmap.getRenderScaler();
 	}
 
 	void Effect::setInput(const Effect& _effect, int _index)
@@ -25,7 +26,15 @@ namespace suku
 
 	void Effect::paint() const
 	{
-		graphics_core::setPaintingTransform(Transform::Identity());
+		if (renderBitmapScaler_ == 1)
+		{
+			graphics_core::setPaintingTransform(Transform::Identity());
+		}
+		else
+		{
+			float scaler = 1.0f / static_cast<float>(renderBitmapScaler_);
+			graphics_core::setPaintingTransform(scale(0, 0, scaler));
+		}
 		graphics_core::drawEffect(pEffect_);
 	}
 

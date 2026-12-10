@@ -70,6 +70,14 @@ namespace suku
 		return Transform(D2D1::Matrix3x2F::Rotation(_angle, D2D1::Point2F(_rotateCenterX, _rotateCenterY)));
 	}
 
+	Transform scale(float _centerX, float _centerY, float _scale)
+	{
+		return Transform(D2D1::Matrix3x2F::Scale(
+			D2D1::SizeF(_scale, _scale),
+			D2D1::Point2F(_centerX, _centerY)
+		));
+	}
+
 	Transform scale(float _centerX, float _centerY, float _scaleX, float _scaleY)
 	{
 		return Transform(D2D1::Matrix3x2F::Scale(

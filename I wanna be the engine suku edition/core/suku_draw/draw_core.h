@@ -40,20 +40,20 @@ namespace suku
 		void drawBitmap(
 			const ComPtr<ID2D1Bitmap1>& _bitmap,
 			float _opacity = 1.0,
-			ScaleMode _scaleMode = ScaleMode::Linear
+			ScaleMode _scaleMode = ScaleMode::NearestNeighbor
 		);
 		void drawBitmap(
 			const ComPtr<ID2D1Bitmap1>& _bitmap,
 			const D2D1_RECT_F& _destRect,
 			const D2D1_RECT_F& _srcRect,
 			float _opacity = 1.0,
-			ScaleMode _scaleMode = ScaleMode::Linear
+			ScaleMode _scaleMode = ScaleMode::NearestNeighbor
 		);
 		void drawBitmap(
 			const ComPtr<ID2D1Bitmap1>& _bitmap,
 			const D2D1_RECT_F& _srcRect,
 			float _opacity = 1.0,
-			ScaleMode _scaleMode = ScaleMode::Linear
+			ScaleMode _scaleMode = ScaleMode::NearestNeighbor
 		);
 		void drawEffect(
 			const ComPtr<ID2D1Effect>& _effect,
