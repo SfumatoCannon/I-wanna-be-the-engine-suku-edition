@@ -8,6 +8,16 @@
 
 namespace suku
 {
+	void Effect::setInput(ComPtr<ID2D1Image> _d2dImage, int _index)
+	{
+		pEffect_->SetInput(_index, _d2dImage.Get());
+	}
+
+	void Effect::getOutput(ComPtr<ID2D1Image>& _d2dImage)
+	{
+		pEffect_->GetOutput(_d2dImage.GetAddressOf());
+	}
+
 	void Effect::setInput(Bitmap& _bitmap, int _index)
 	{
 		pEffect_->SetInput(_index, _bitmap.getD2DBitmap().Get());
@@ -15,8 +25,7 @@ namespace suku
 
 	void Effect::setInput(RenderBitmap& _renderBitmap, int _index)
 	{
-		pEffect_->SetInput(_index, _renderBitmap.getD2DBitmap().Get());
-		renderBitmapScaler_ = _renderBitmap.getRenderScaler();
+		pEffect_->SetInput(_index, _renderBitmap.getD2DImage().Get());
 	}
 
 	void Effect::setInput(const Effect& _effect, int _index)
@@ -24,17 +33,16 @@ namespace suku
 		pEffect_->SetInputEffect(_index, _effect.pEffect_.Get());
 	}
 
+	RenderBitmap Effect::getOutput()
+	{
+		RenderBitmap result;
+		pEffect_->GetOutput(result.getD2DImage().GetAddressOf());
+		return result;
+	}
+
 	void Effect::paint() const
 	{
-		if (renderBitmapScaler_ == 1)
-		{
-			graphics_core::setPaintingTransform(Transform::Identity());
-		}
-		else
-		{
-			float scaler = 1.0f / static_cast<float>(renderBitmapScaler_);
-			graphics_core::setPaintingTransform(scale(0, 0, scaler));
-		}
+		graphics_core::setPaintingTransform(Transform::Identity());
 		graphics_core::drawEffect(pEffect_);
 	}
 
@@ -131,7 +139,7 @@ namespace suku
 
 	void EffectOpacityMask::setMaskBitmap(RenderBitmap& _maskBitmap)
 	{
-		pEffect_->SetInput(1, _maskBitmap.getD2DBitmap().Get());
+		pEffect_->SetInput(1, _maskBitmap.getD2DImage().Get());
 	}
 
 	EffectCut::EffectCut(bool _isAtlasMode) : isAtlasMode_(_isAtlasMode)

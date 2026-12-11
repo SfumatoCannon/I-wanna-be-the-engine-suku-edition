@@ -26,18 +26,21 @@ namespace suku
 	class Effect
 	{
 	public:
+		void setInput(ComPtr<ID2D1Image> _d2dImage, int _index = 0);
+		void getOutput(ComPtr<ID2D1Image>& _d2dImage);
 
 		void setInput(Bitmap& _bitmap, int _index = 0);
 		void setInput(RenderBitmap& _renderBitmap, int _index = 0);
 		void setInput(const Effect& _effect, int _index = 0);
+		
+		RenderBitmap getOutput();
+
 		void paint()const;
 		//void paint(float _x, float _y)const;
 		//void paint(float _x, float _y, Transform _transform)const;
 		//void paint(Transform _transform)const;
 	protected:
 		ComPtr<ID2D1Effect> pEffect_ = nullptr;
-		int renderBitmapScaler_ = 1;
-		std::unique_ptr<Effect> renderBitmapScaleEffect_ = nullptr;
 	};
 
 	class EffectCut : public Effect

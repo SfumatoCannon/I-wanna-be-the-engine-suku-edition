@@ -3,6 +3,7 @@
 #include "color.h"
 #include "draw_core.h"
 #include "transform.h"
+#include "effect.h"
 #include <suku_foundation/codec.h>
 #include <suku_foundation/message.h>
 #include <suku_foundation/file.h>
@@ -761,90 +762,87 @@ namespace suku
 			});
 	}
 
-	UINT RenderBitmap::getWidth() const
+	RenderBitmap::RenderBitmap(ComPtr<ID2D1Bitmap1> _d2dBitmap, int _renderScaler)
 	{
-		if (d2dBitmap_ == nullptr)
-			return 0;
-		return d2dBitmap_->GetPixelSize().width / renderScaler_;
-	}
+		if (_renderScaler == 1)
+		{
+			d2dImage_ = _d2dBitmap;
+			auto size = getBitmapSize(_d2dBitmap);
+			width_ = static_cast<float>(size.first);
+			height_ = static_cast<float>(size.second);
+		}
+		else
+		{
+			EffectTransform scalerEffect(ScaleMode::HighQualityCubic);
+			scalerEffect.setTransform(scale(0.0f, 0.0f, 1.0f / static_cast<float>(_renderScaler)));
+			scalerEffect.setInput(_d2dBitmap);
+			scalerEffect.getOutput(d2dImage_);
 
-	UINT RenderBitmap::getHeight() const
-	{
-		if (d2dBitmap_ == nullptr)
-			return 0;
-		return d2dBitmap_->GetPixelSize().height / renderScaler_;
+			auto size = getBitmapSize(_d2dBitmap);
+			width_ = static_cast<float>(size.first) / static_cast<float>(_renderScaler);
+			height_ = static_cast<float>(size.second) / static_cast<float>(_renderScaler);
+		}
 	}
 
 	void RenderBitmap::paint(float _alpha) const
 	{
-		float scaler = 1.0f / static_cast<float>(renderScaler_);
-		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(0, 0));
-		drawBitmap(d2dBitmap_);
+		drawImage(d2dImage_);
 	}
 
 	void RenderBitmap::paint(float _x, float _y, float _alpha) const
 	{
-		float scaler = 1.0f / static_cast<float>(renderScaler_);
-		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(_x, _y));
-		drawBitmap(d2dBitmap_, _alpha);
+		setPaintingTransform(translation(_x, _y));
+		drawImage(d2dImage_);
 	}
 
 	void RenderBitmap::paint(float _x, float _y, Transform _transform, float _alpha) const
 	{
-		float scaler = 1.0f / static_cast<float>(renderScaler_);
-		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(_x, _y) + _transform);
-		drawBitmap(d2dBitmap_, _alpha);
+		setPaintingTransform(translation(_x, _y) + _transform);
+		drawImage(d2dImage_);
 	}
 
 	void RenderBitmap::paint(Transform _transform, float _alpha) const
 	{
-		float scaler = 1.0f / static_cast<float>(renderScaler_);
-		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + _transform);
-		drawBitmap(d2dBitmap_, _alpha);
+		setPaintingTransform(_transform);
+		drawImage(d2dImage_);
 	}
 
 	void RenderBitmap::paint(float _x, float _y, float _partX, float _partY, float _partWidth, float _partHeight, float _alpha)
 	{
-		float scaler = 1.0f / static_cast<float>(renderScaler_);
-		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(_x, _y));
-		drawBitmap(d2dBitmap_,
+		setPaintingTransform(translation(_x, _y));
+		drawImage(d2dImage_,
 			D2D1_RECT_F{
-				_partX * scaler,
-				_partY * scaler,
-				_partX * scaler + _partWidth * scaler,
-				_partY * scaler + _partHeight * scaler
-			},
-			_alpha
+				_partX,
+				_partY,
+				_partX + _partWidth,
+				_partY + _partHeight
+			}
 		);
 	}
 
 	void RenderBitmap::paint(float _x, float _y, float _partX, float _partY, float _partWidth, float _partHeight, Transform _transform, float _alpha)
 	{
-		float scaler = 1.0f / static_cast<float>(renderScaler_);
-		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + translation(_x, _y) + _transform);
-		drawBitmap(d2dBitmap_,
+		setPaintingTransform(translation(_x, _y) + _transform);
+		drawImage(d2dImage_,
 			D2D1_RECT_F{
-				_partX * scaler,
-				_partY * scaler,
-				_partX * scaler + _partWidth * scaler,
-				_partY * scaler + _partHeight * scaler
-			},
-			_alpha
+				_partX,
+				_partY,
+				_partX + _partWidth,
+				_partY + _partHeight
+			}
 		);
 	}
 
 	void RenderBitmap::paint(float _partX, float _partY, float _partWidth, float _partHeight, Transform _transform, float _alpha)
 	{
-		float scaler = 1.0f / static_cast<float>(renderScaler_);
-		setPaintingTransform(scale(0.0f, 0.0f, scaler, scaler) + _transform);
-		drawBitmap(d2dBitmap_,
+		setPaintingTransform(_transform);
+		drawImage(d2dImage_,
 			D2D1_RECT_F{
-				_partX * scaler,
-				_partY * scaler,
-				_partX * scaler + _partWidth * scaler,
-				_partY * scaler + _partHeight * scaler
-			},
-			_alpha
+				_partX,
+				_partY,
+				_partX + _partWidth,
+				_partY + _partHeight
+			}
 		);
 	}
 }

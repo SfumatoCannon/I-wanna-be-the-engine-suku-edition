@@ -225,6 +225,24 @@ namespace suku
 			);
 		}
 
+		void drawImage(const ComPtr<ID2D1Image>& _image, ScaleMode _scaleMode)
+		{
+			pD2DContext->DrawImage(
+				_image.Get(),
+				ScaleModeTranslator::toNative<D2D1_INTERPOLATION_MODE>(_scaleMode)
+			);
+		}
+
+		void drawImage(const ComPtr<ID2D1Image>& _image, const D2D1_RECT_F& _srcRect, ScaleMode _scaleMode)
+		{
+			pD2DContext->DrawImage(
+				_image.Get(),
+				nullptr,
+				&_srcRect,
+				ScaleModeTranslator::toNative<D2D1_INTERPOLATION_MODE>(_scaleMode)
+			);
+		}
+
 		void drawEffect(const ComPtr<ID2D1Effect>& _effect, ScaleMode _scaleMode)
 		{
 			pD2DContext->DrawImage(

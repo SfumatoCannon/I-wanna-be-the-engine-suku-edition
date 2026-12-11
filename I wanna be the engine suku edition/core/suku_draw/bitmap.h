@@ -92,15 +92,14 @@ namespace suku
 	public:
 		RenderBitmap() = default;
 		// Create bitmap from D2D bitmap
-		explicit RenderBitmap(ComPtr<ID2D1Bitmap1> _d2dBitmap, int _renderScaler = 1) : d2dBitmap_(_d2dBitmap), renderScaler_(_renderScaler) {}
-		RenderBitmap(const RenderBitmap& _otherBitmap) : d2dBitmap_(_otherBitmap.d2dBitmap_), renderScaler_(_otherBitmap.renderScaler_) {}
-		RenderBitmap(RenderBitmap&& _otherBitmap)noexcept : d2dBitmap_(std::move(_otherBitmap.d2dBitmap_)), renderScaler_(_otherBitmap.renderScaler_) {}
+		explicit RenderBitmap(ComPtr<ID2D1Bitmap1> _d2dBitmap, int _renderScaler = 1);
+		RenderBitmap(const RenderBitmap& _otherBitmap) : d2dImage_(_otherBitmap.d2dImage_) {}
+		RenderBitmap(RenderBitmap&& _otherBitmap)noexcept : d2dImage_(std::move(_otherBitmap.d2dImage_)) {}
 
-		ComPtr<ID2D1Bitmap1> getD2DBitmap() { return d2dBitmap_; }
-		UINT getWidth()const;
-		UINT getHeight()const;
+		ComPtr<ID2D1Image> getD2DImage() { return d2dImage_; }
+		UINT getWidth()const { return width_; }
+		UINT getHeight()const { return height_; }
 		std::pair<UINT, UINT> getSize()const { return { getWidth(), getHeight() }; }
-		int getRenderScaler()const { return renderScaler_; }
 
 		void paint(float _alpha = 1.0f) const;
 		void paint(float _x, float _y, float _alpha = 1.0f) const;
@@ -112,7 +111,8 @@ namespace suku
 
 		friend class PaintLayer;
 	private:
-		ComPtr<ID2D1Bitmap1> d2dBitmap_ = nullptr;
-		int renderScaler_ = 1;
+		ComPtr<ID2D1Image> d2dImage_ = nullptr;
+		float width_ = 0;
+		float height_ = 0;
 	};
 }
