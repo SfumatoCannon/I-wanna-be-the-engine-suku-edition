@@ -103,12 +103,12 @@ namespace suku
 			return;
 		if (selectedIndex_ == UINT_MAX)
 			return;
-		if (input::isKeyDown(VK_LEFT_ARROW))
+		if (input::isKeyDown(input::key_code::LEFT_ARROW))
 		{
 			if (selectedIndex_ > 0)
 				selectedIndex_--;
 		}
-		else if (input::isKeyDown(VK_RIGHT_ARROW))
+		else if (input::isKeyDown(input::key_code::RIGHT_ARROW))
 		{
 			if (selectedIndex_ < options_.size() - 1)
 				selectedIndex_++;

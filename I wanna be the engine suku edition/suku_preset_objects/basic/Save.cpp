@@ -6,7 +6,7 @@ namespace suku
 	void Save::onUpdateEnd()
 	{
 		bool saveAction = false;
-		if ((getCrashedObject<Player>() && input::isKeyDown(VK_Z)) || getCrashedObject<Bullet>())
+		if ((getCrashedObject<Player>() && input::isKeyDown(input::key_code::Z)) || getCrashedObject<Bullet>())
 		{
 			saveAction = true;
 		}

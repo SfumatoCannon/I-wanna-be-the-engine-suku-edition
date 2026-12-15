@@ -32,11 +32,11 @@ public:
 			}
 		);
 		create(Block(256 + 16, 256 + 16))->setCenterOffset(16,16)->addAction([=](Object* _this) {
-			if (input::isKeyHolding(VK_A))
+			if (input::isKeyHolding(input::key_code::A))
 			{
 				_this->angle+=30;
 			}
-			if (input::isKeyHolding(VK_D))
+			if (input::isKeyHolding(input::key_code::D))
 			{
 				_this->angle-=30;
 			}

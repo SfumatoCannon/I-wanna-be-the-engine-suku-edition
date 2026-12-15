@@ -13,7 +13,7 @@ namespace suku
 
 	void PausePage::onUpdate()
 	{
-		if (input::isKeyDown(VK_P))
+		if (input::isKeyDown(input::key_code::P))
 		{
 			if (!isPaused_)
 			{

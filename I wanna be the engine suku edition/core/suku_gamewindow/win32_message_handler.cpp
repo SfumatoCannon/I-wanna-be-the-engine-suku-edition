@@ -52,11 +52,11 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	case WM_INPUT:
 	{
 		std::pair<UINT, USHORT> inputResult = suku::input::onWindowInput(lParam);
-		if (inputResult.first == INPUT_KEYDOWN && inputResult.second == VK_F3)
+		if (inputResult.first == key_code::INPUT_KEYDOWN && inputResult.second == VK_F3)
 		{
 			suku::GameWindow::resetDisplaySizeToDefault();
 		}
-		if (inputResult.first == INPUT_KEYDOWN && inputResult.second == VK_F4)
+		if (inputResult.first == key_code::INPUT_KEYDOWN && inputResult.second == VK_F4)
 		{
 			static bool fullscreenTag = false;
 			fullscreenTag = !fullscreenTag;

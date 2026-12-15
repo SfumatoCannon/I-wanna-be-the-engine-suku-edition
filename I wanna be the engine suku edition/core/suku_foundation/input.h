@@ -1,58 +1,6 @@
 #pragma once
-#include <queue>
+#include <utility>
 #include <windows.h>
-
-namespace suku
-{
-	constexpr USHORT VK_0 = 0x30;
-	constexpr USHORT VK_1 = 0x31;
-	constexpr USHORT VK_2 = 0x32;
-	constexpr USHORT VK_3 = 0x33;
-	constexpr USHORT VK_4 = 0x34;
-	constexpr USHORT VK_5 = 0x35;
-	constexpr USHORT VK_6 = 0x36;
-	constexpr USHORT VK_7 = 0x37;
-	constexpr USHORT VK_8 = 0x38;
-	constexpr USHORT VK_9 = 0x39;
-	constexpr USHORT VK_A = 0x41;
-	constexpr USHORT VK_B = 0x42;
-	constexpr USHORT VK_C = 0x43;
-	constexpr USHORT VK_D = 0x44;
-	constexpr USHORT VK_E = 0x45;
-	constexpr USHORT VK_F = 0x46;
-	constexpr USHORT VK_G = 0x47;
-	constexpr USHORT VK_H = 0x48;
-	constexpr USHORT VK_I = 0x49;
-	constexpr USHORT VK_J = 0x4A;
-	constexpr USHORT VK_K = 0x4B;
-	constexpr USHORT VK_L = 0x4C;
-	constexpr USHORT VK_M = 0x4D;
-	constexpr USHORT VK_N = 0x4E;
-	constexpr USHORT VK_O = 0x4F;
-	constexpr USHORT VK_P = 0x50;
-	constexpr USHORT VK_Q = 0x51;
-	constexpr USHORT VK_R = 0x52;
-	constexpr USHORT VK_S = 0x53;
-	constexpr USHORT VK_T = 0x54;
-	constexpr USHORT VK_U = 0x55;
-	constexpr USHORT VK_V = 0x56;
-	constexpr USHORT VK_W = 0x57;
-	constexpr USHORT VK_X = 0x58;
-	constexpr USHORT VK_Y = 0x59;
-	constexpr USHORT VK_Z = 0x5A;
-	constexpr USHORT VK_LEFT_ARROW = VK_LEFT;
-	constexpr USHORT VK_UP_ARROW = VK_UP;
-	constexpr USHORT VK_RIGHT_ARROW = VK_RIGHT;
-	constexpr USHORT VK_DOWN_ARROW = VK_DOWN;
-	constexpr USHORT VK_ESC = VK_ESCAPE;
-	constexpr USHORT VK_ALT = VK_MENU;
-	constexpr USHORT VK_LEFT_ALT = VK_LMENU;
-	constexpr USHORT VK_RIGHT_ALT = VK_RMENU;
-	constexpr USHORT VK_CTRL = VK_CONTROL;
-	constexpr USHORT VK_LEFT_CTRL = VK_LCONTROL;
-	constexpr USHORT VK_RIGHT_CTRL = VK_RCONTROL;
-	constexpr USHORT VK_BACKSPACE = VK_BACK;
-}
 
 namespace suku::input
 {
@@ -64,6 +12,71 @@ namespace suku::input
 	void frameStateUpdate();
 	void resetKeyState();
 
-	constexpr UINT INPUT_KEYDOWN = 0x01;
-	constexpr UINT INPUT_KEYUP = 0x02;
+	namespace key_code
+	{
+		constexpr UINT INPUT_KEYDOWN = 0x01;
+		constexpr UINT INPUT_KEYUP = 0x02;
+
+		constexpr USHORT KEY_0 = 0x30;
+		constexpr USHORT KEY_1 = 0x31;
+		constexpr USHORT KEY_2 = 0x32;
+		constexpr USHORT KEY_3 = 0x33;
+		constexpr USHORT KEY_4 = 0x34;
+		constexpr USHORT KEY_5 = 0x35;
+		constexpr USHORT KEY_6 = 0x36;
+		constexpr USHORT KEY_7 = 0x37;
+		constexpr USHORT KEY_8 = 0x38;
+		constexpr USHORT KEY_9 = 0x39;
+		constexpr USHORT NUMPAD_0 = 0x60;
+		constexpr USHORT NUMPAD_1 = 0x61;
+		constexpr USHORT NUMPAD_2 = 0x62;
+		constexpr USHORT NUMPAD_3 = 0x63;
+		constexpr USHORT NUMPAD_4 = 0x64;
+		constexpr USHORT NUMPAD_5 = 0x65;
+		constexpr USHORT NUMPAD_6 = 0x66;
+		constexpr USHORT NUMPAD_7 = 0x67;
+		constexpr USHORT NUMPAD_8 = 0x68;
+		constexpr USHORT NUMPAD_9 = 0x69;
+		constexpr USHORT A = 0x41;
+		constexpr USHORT B = 0x42;
+		constexpr USHORT C = 0x43;
+		constexpr USHORT D = 0x44;
+		constexpr USHORT E = 0x45;
+		constexpr USHORT F = 0x46;
+		constexpr USHORT G = 0x47;
+		constexpr USHORT H = 0x48;
+		constexpr USHORT I = 0x49;
+		constexpr USHORT J = 0x4A;
+		constexpr USHORT K = 0x4B;
+		constexpr USHORT L = 0x4C;
+		constexpr USHORT M = 0x4D;
+		constexpr USHORT N = 0x4E;
+		constexpr USHORT O = 0x4F;
+		constexpr USHORT P = 0x50;
+		constexpr USHORT Q = 0x51;
+		constexpr USHORT R = 0x52;
+		constexpr USHORT S = 0x53;
+		constexpr USHORT T = 0x54;
+		constexpr USHORT U = 0x55;
+		constexpr USHORT V = 0x56;
+		constexpr USHORT W = 0x57;
+		constexpr USHORT X = 0x58;
+		constexpr USHORT Y = 0x59;
+		constexpr USHORT Z = 0x5A;
+		constexpr USHORT LEFT_ARROW = 0x25;
+		constexpr USHORT UP_ARROW = 0x26;
+		constexpr USHORT RIGHT_ARROW = 0x27;
+		constexpr USHORT DOWN_ARROW = 0x28;
+		constexpr USHORT ESC = 0x1B;
+		constexpr USHORT SHIFT = 0x10;
+		constexpr USHORT LEFT_SHIFT = 0xA0;
+		constexpr USHORT RIGHT_SHIFT = 0xA1;
+		constexpr USHORT ALT = 0x12;
+		constexpr USHORT LEFT_ALT = 0xA4;
+		constexpr USHORT RIGHT_ALT = 0xA5;
+		constexpr USHORT CTRL = 0x11;
+		constexpr USHORT LEFT_CTRL = 0xA2;
+		constexpr USHORT RIGHT_CTRL = 0xA3;
+		constexpr USHORT BACKSPACE = 0x08;
+	}
 }

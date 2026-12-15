@@ -59,7 +59,7 @@ namespace suku
 		UILayoutVerticalSelectable<ConfigOptionUIElement>::onUpdate();
 		if (!isFocused())
 			return;
-		if (input::isKeyUp(VK_Z))
+		if (input::isKeyUp(input::key_code::Z))
 		{
 			unfocus();
 		}

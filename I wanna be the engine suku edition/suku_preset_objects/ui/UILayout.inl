@@ -250,7 +250,7 @@ namespace suku
 			return;
 		if (isFocused() && this->subElements_.size() > 0)
 		{
-			if (input::isKeyDown(VK_DOWN))
+			if (input::isKeyDown(input::key_code::DOWN_ARROW))
 			{
 				if (selectedElementIndex_ < this->subElements_.size() - 1)
 				{
@@ -268,7 +268,7 @@ namespace suku
 				}
 
 			}
-			else if (input::isKeyDown(VK_UP))
+			else if (input::isKeyDown(input::key_code::UP_ARROW))
 			{
 				if (selectedElementIndex_ > 0)
 				{

@@ -33,7 +33,7 @@ RoomSelectSave::RoomSelectSave()
 void RoomSelectSave::onUpdateStart()
 {
 	auto choiceUI = choiceUIElement[selectedSaveIndex_];
-	if (input::isKeyDown(VK_LEFT_ARROW))
+	if (input::isKeyDown(input::key_code::LEFT_ARROW))
 	{
 		if (choiceUI->visible == false)
 		{
@@ -41,7 +41,7 @@ void RoomSelectSave::onUpdateStart()
 				selectedSaveIndex_--;
 		}
 	}
-	else if (input::isKeyDown(VK_RIGHT_ARROW))
+	else if (input::isKeyDown(input::key_code::RIGHT_ARROW))
 	{
 		if (choiceUI->visible == false)
 		{
@@ -49,7 +49,7 @@ void RoomSelectSave::onUpdateStart()
 				selectedSaveIndex_++;
 		}
 	}
-	else if (input::isKeyDown(VK_SHIFT))
+	else if (input::isKeyDown(input::key_code::SHIFT))
 	{
 		if (choiceUI->visible == true)
 		{
@@ -72,7 +72,7 @@ void RoomSelectSave::onUpdateStart()
 		}
 	}
 
-	if (input::isKeyDown(VK_Z))
+	if (input::isKeyDown(input::key_code::Z))
 	{
 		if (choiceUI->visible == true)
 		{

@@ -18,12 +18,12 @@ namespace suku
 		if (!isFocused())
 			return;
 
-		if (input::isKeyDown(VK_LEFT))
+		if (input::isKeyDown(input::key_code::LEFT_ARROW))
 		{
 			pBindedConfig_->selectPrev();
 			onValueChanged_();
 		}
-		else if (input::isKeyDown(VK_RIGHT))
+		else if (input::isKeyDown(input::key_code::RIGHT_ARROW))
 		{
 			pBindedConfig_->selectNext();
 			onValueChanged_();

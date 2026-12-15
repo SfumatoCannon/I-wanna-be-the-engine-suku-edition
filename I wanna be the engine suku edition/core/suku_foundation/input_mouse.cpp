@@ -3,6 +3,7 @@
 #include "input.h"
 #include <suku_gamewindow/game_window.h>
 #include <windowsx.h>
+#include <queue>
 
 namespace suku::input
 {

@@ -245,7 +245,8 @@ namespace suku
 
 	void Player::handleInput()
 	{
-		if (input::isKeyDown(VK_R))
+		using namespace input;
+		if (isKeyDown(key_code::R))
 		{
 			if (inRoom_)
 			{
@@ -256,18 +257,18 @@ namespace suku
 		if (!isAlive())
 			return;
 
-		if (input::isKeyDown(VK_Z))
+		if (isKeyDown(key_code::Z))
 			shoot();
 
-		if (input::isKeyDown(VK_SHIFT))
+		if (isKeyDown(key_code::SHIFT))
 			startJump();
-		if (input::isKeyUp(VK_SHIFT))
+		if (isKeyUp(key_code::SHIFT))
 			stopJump();
 
-		if (isOnVineLeft_ && input::isKeyDown(VK_RIGHT_ARROW))
+		if (isOnVineLeft_ && isKeyDown(key_code::RIGHT_ARROW))
 		{
 			side_ = Direction::Right;
-			if (input::isKeyHolding(VK_SHIFT))
+			if (isKeyHolding(key_code::SHIFT))
 			{
 				vineJumpRight();
 			}
@@ -276,10 +277,10 @@ namespace suku
 				moveRight();
 			}
 		}
-		else if (isOnVineRight_ && input::isKeyDown(VK_LEFT_ARROW))
+		else if (isOnVineRight_ && isKeyDown(key_code::LEFT_ARROW))
 		{
 			side_ = Direction::Left;
-			if (input::isKeyHolding(VK_SHIFT))
+			if (isKeyHolding(key_code::SHIFT))
 			{
 				vineJumpLeft();
 			}
@@ -297,12 +298,12 @@ namespace suku
 			side_ = Direction::Left;
 		}
 
-		if (input::isKeyHolding(VK_RIGHT_ARROW) && !isOnVineRight_ && !isOnVineLeft_)
+		if (isKeyHolding(key_code::RIGHT_ARROW) && !isOnVineRight_ && !isOnVineLeft_)
 		{
 			side_ = Direction::Right;
 			moveRight();
 		}
-		else if (input::isKeyHolding(VK_LEFT_ARROW) && !isOnVineLeft_ && !isOnVineRight_)
+		else if (isKeyHolding(key_code::LEFT_ARROW) && !isOnVineLeft_ && !isOnVineRight_)
 		{
 			side_ = Direction::Left;
 			moveLeft();
@@ -348,7 +349,7 @@ namespace suku
 	{
 		using namespace suku::input;
 
-		if (totalVspeed() < 0 && (!isOnFloor_ || isKeyDown(VK_SHIFT)))
+		if (totalVspeed() < 0 && (!isOnFloor_ || isKeyDown(key_code::SHIFT)))
 			sprite_ = &sprJumping;
 		else if (!isOnFloor_ && totalVspeed() > (isOnPlatform_ ? 0.4 : 0))
 		{
@@ -358,7 +359,7 @@ namespace suku
 		}
 		else
 		{
-			if (isKeyHolding(VK_LEFT) || isKeyHolding(VK_RIGHT))
+			if (isKeyHolding(key_code::LEFT_ARROW) || isKeyHolding(key_code::RIGHT_ARROW))
 				sprite_ = &sprRunning;
 			else
 				sprite_ = &sprStanding;

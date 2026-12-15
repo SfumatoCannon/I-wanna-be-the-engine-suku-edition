@@ -35,7 +35,7 @@ namespace suku
 			if (!pConfigPage)
 				return;
 
-			if (input::isKeyDown(VK_BACK))
+			if (input::isKeyDown(input::key_code::BACKSPACE))
 			{
 				if (pConfigPage->isFocused())
 				{

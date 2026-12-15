@@ -1,4 +1,5 @@
 #include "input.h"
+#include <queue>
 
 namespace suku::input
 {
@@ -42,13 +43,13 @@ namespace suku::input
 				bool isKeyDown = !isKeyUpArray;
 				if (isKeyDown)
 				{
-					pushKeyMessage(INPUT_KEYDOWN, vKey);
-					return { INPUT_KEYDOWN, vKey };
+					pushKeyMessage(key_code::INPUT_KEYDOWN, vKey);
+					return { key_code::INPUT_KEYDOWN, vKey };
 				}
 				else // isKeyUpArray
 				{
-					pushKeyMessage(INPUT_KEYUP, vKey);
-					return { INPUT_KEYUP, vKey };
+					pushKeyMessage(key_code::INPUT_KEYUP, vKey);
+					return { key_code::INPUT_KEYUP, vKey };
 				}
 			}
 		}
@@ -71,13 +72,13 @@ namespace suku::input
 			keyMsg.pop();
 			switch (message)
 			{
-			case INPUT_KEYDOWN:
+			case key_code::INPUT_KEYDOWN:
 				if (!isKeyHoldingArray[keyCode])
 					isKeyDownArray[keyCode] = true;
 				isKeyHoldingArray[keyCode] = true;
 				isKeyUpArray[keyCode] = false;
 				break;
-			case INPUT_KEYUP:
+			case key_code::INPUT_KEYUP:
 				isKeyHoldingArray[keyCode] = false;
 				isKeyUpArray[keyCode] = true;
 				break;

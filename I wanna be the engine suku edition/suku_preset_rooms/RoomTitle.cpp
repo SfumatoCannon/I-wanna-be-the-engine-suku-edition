@@ -11,6 +11,6 @@ RoomTitle::RoomTitle()
 
 void RoomTitle::onUpdateStart()
 {
-	if (input::isKeyDown(VK_SHIFT))
+	if (input::isKeyDown(input::key_code::SHIFT))
 		gotoRoom<RoomSelectSave>();
 }
