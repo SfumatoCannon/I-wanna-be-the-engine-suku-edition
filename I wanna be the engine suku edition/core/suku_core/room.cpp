@@ -438,6 +438,7 @@ namespace suku
 		displayLayer.setBasicTransform(camera.getTransformToLayer());
 		
 		RenderBitmap pic = paintOnLayer(displayLayer);
+		graphics_core::setPaintingTransform(Transform());
 		graphics_core::drawImage(pic.getMappedD2DImage());
 
 		onPaintEnd();
@@ -457,6 +458,7 @@ namespace suku
 		displayLayer.setBasicTransform(camera.getTransformToLayer(_frameOffsetRate));
 
 		auto pic = paintOnLayer(displayLayer, _frameOffsetRate);
+		graphics_core::setPaintingTransform(Transform());
 		graphics_core::drawImage(pic.getMappedD2DImage());
 
 		onPaintEnd();

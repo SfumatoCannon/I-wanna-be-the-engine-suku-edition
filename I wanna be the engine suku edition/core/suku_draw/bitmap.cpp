@@ -799,11 +799,9 @@ namespace suku
 	ComPtr<ID2D1Image> RenderBitmap::getMappedD2DImage() const
 	{
 		static EffectTransform scaleEffect = EffectTransform(ScaleMode::HighQualityCubic, false);
-		Transform pixelMappingScaleTransform = GameWindow::getPixelMappingScaleTransform();
-		Transform pixelMappingTranslationTransform = GameWindow::getPixelMappingTranslationTransform();
+
 		scaleEffect.setInput(d2dImage_.Get());
-		scaleEffect.setTransform(
-			pixelMappingTranslationTransform + pixelMappingScaleTransform);
+		scaleEffect.setTransform(GameWindow::getPixelMappingTransform() + scaleCompenstationTransform_);
 		ComPtr<ID2D1Image> result;
 		scaleEffect.getOutput(result);
 		return result;
