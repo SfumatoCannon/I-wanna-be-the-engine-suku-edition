@@ -26,6 +26,11 @@ namespace suku
 		pLayerBitmap_ = createLayerBitmap(width_ * config::PaintLayerConfig::layerScaler.getValue(), height_ * config::PaintLayerConfig::layerScaler.getValue());
 	}
 
+	int PaintLayer::getScaler()
+	{
+		return config::PaintLayerConfig::layerScaler.getValue();
+	}
+
 	void PaintLayer::beginDraw()
 	{
 		currentLayerStateStack_.push(pLayerBitmap_);

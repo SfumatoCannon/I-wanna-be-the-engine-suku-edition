@@ -193,4 +193,27 @@ namespace suku
 		}
 		return pixelMappingTransform_;
 	}
+
+	float GameWindow::getPixelMappingScale()
+	{
+		Transform transform = getPixelMappingTransform();
+		return transform.getMatrix().m11;
+	}
+
+	Transform GameWindow::getPixelMappingScaleTransform()
+	{
+		return scale(0.0f, 0.0f, getPixelMappingScale());
+	}
+
+	std::pair<float, float> GameWindow::getPixelMappingTranslation()
+	{
+		Transform transform = getPixelMappingTransform();
+		return std::pair<float, float>(transform.getMatrix().dx, transform.getMatrix().dy);
+	}
+
+	Transform GameWindow::getPixelMappingTranslationTransform()
+	{
+		auto [tx, ty] = getPixelMappingTranslation();
+		return translation(tx, ty);
+	}
 }

@@ -41,6 +41,10 @@ namespace suku
 		static void onFocusChanged(bool _isFocused);
 
 		static Transform getPixelMappingTransform();
+		static float getPixelMappingScale();
+		static Transform getPixelMappingScaleTransform();
+		static std::pair<float, float> getPixelMappingTranslation();
+		static Transform getPixelMappingTranslationTransform();
 
 		inline static UINT defaultDisplayWidth = constants::window::widthLogical;
 		inline static UINT defaultDisplayHeight = constants::window::heightLogical;

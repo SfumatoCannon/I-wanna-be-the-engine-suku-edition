@@ -3,13 +3,14 @@
 #include "color.h"
 #include "draw_core.h"
 #include "transform.h"
-#include "effect.h"
+#include <suku_gamewindow/game_window.h>
 #include <suku_foundation/codec.h>
 #include <suku_foundation/message.h>
 #include <suku_foundation/file.h>
 #include <Windows.h>
+#include "effect.h"
 
-// Private functions declaration
+
 // ----------------------------------------------------------------------------
 namespace
 {
@@ -25,7 +26,7 @@ namespace
 	std::pair<UINT, UINT> getBitmapSize(const ComPtr<ID2D1Bitmap1>& _pBitmap);
 }
 // ----------------------------------------------------------------------------
-// End of private functions declaration
+
 
 namespace suku
 {
@@ -773,10 +774,8 @@ namespace suku
 		}
 		else
 		{
-			EffectTransform scalerEffect(ScaleMode::HighQualityCubic);
-			scalerEffect.setTransform(scale(0.0f, 0.0f, 1.0f / static_cast<float>(_renderScaler)));
-			scalerEffect.setInput(_d2dBitmap);
-			scalerEffect.getOutput(d2dImage_);
+			d2dImage_ = _d2dBitmap;
+			scaleCompenstationTransform_ = scale(0.0f, 0.0f, 1.0f / static_cast<float>(_renderScaler));
 
 			auto size = getBitmapSize(_d2dBitmap);
 			width_ = static_cast<float>(size.first) / static_cast<float>(_renderScaler);
@@ -784,6 +783,33 @@ namespace suku
 		}
 	}
 
+	ComPtr<ID2D1Image> RenderBitmap::getD2DImage() const
+	{
+		static EffectTransform scaleEffect = EffectTransform(ScaleMode::HighQualityCubic, false);
+		if (scaleCompenstationTransform_.isIdentity())
+			return d2dImage_;
+
+		scaleEffect.setInput(d2dImage_.Get());
+		scaleEffect.setTransform(scaleCompenstationTransform_);
+		ComPtr<ID2D1Image> result;
+		scaleEffect.getOutput(result);
+		return result;
+	}
+
+	ComPtr<ID2D1Image> RenderBitmap::getMappedD2DImage() const
+	{
+		static EffectTransform scaleEffect = EffectTransform(ScaleMode::HighQualityCubic, false);
+		Transform pixelMappingScaleTransform = GameWindow::getPixelMappingScaleTransform();
+		Transform pixelMappingTranslationTransform = GameWindow::getPixelMappingTranslationTransform();
+		scaleEffect.setInput(d2dImage_.Get());
+		scaleEffect.setTransform(
+			pixelMappingTranslationTransform + pixelMappingScaleTransform);
+		ComPtr<ID2D1Image> result;
+		scaleEffect.getOutput(result);
+		return result;
+	}
+
+	// need to fix below
 	void RenderBitmap::paint(float _alpha) const
 	{
 		drawImage(d2dImage_);

@@ -4,10 +4,11 @@
 #include <functional>
 #include <d2d1_1.h>
 #include <wincodec.h>
+#include "transform.h"
 
 namespace suku
 {
-    using Microsoft::WRL::ComPtr;
+	using Microsoft::WRL::ComPtr;
 	using memory::Array2D;
 	class Color;
 	class Transform;
@@ -96,7 +97,8 @@ namespace suku
 		RenderBitmap(const RenderBitmap& _otherBitmap) : d2dImage_(_otherBitmap.d2dImage_) {}
 		RenderBitmap(RenderBitmap&& _otherBitmap)noexcept : d2dImage_(std::move(_otherBitmap.d2dImage_)) {}
 
-		ComPtr<ID2D1Image> getD2DImage() { return d2dImage_; }
+		ComPtr<ID2D1Image> getD2DImage()const;
+		ComPtr<ID2D1Image> getMappedD2DImage()const;
 		UINT getWidth()const { return width_; }
 		UINT getHeight()const { return height_; }
 		std::pair<UINT, UINT> getSize()const { return { getWidth(), getHeight() }; }
@@ -112,6 +114,7 @@ namespace suku
 		friend class PaintLayer;
 	private:
 		ComPtr<ID2D1Image> d2dImage_ = nullptr;
+		Transform scaleCompenstationTransform_ = Transform();
 		float width_ = 0;
 		float height_ = 0;
 	};

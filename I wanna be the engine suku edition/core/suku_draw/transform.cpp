@@ -4,16 +4,6 @@
 
 namespace suku
 {
-	Transform::Transform()
-	{
-		matrix_ = D2D1::Matrix3x2F::Identity();
-	}
-
-	Transform::Transform(D2D1::Matrix3x2F _matrix)
-	{
-		matrix_ = _matrix;
-	}
-
 	void Transform::transformPoint(float* _pX, float* _pY)
 	{
 		auto transformedPoint = matrix_.TransformPoint(D2D1::Point2F(*_pX, *_pY));
@@ -27,7 +17,7 @@ namespace suku
 		return { transformedPoint.x, transformedPoint.y };
 	}
 
-	Transform Transform::invertTransform()
+	Transform Transform::invertTransform()const
 	{
 		D2D1::Matrix3x2F invertedMatrix = matrix_;
 		if (invertedMatrix.IsInvertible())
@@ -41,17 +31,11 @@ namespace suku
 
 	Transform Transform::operator+(const Transform& _x)const
 	{
-		//Transform resultTransform;
-		//resultTransform.matrix_.SetProduct(matrix_, _x.matrix_);
-		//return resultTransform;
 		return Transform(_x.matrix_ * matrix_);
 	}
 
 	Transform Transform::operator*(const Transform& _x)const
 	{
-		//Transform resultTransform;
-		//resultTransform.matrix_.SetProduct(matrix_, _x.matrix_);
-		//return resultTransform;
 		return Transform(matrix_ * _x.matrix_);
 	}
 

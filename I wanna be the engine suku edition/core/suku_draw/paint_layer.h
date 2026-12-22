@@ -22,7 +22,7 @@ namespace suku
 		PaintLayer(UINT _width, UINT _height) { newLayer(_width, _height); }
 		void newLayer(UINT _width, UINT _height);
 		void refreshScaler();
-		static int getScaler() { return config::PaintLayerConfig::layerScaler.getValue(); }
+		static int getScaler();
 
 		UINT getWidth() { return width_; }
 		UINT getHeight() { return height_; }

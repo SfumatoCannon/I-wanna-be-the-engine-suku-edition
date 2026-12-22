@@ -438,10 +438,7 @@ namespace suku
 		displayLayer.setBasicTransform(camera.getTransformToLayer());
 		
 		RenderBitmap pic = paintOnLayer(displayLayer);
-		static EffectTransform scaleEffect(ScaleMode::HighQualityCubic, false);
-		scaleEffect.setTransform(GameWindow::getPixelMappingTransform());
-		scaleEffect.setInput(pic);
-		scaleEffect.paint();
+		graphics_core::drawImage(pic.getMappedD2DImage());
 
 		onPaintEnd();
 	}
@@ -460,10 +457,7 @@ namespace suku
 		displayLayer.setBasicTransform(camera.getTransformToLayer(_frameOffsetRate));
 
 		auto pic = paintOnLayer(displayLayer, _frameOffsetRate);
-		static EffectTransform scaleEffect(ScaleMode::HighQualityCubic, false);
-		scaleEffect.setTransform(GameWindow::getPixelMappingTransform());
-		scaleEffect.setInput(pic);
-		scaleEffect.paint();
+		graphics_core::drawImage(pic.getMappedD2DImage());
 
 		onPaintEnd();
 	}

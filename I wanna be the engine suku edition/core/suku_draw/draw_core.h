@@ -57,12 +57,12 @@ namespace suku
 		);
 		void drawImage(
 			const ComPtr<ID2D1Image>& _image,
-			ScaleMode _scaleMode = ScaleMode::HighQualityCubic
+			ScaleMode _scaleMode = ScaleMode::NearestNeighbor
 		);
 		void drawImage(
 			const ComPtr<ID2D1Image>& _image,
 			const D2D1_RECT_F& _srcRect,
-			ScaleMode _scaleMode = ScaleMode::HighQualityCubic
+			ScaleMode _scaleMode = ScaleMode::NearestNeighbor
 		);
 		void drawEffect(
 			const ComPtr<ID2D1Effect>& _effect,

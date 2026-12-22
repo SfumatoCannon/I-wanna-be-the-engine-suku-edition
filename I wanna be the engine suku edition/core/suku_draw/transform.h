@@ -10,13 +10,15 @@ namespace suku
 	public:
 		const D2D1::Matrix3x2F& getMatrix() const { return matrix_;}
 
-		Transform();
-		Transform(D2D1::Matrix3x2F _matrix);
+		Transform() { matrix_ = D2D1::Matrix3x2F::Identity(); }
+		Transform(D2D1::Matrix3x2F _matrix) { matrix_ = _matrix; }
 		static Transform Identity() { return Transform(); }
+
+		bool isIdentity()const { return matrix_.IsIdentity(); }
 
 		void transformPoint(float* _x, float* _y);
 		Vector transformPoint(float _x, float _y);
-		Transform invertTransform();
+		Transform invertTransform()const;
 
 		Transform operator +(const Transform& _x)const;	//recommend using this
 		Transform operator *(const Transform& _x)const;
