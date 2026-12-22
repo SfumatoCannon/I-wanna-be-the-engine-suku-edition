@@ -1,5 +1,7 @@
 #include "ConfigPage.h"
 #include <suku_gamewindow/includes.h>
+#include <suku_core/room.h>
+#include <suku_core/room_pool.h>
 
 namespace suku
 {
@@ -25,6 +27,11 @@ namespace suku
 			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
 
 		make({ GameWindowConfig::isFullScreen, "Fullscreen" }, "fullscreen");
+
+		make({ config::PaintLayerConfig::layerScaler, "Layer Scaler",
+			"Sets the scaling factor for the internal rendering layer. Increasing this value can improve rendering quality at the cost of performance."
+			}, "layer-scaler")
+			->onValueChanged([]() { Room* r = RoomPool::getNowRoom(); if (r) r->getDisplayLayer().refreshScaler(); });
 
 		unfocus();
 	}

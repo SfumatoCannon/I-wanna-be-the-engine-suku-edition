@@ -38,6 +38,7 @@ namespace suku
 
 		Typecode getRoomId() const { return id_; }
 		const String& getName() const { return name_; }
+		PaintLayer& getDisplayLayer() { return displayLayer; }
 
 		bool isSavable(); // should define a room with ROOM_SAVABLE(T) macro if you want to save the room automatically
 

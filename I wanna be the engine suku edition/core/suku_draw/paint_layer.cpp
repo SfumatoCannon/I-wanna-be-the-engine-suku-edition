@@ -17,6 +17,13 @@ namespace suku
 	void PaintLayer::newLayer(UINT _width, UINT _height)
 	{
 		pLayerBitmap_ = createLayerBitmap(_width * config::PaintLayerConfig::layerScaler.getValue(), _height * config::PaintLayerConfig::layerScaler.getValue());
+		width_ = _width;
+		height_ = _height;
+	}
+
+	void PaintLayer::refreshScaler()
+	{
+		pLayerBitmap_ = createLayerBitmap(width_ * config::PaintLayerConfig::layerScaler.getValue(), height_ * config::PaintLayerConfig::layerScaler.getValue());
 	}
 
 	void PaintLayer::beginDraw()
