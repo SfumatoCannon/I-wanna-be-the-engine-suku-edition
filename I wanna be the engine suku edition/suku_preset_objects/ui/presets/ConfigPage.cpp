@@ -29,7 +29,7 @@ namespace suku
 		make({ GameWindowConfig::isFullScreen, "Fullscreen" }, "fullscreen");
 
 		make({ config::PaintLayerConfig::layerScaler, "Layer Scaler",
-			"Sets the scaling factor for the internal rendering layer. Increasing this value can improve rendering quality at the cost of performance."
+			"Sets the scaling factor for the internal rendering layer. Increasing this value can improve rendering quality at the cost of memory usage."
 			}, "layer-scaler")
 			->onValueChanged([]() { Room* r = RoomPool::getNowRoom(); if (r) r->getDisplayLayer().refreshScaler(); });
 
