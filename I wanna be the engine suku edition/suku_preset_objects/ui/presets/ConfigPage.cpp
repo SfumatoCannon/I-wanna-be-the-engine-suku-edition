@@ -9,6 +9,8 @@ namespace suku
 		float configElementHeight = 48;
 		setDefaultSubElementSize(configElementWidth, configElementHeight);
 
+		using namespace suku::config;
+
 		make({ GameLoopConfig::isVSyncOn, "Vsync"}, "vsync")
 			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
 

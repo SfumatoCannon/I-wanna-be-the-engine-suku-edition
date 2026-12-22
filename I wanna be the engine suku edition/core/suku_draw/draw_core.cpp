@@ -127,7 +127,7 @@ namespace suku
 			Transform basicTransform = Transform();
 			if (paintLayer != nullptr)
 			{
-				basicTransform = scale(0, 0, PaintLayerConfig::layerScaler.get()) + paintLayer->getBasicTransform();
+				basicTransform = scale(0, 0, config::PaintLayerConfig::layerScaler.get()) + paintLayer->getBasicTransform();
 			}
 			pD2DContext->SetTransform(
 				(basicTransform + _transform).getMatrix()

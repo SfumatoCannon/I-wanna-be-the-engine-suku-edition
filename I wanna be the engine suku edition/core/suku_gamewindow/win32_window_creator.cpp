@@ -51,7 +51,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	GameWindow::defaultDisplayHeight = static_cast<UINT>(GameWindow::getLogicalHeight() * scale);
 
 	int windowWidth, windowHeight;
-	if (GameWindowConfig::windowWidth.value() == -1 || GameWindowConfig::windowHeight.value() == -1)
+	if (config::GameWindowConfig::windowWidth.value() == -1 || config::GameWindowConfig::windowHeight.value() == -1)
 	{
 		RECT rc = { 0, 0,
 			static_cast<LONG>(suku::GameWindow::defaultDisplayWidth),
@@ -64,8 +64,8 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	else
 	{
 		RECT rc = { 0, 0,
-			static_cast<LONG>(GameWindowConfig::windowWidth.value()),
-			static_cast<LONG>(GameWindowConfig::windowHeight.value()) 
+			static_cast<LONG>(config::GameWindowConfig::windowWidth.value()),
+			static_cast<LONG>(config::GameWindowConfig::windowHeight.value())
 		};
 		AdjustWindowRect(&rc, WS_OVERLAPPEDWINDOW, FALSE);
 		windowWidth = rc.right - rc.left;
@@ -74,7 +74,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 
 	int windowX, windowY;
-	if (GameWindowConfig::windowPosX.value() == -1 && GameWindowConfig::windowPosY.value() == -1)
+	if (config::GameWindowConfig::windowPosX.value() == -1 && config::GameWindowConfig::windowPosY.value() == -1)
 	{
 		int screenW = GetSystemMetrics(SM_CXSCREEN);
 		int screenH = GetSystemMetrics(SM_CYSCREEN);
@@ -84,8 +84,8 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	}
 	else
 	{
-		windowX = GameWindowConfig::windowPosX.value();
-		windowY = GameWindowConfig::windowPosY.value();
+		windowX = config::GameWindowConfig::windowPosX.value();
+		windowY = config::GameWindowConfig::windowPosY.value();
 	}
 
 
@@ -106,7 +106,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 		return FALSE;
 	}
 
-	if (GameWindowConfig::isMaximized.value() == true)
+	if (config::GameWindowConfig::isMaximized.value() == true)
 	{
 		ShowWindow(suku::GameWindow::hWnd, SW_SHOWMAXIMIZED);
 	}

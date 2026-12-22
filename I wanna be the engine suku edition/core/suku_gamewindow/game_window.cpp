@@ -87,7 +87,7 @@ namespace suku
 
 	void GameWindow::setFullscreen(bool _isFullscreen)
 	{
-		GameWindowConfig::isFullScreen = _isFullscreen;
+		config::GameWindowConfig::isFullScreen = _isFullscreen;
 		if (isFullscreen_ == _isFullscreen)
 			return;
 		DWORD dwStyle = GetWindowLong(hWnd, GWL_STYLE);
@@ -131,8 +131,8 @@ namespace suku
 	{
 		if (!isMaximized())
 		{
-			GameWindowConfig::windowPosX = _posX;
-			GameWindowConfig::windowPosY = _posY;
+			config::GameWindowConfig::windowPosX = _posX;
+			config::GameWindowConfig::windowPosY = _posY;
 		}
 		x_ = _posX;
 		y_ = _posY;
@@ -146,9 +146,9 @@ namespace suku
 	void GameWindow::onMaximize(bool _isMaximized)
 	{
 		if (_isMaximized)
-			GameWindowConfig::isMaximized = true;
+			config::GameWindowConfig::isMaximized = true;
 		else
-			GameWindowConfig::isMaximized = false;
+			config::GameWindowConfig::isMaximized = false;
 	}
 
 	void GameWindow::onFocusChanged(bool _isFocused)
@@ -172,8 +172,8 @@ namespace suku
 
 			if (!isMaximized())
 			{
-				GameWindowConfig::windowWidth = width_;
-				GameWindowConfig::windowHeight = height_;
+				config::GameWindowConfig::windowWidth = width_;
+				config::GameWindowConfig::windowHeight = height_;
 			}
 
 			pixelMappingTransformUpdateTag_ = true;

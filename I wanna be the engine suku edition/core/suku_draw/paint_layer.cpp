@@ -16,7 +16,7 @@ namespace suku
 
 	void PaintLayer::newLayer(UINT _width, UINT _height)
 	{
-		pLayerBitmap_ = createLayerBitmap(_width * PaintLayerConfig::layerScaler.getValue(), _height * PaintLayerConfig::layerScaler.getValue());
+		pLayerBitmap_ = createLayerBitmap(_width * config::PaintLayerConfig::layerScaler.getValue(), _height * config::PaintLayerConfig::layerScaler.getValue());
 	}
 
 	void PaintLayer::beginDraw()
@@ -49,7 +49,7 @@ namespace suku
 			pD2DContext->SetTarget(pScreenTargetBitmap.Get());
 		else
 			pD2DContext->SetTarget(currentLayerStateStack_.top().Get());
-		return RenderBitmap(pLayerBitmap_, PaintLayerConfig::layerScaler.getValue());
+		return RenderBitmap(pLayerBitmap_, config::PaintLayerConfig::layerScaler.getValue());
 	}
 
 	void PaintLayer::clear()

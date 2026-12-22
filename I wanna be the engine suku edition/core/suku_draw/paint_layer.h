@@ -57,9 +57,12 @@ namespace suku
 		UINT height_ = 0;
 	};
 
-	class PaintLayerConfig
+	namespace config
 	{
-	public:
-		inline static ConfigElement<int> layerScaler{ "Graphics", "layerScaler", 2, 1, 4 };
-	};
+		class PaintLayerConfig
+		{
+		public:
+			inline static ConfigElement<int> layerScaler{ "Graphics", "layerScaler", 2, 1, 4 };
+		};
+	}
 }

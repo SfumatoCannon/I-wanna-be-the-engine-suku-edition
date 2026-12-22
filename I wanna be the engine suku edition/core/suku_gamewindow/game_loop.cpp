@@ -107,9 +107,9 @@ namespace suku
 
 	void GeneralGameLoopController::start()
 	{
-		if (GameLoopConfig::isVSyncOn.value())
+		if (config::GameLoopConfig::isVSyncOn.value())
 		{
-			GameLoopVsyncSender::getInstance().start(GameLoopConfig::vsyncFrameRate.value());
+			GameLoopVsyncSender::getInstance().start(config::GameLoopConfig::vsyncFrameRate.value());
 		}
 		else
 		{
@@ -292,7 +292,7 @@ namespace
 	void displayDebugMessage()
 	{
 		double monitoredFPS = getMonitoredFPS(false);
-		bool isVsyncOn = suku::GameLoopConfig::isVSyncOn.value();
+		bool isVsyncOn = suku::config::GameLoopConfig::isVSyncOn.value();
 		static suku::Text a({ "Consolas", 24 });
 		a.style.setBrush(suku::Color(0, 255, 0, 1.0f));
 		a.text.clear();
@@ -351,7 +351,7 @@ namespace
 	void renderSender(std::stop_token _stopToken)
 	{
 		const double updateFrameTime = 1000.0 / updateFPS;
-		double frameTime = 1000.0 / (double)suku::GameLoopConfig::renderFPS.value();
+		double frameTime = 1000.0 / (double)suku::config::GameLoopConfig::renderFPS.value();
 		auto frameDuration = std::chrono::duration_cast<std::chrono::steady_clock::duration>
 			(std::chrono::duration<double, std::milli>(frameTime));
 
