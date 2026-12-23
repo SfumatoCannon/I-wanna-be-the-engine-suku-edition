@@ -7,12 +7,12 @@ namespace suku
 {
 	std::wstring String::toWString()const
 	{
-		return std::wstring(content);
+		return std::wstring(wstr);
 	}
 
 	std::string String::toString()const
 	{
-		char* str = getMultiByteString(content);
+		char* str = getMultiByteString(wstr);
 		std::string result(str);
 		delete[] str;
 		return result;
@@ -20,74 +20,74 @@ namespace suku
 
 	String::String(const char* _string)
 	{
-		content = getWideString(_string);
+		wstr = getWideString(_string);
 	}
 
 	String::String(std::string _string)
 	{
-		content = getWideString(_string.c_str());
+		wstr = getWideString(_string.c_str());
 	}
 
 	String::String(const wchar_t* _wstring)
 	{
 		size_t length = wcslen(_wstring);
-		content = new wchar_t[length + 1];
-		memcpy_s(content, length * sizeof(wchar_t), _wstring, length * sizeof(wchar_t));
-		content[length] = L'\0';
+		wstr = new wchar_t[length + 1];
+		memcpy_s(wstr, length * sizeof(wchar_t), _wstring, length * sizeof(wchar_t));
+		wstr[length] = L'\0';
 	}
 
 	String::String(std::wstring _wstring)
 	{
 		const wchar_t* wstring = _wstring.c_str();
 		size_t length = wcslen(wstring);
-		content = new wchar_t[length + 1];
-		memcpy_s(content, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
-		content[length] = L'\0';
+		wstr = new wchar_t[length + 1];
+		memcpy_s(wstr, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
+		wstr[length] = L'\0';
 	}
 
 	String::String(const String& _other)
 	{
-		const wchar_t* wstring = _other.content;
+		const wchar_t* wstring = _other.wstr;
 		size_t length = wcslen(wstring);
-		content = new wchar_t[length + 1];
-		memcpy_s(content, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
-		content[length] = L'\0';
+		wstr = new wchar_t[length + 1];
+		memcpy_s(wstr, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
+		wstr[length] = L'\0';
 	}
 
 	void String::clear()
 	{
-		delete[] content;
-		content = new wchar_t[1] { L'\0' };
+		delete[] wstr;
+		wstr = new wchar_t[1] { L'\0' };
 	}
 
 	bool String::isEmpty() const
 	{
-		return content == nullptr || wcslen(content) == 0;
+		return wstr == nullptr || wcslen(wstr) == 0;
 	}
 
 	bool String::operator==(const String& _other)const
 	{
-		if (content == nullptr && _other.content == nullptr)
+		if (wstr == nullptr && _other.wstr == nullptr)
 			return true;
-		if (content == nullptr || _other.content == nullptr)
+		if (wstr == nullptr || _other.wstr == nullptr)
 			return false;
-		return (lstrcmpW(content, _other.content) == 0);
+		return (lstrcmpW(wstr, _other.wstr) == 0);
 	}
 
 	void String::operator=(const String& _other)
 	{
-		if (content != nullptr)
+		if (wstr != nullptr)
 		{
-			delete[] content;
-			content = nullptr;
+			delete[] wstr;
+			wstr = nullptr;
 		}
-		if (_other.content == nullptr)
+		if (_other.wstr == nullptr)
 			return;
-		const wchar_t* wstring = _other.content;
+		const wchar_t* wstring = _other.wstr;
 		size_t length = wcslen(wstring);
-		content = new wchar_t[length + 1];
-		memcpy_s(content, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
-		content[length] = L'\0';
+		wstr = new wchar_t[length + 1];
+		memcpy_s(wstr, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
+		wstr[length] = L'\0';
 	}
 
 	String String::operator+(const String& _other)
@@ -142,8 +142,8 @@ namespace suku
 
 	String::~String()
 	{
-		if (content != nullptr)
-			delete[] content;
+		if (wstr != nullptr)
+			delete[] wstr;
 	}
 	String operator+(const char* _string1, const String& _string2)
 	{
@@ -175,8 +175,8 @@ namespace suku
 
 	String getFileTypeFromURL(const String& _url)
 	{
-		wchar_t* content = _url.content;
-		size_t length = wcslen(_url.content);
+		wchar_t* content = _url.wstr;
+		size_t length = wcslen(_url.wstr);
 		for (int i = (int)length - 1; i >= 0; i--)
 		{
 			if (content[i] == L'.')
@@ -185,10 +185,10 @@ namespace suku
 					return String();
 
 				String result;
-				result.content = new wchar_t[length - i];
-				memcpy_s(result.content, (length - i - 1) * sizeof(wchar_t),
+				result.wstr = new wchar_t[length - i];
+				memcpy_s(result.wstr, (length - i - 1) * sizeof(wchar_t),
 					content + (i + 1), (length - i - 1) * sizeof(wchar_t));
-				result.content[length - i - 1] = L'\0';
+				result.wstr[length - i - 1] = L'\0';
 				return result;
 			}
 		}

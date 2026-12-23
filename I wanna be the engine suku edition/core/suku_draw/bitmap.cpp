@@ -97,7 +97,7 @@ namespace suku
 	{
 		ComPtr<IWICBitmap> tmpWic;
 		_path = "ProjectAssets\\" + _path;
-		auto hr = loadWICBitmap(tmpWic, _path.content);
+		auto hr = loadWICBitmap(tmpWic, _path.wstr);
 		if (SUCCEEDED(hr))
 		{
 			auto [w, h] = getBitmapSize(tmpWic);
@@ -124,7 +124,7 @@ namespace suku
 	{
 		ComPtr<IWICBitmap> tmpWic;
 		_path = "ProjectAssets\\" + _path;
-		auto hr = loadWICBitmap(tmpWic, _path.content, _x, _y, _width, _height);
+		auto hr = loadWICBitmap(tmpWic, _path.wstr, _x, _y, _width, _height);
 		if (SUCCEEDED(hr))
 		{
 			auto [w, h] = getBitmapSize(tmpWic);
@@ -971,7 +971,7 @@ namespace
 			FileCodec::writeResource(_path);
 
 			hr = pWICFactory->CreateDecoderFromFilename(
-				filesystem::absolutePath(_path).content,
+				filesystem::absolutePath(_path).wstr,
 				nullptr,
 				GENERIC_READ,
 				WICDecodeMetadataCacheOnLoad,
@@ -1029,7 +1029,7 @@ namespace
 			FileCodec::writeResource(_path);
 
 			hr = pWICFactory->CreateDecoderFromFilename(
-				filesystem::absolutePath(_path).content,
+				filesystem::absolutePath(_path).wstr,
 				nullptr,
 				GENERIC_READ,
 				WICDecodeMetadataCacheOnLoad,

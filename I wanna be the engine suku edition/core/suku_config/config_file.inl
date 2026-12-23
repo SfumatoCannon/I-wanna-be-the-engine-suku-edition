@@ -44,7 +44,7 @@ namespace suku
 		auto categoryWStr = _category.toWString();
 		auto nameWStr = _name.toWString();
 		GetPrivateProfileStringW(categoryWStr.c_str(), nameWStr.c_str(), defaultValueStr.c_str(), buffer, 256,
-			filesystem::absolutePath(fileName_.c_str()).content);
+			filesystem::absolutePath(fileName_.c_str()).wstr);
 
 		if constexpr (std::is_same_v<T, bool>)
 		{
@@ -110,6 +110,6 @@ namespace suku
 		auto categoryWStr = _category.toWString();
 		auto nameWStr = _name.toWString();
 		WritePrivateProfileStringW(categoryWStr.c_str(), nameWStr.c_str(), valueStr.c_str(),
-			filesystem::absolutePath(fileName_.c_str()).content);
+			filesystem::absolutePath(fileName_.c_str()).wstr);
 	}
 }

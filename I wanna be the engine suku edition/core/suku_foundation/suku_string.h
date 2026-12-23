@@ -8,10 +8,10 @@ namespace suku
 	class String
 	{
 	public:
-		wchar_t* content;
+		wchar_t* wstr;
 		std::wstring toWString()const;
 		std::string toString()const;
-		String() : content(new wchar_t[1] {L'\0'}) {}
+		String() : wstr(new wchar_t[1] {L'\0'}) {}
 		String(const char* _string);
 		String(std::string _string);
 		String(const wchar_t* _wstring);
@@ -24,13 +24,13 @@ namespace suku
 		bool operator==(const String& _other)const;
 		std::strong_ordering operator<=>(const String& _other)const
 		{
-			if (content == nullptr && _other.content == nullptr)
+			if (wstr == nullptr && _other.wstr == nullptr)
 				return std::strong_ordering::equal;
-			if (content == nullptr)
+			if (wstr == nullptr)
 				return std::strong_ordering::less;
-			if (_other.content == nullptr)
+			if (_other.wstr == nullptr)
 				return std::strong_ordering::greater;
-			return (lstrcmpW(content, _other.content) <=> 0);
+			return (lstrcmpW(wstr, _other.wstr) <=> 0);
 		}
 		void operator=(const String& _other);
 		String operator+(const String& _other);

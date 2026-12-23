@@ -44,7 +44,7 @@ namespace suku
 
 		String absolutePath(String _relativePath)
 		{
-			std::filesystem::path path(_relativePath.content);
+			std::filesystem::path path(_relativePath.wstr);
 			return String(getExeParentPath() / path);
 		}
 
@@ -61,7 +61,7 @@ namespace suku
 
 		bool isAbsolutePath(String _path)
 		{
-			return std::filesystem::path(_path.content).is_absolute();
+			return std::filesystem::path(_path.wstr).is_absolute();
 		}
 
 		void createPath(std::filesystem::path _path)
@@ -83,7 +83,7 @@ namespace suku
 
 		void createPath(String _path)
 		{
-			createPath(_path.content);
+			createPath(_path.wstr);
 		}
 	}
 
@@ -96,9 +96,9 @@ namespace suku
 	bool File::isExist() const
 	{
 		String absPath = filesystem::absolutePath(path_);
-		if (absPath.content == nullptr)
+		if (absPath.wstr == nullptr)
 			return false;
-		DWORD attrs = GetFileAttributesW(absPath.content);
+		DWORD attrs = GetFileAttributesW(absPath.wstr);
 		if (attrs == INVALID_FILE_ATTRIBUTES)
 			return false;
 		if (attrs & FILE_ATTRIBUTE_DIRECTORY)
@@ -184,7 +184,7 @@ namespace suku
 		if (ifs_.is_open())
 			ifs_.close();
 		std::error_code errorCode;
-		std::filesystem::remove(filesystem::absolutePath(path_).content, errorCode);
+		std::filesystem::remove(filesystem::absolutePath(path_).wstr, errorCode);
 		if (errorCode)
 		{
 			ERRORWINDOW("Failed to delete file: " + errorCode.message());

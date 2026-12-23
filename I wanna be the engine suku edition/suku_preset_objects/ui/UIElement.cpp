@@ -18,7 +18,7 @@ namespace suku
 		// text
 		Text text({ "Consolas", 12, TextStyle::Align::MiddleCenter });
 		text.style.setBrush(Color(255, 255, 255));
-		text.text = L"UI";
+		text.content = L"UI";
 		text.paint(x, y, width_, height_);
 	}
 

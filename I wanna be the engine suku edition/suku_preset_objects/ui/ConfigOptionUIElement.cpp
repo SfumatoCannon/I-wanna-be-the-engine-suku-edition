@@ -38,12 +38,12 @@ namespace suku
 
 		// label text
 		labelText_.style.setBrush(Color(255, 255, 255));
-		labelText_.text = label_;
+		labelText_.content = label_;
 		labelText_.paint(x + 16, y + 8, getWidth() - 32, originalHeight_ - 16);
 
 		// value text
 		valueText_.style.setBrush(Color(255, 255, 255));
-		valueText_.text = pBindedConfig_->getValueString();
+		valueText_.content = pBindedConfig_->getValueString();
 		valueText_.paint(x + 16, y + 8, getWidth() - 32, originalHeight_ - 16);
 
 		if (hasInfo_ && isFocused())

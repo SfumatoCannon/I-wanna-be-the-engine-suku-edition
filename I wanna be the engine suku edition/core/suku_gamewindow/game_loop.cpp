@@ -295,22 +295,22 @@ namespace
 		bool isVsyncOn = suku::config::GameLoopConfig::isVSyncOn.value();
 		static suku::Text a({ "Consolas", 24 });
 		a.style.setBrush(suku::Color(0, 255, 0, 1.0f));
-		a.text.clear();
+		a.content.clear();
 
 		// FPS
-		a.text += std::format(L"FPS: {}{}", monitoredFPS, (isVsyncOn ? L" (vsync on)" : L" (vsync off)"));
+		a.content += std::format(L"FPS: {}{}", monitoredFPS, (isVsyncOn ? L" (vsync on)" : L" (vsync off)"));
 
 		// Now Room
 		auto nowRoom = suku::RoomPool::getNowRoom();
-		a.text += std::format(L"\nRoom name: {}", (nowRoom ? nowRoom->getName().toWString() : L"NULL"));
+		a.content += std::format(L"\nRoom name: {}", (nowRoom ? nowRoom->getName().toWString() : L"NULL"));
 
 		// Player
 		if (!nowRoom->getObjectList<suku::Player>().empty())
 		{
 			suku::Player* p = nowRoom->getObjectList<suku::Player>().front();
-			a.text += L"\nPlayer X: " + std::to_wstring(p->x.getValue());
-			a.text += L"\nPlayer Y: " + std::to_wstring(p->y.getValue());
-			a.text += std::format(L"\nMouse Position: ({}, {}) [raw: ({}, {})]",
+			a.content += L"\nPlayer X: " + std::to_wstring(p->x.getValue());
+			a.content += L"\nPlayer Y: " + std::to_wstring(p->y.getValue());
+			a.content += std::format(L"\nMouse Position: ({}, {}) [raw: ({}, {})]",
 				suku::input::Mouse::getX(), suku::input::Mouse::getY(), suku::input::Mouse::getPixelX(), suku::input::Mouse::getPixelY());
 		}
 

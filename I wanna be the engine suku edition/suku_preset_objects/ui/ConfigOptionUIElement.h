@@ -58,7 +58,7 @@ namespace suku
 		{
 			hasInfo_ = true;
 			info_ = _info;
-			infoText_.text = _info;
+			infoText_.content = _info;
 		}
 		if (_onValueChanged)
 		{

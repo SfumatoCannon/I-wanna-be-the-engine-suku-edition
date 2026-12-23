@@ -154,12 +154,12 @@ namespace suku
 		Text(String _text);
 
 		TextStyle style;
-		String text;
+		String content;
 
 		void setStyle(const TextStyle& _textStyle) { style = _textStyle; }
 
-		int getContentLineCount(float _width) { return style.getContentLineCount(text, _width); }
-		float getContentHeight(float _width) { return style.getContentHeight(text, _width); }
+		int getContentLineCount(float _width) { return style.getContentLineCount(content, _width); }
+		float getContentHeight(float _width) { return style.getContentHeight(content, _width); }
 
 		void paint(float _x, float _y, Transform _transform = Transform());
 		void paint(float _x, float _y, float _width, float _height, Transform _transform = Transform());
