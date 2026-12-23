@@ -34,24 +34,41 @@ namespace suku
 
 		void createSwapChain(HWND _hWnd)
 		{
+			HRESULT hr;
 			ComPtr<IDXGIDevice> dxgiDevice;
+
 			const auto& pD3DDevice = graphics_core::D3DFactoryGlobal::GetD3DDevice();
-			pD3DDevice.As(&dxgiDevice);
+			hr = pD3DDevice.As(&dxgiDevice);
+			if (FAILED(hr))
+			{
+				ERRORWINDOW_GLOBAL("Failed to get DXGI Device from D3D Device");
+				return;
+			}
 
 			ComPtr<IDXGIAdapter> adapter;
-			dxgiDevice->GetAdapter(&adapter);
+			hr = dxgiDevice->GetAdapter(&adapter);
+			if (FAILED(hr))
+			{
+				ERRORWINDOW_GLOBAL("Failed to get DXGI Adapter from DXGI Device");
+				return;
+			}
 
 			ComPtr<IDXGIFactory2> factory;
-			adapter->GetParent(IID_PPV_ARGS(&factory));
+			hr = adapter->GetParent(IID_PPV_ARGS(&factory));
+			if (FAILED(hr))
+			{
+				ERRORWINDOW_GLOBAL("Failed to get DXGI Factory from DXGI Adapter");
+				return;
+			}
 
 			UINT logicalWidth = GetSystemMetrics(SM_CXSCREEN);
 			UINT logicalHeight = GetSystemMetrics(SM_CYSCREEN);
 
-			UINT dpi = GetDpiForWindow(_hWnd);
-			float scale = (float)dpi / 96.0f;
+			RECT clientRect{};
+			GetClientRect(_hWnd, &clientRect);
 
-			UINT pixelWidth = (UINT)(logicalWidth * scale);
-			UINT pixelHeight = (UINT)(logicalHeight * scale);
+			UINT pixelWidth = clientRect.right - clientRect.left;
+			UINT pixelHeight = clientRect.bottom - clientRect.top;
 
 			DXGI_SWAP_CHAIN_DESC1 desc = {};
 			desc.Width = pixelWidth;
@@ -63,7 +80,7 @@ namespace suku
 			desc.BufferCount = 2;
 			desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
 
-			HRESULT hr = factory->CreateSwapChainForHwnd(
+			hr = factory->CreateSwapChainForHwnd(
 				pD3DDevice.Get(),
 				_hWnd,
 				&desc,
@@ -71,14 +88,18 @@ namespace suku
 				nullptr,
 				&pSwapChain_
 			);
-
 			if (FAILED(hr))
 			{
-				ERRORWINDOW_GLOBAL("Failed to create DXGI swap chain!");
+				ERRORWINDOW_GLOBAL("Failed to create DXGI swap chain");
 				return;
 			}
 
-			factory->MakeWindowAssociation(_hWnd, DXGI_MWA_NO_ALT_ENTER);
+			hr = factory->MakeWindowAssociation(_hWnd, DXGI_MWA_NO_ALT_ENTER);
+			if (FAILED(hr))
+			{
+				ERRORWINDOW_GLOBAL("Failed to make window association for DXGI swap chain");
+				return;
+			}
 		}
 
 		ComPtr<IDXGISwapChain1> getSwapChain()
