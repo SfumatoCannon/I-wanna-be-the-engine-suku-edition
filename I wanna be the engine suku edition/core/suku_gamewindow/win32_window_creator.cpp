@@ -38,10 +38,8 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	using namespace suku;
 	hInst = hInstance;
 
-#ifdef FULLSCREEN_MODE
-	GameWindow::hWnd = CreateWindowW(szWindowClass, szTitle, WS_POPUP,
-		0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), nullptr, nullptr, hInstance, nullptr);
-#else
+	SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+
 	UINT dpi = GetDpiForSystem();
 	float scale = (float)dpi / 96.0f;
 	if (scale < 1.0f)
@@ -88,8 +86,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 		windowY = config::GameWindowConfig::windowPosY.value();
 	}
 
-
-
 	suku::GameWindow::hWnd = CreateWindowW(
 		szWindowClass,
 		szTitle,
@@ -99,7 +95,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 		nullptr, nullptr, hInstance, nullptr
 	);
 
-#endif
 
 	if (!suku::GameWindow::hWnd)
 	{
