@@ -1,49 +1,43 @@
 #pragma once
 #include <string>
 #include <compare>
-#include <Windows.h>
 
 namespace suku
 {
 	class String
 	{
 	public:
-		wchar_t* wstr;
 		std::wstring toWString()const;
 		std::string toString()const;
-		String() : wstr(new wchar_t[1] {L'\0'}) {}
+		const wchar_t* wstr() const noexcept { return value_.c_str(); }
+		String() = default;
 		String(const char* _string);
-		String(std::string _string);
+		String(const std::string& _string);
 		String(const wchar_t* _wstring);
-		String(std::wstring _wstring);
-		String(const String& _other);
+		String(std::wstring _wstring) : value_(std::move(_wstring)) {}
+		String(const String& _other) = default;
+		String(String&& _other) noexcept = default;
 
 		void clear();
 		bool isEmpty()const;
 
-		bool operator==(const String& _other)const;
-		std::strong_ordering operator<=>(const String& _other)const
-		{
-			if (wstr == nullptr && _other.wstr == nullptr)
-				return std::strong_ordering::equal;
-			if (wstr == nullptr)
-				return std::strong_ordering::less;
-			if (_other.wstr == nullptr)
-				return std::strong_ordering::greater;
-			return (lstrcmpW(wstr, _other.wstr) <=> 0);
-		}
-		void operator=(const String& _other);
-		String operator+(const String& _other);
-		String operator+(const char* _string);
-		String operator+(const wchar_t* _wstring);
-		String operator+(std::string _string);
-		String operator+(std::wstring _wstring);
-		void operator+=(const String& _other);
-		void operator+=(const char* _string);
-		void operator+=(const wchar_t* _wstring);
-		void operator+=(std::string _string);
-		void operator+=(std::wstring _wstring);
-		~String();
+		bool operator==(const String& _other) const = default;
+		auto operator<=>(const String& _other) const = default;
+		String& operator=(const String& _other) = default;
+		String& operator=(String&& _other) noexcept = default;
+		String operator+(const String& _other) const;
+		String operator+(const char* _string) const;
+		String operator+(const wchar_t* _wstring) const;
+		String operator+(const std::string& _string) const;
+		String operator+(const std::wstring& _wstring) const;
+		String& operator+=(const String& _other);
+		String& operator+=(const char* _string);
+		String& operator+=(const wchar_t* _wstring);
+		String& operator+=(const std::string& _string);
+		String& operator+=(const std::wstring& _wstring);
+
+	private:
+		std::wstring value_;
 	};
 	String operator+(const char* _string1, const String& _string2);
 	String operator+(const wchar_t* _string1, const String& _string2);
@@ -54,6 +48,6 @@ namespace suku
 
 	wchar_t getWideChar(char _multiByteChar);
 	char getMultiByteChar(wchar_t _wideChar);
-	wchar_t* getWideString(const char* _multiByteString);
-	char* getMultiByteString(const wchar_t* _wideString);
+	std::wstring getWideString(const char* _multiByteString);
+	std::string getMultiByteString(const wchar_t* _wideString);
 }

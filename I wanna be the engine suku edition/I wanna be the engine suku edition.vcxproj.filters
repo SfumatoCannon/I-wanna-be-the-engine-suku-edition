@@ -141,16 +141,7 @@
     <ClInclude Include="core\suku_gamewindow\win32_window_creator.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\includes.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="core\suku_foundation\suku_string.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\basic\player.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\map_loader.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="core\suku_config\config_file.h">
@@ -174,22 +165,10 @@
     <ClInclude Include="core\suku_core\room_pool.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\ui\UIElement.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="core\suku_core\suku_core_concepts.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="core\suku_config\suku_config_concepts.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="suku_preset_rooms\RoomConfigPage.hpp">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\ui\UILayout.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\ui\presets\PausePage.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="core\suku_sounds\suku_sounds.h">
@@ -210,9 +189,6 @@
     <ClInclude Include="core\suku_core\camera.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\ui\presets\ConfigPage.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="suku_preset_rooms\RoomTitle.h">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -225,9 +201,6 @@
     <ClInclude Include="core\suku_core\tile.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\basic\Block.hpp">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="suku_preset_rooms\skins.hpp">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -237,25 +210,49 @@
     <ClInclude Include="core\resources\suku_font_pool.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\ui\ChoiceGroupUIElement.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\ui\interfaces\IFocusable.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\ui\ConfigOptionUIElement.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="core\resources\suku_sound_pool.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="core\resources\includes.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\basic\Save.h">
+    <ClInclude Include="suku_preset_objects\basic\Block.hpp">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="core\suku_preset_objects\basic\common_objects.hpp">
+    <ClInclude Include="suku_preset_objects\basic\common_objects.hpp">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\basic\player.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\basic\Save.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\includes.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\map_loader.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\ui\ChoiceGroupUIElement.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\ui\interfaces\IFocusable.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\ui\ConfigOptionUIElement.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\ui\presets\ConfigPage.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\ui\presets\PausePage.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\ui\UIElement.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="suku_preset_objects\ui\UILayout.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
@@ -353,22 +350,7 @@
     <ClCompile Include="core\suku_gamewindow\game_loop.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="core\suku_foundation\suku_string.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="core\suku_preset_objects\basic\player.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="core\suku_preset_objects\map_loader.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="core\suku_core\transition.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="core\suku_preset_objects\ui\UIElement.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="core\suku_preset_objects\ui\presets\PausePage.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="core\suku_sounds\suku_sounds.cpp">
@@ -395,16 +377,31 @@
     <ClCompile Include="core\suku_draw\brush.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="core\suku_preset_objects\ui\ChoiceGroupUIElement.cpp">
+    <ClCompile Include="suku_preset_objects\basic\player.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="core\suku_preset_objects\ui\ConfigOptionUIElement.cpp">
+    <ClCompile Include="suku_preset_objects\basic\Save.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="core\suku_preset_objects\basic\Save.cpp">
+    <ClCompile Include="suku_preset_objects\map_loader.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="core\suku_preset_objects\ui\presets\ConfigPage.cpp">
+    <ClCompile Include="suku_preset_objects\ui\ChoiceGroupUIElement.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="suku_preset_objects\ui\ConfigOptionUIElement.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="suku_preset_objects\ui\presets\ConfigPage.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="suku_preset_objects\ui\presets\PausePage.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="suku_preset_objects\ui\UIElement.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="core\suku_foundation\suku_string.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -447,9 +444,6 @@
     <None Include="core\suku_core\room_pool.inl">
       <Filter>头文件</Filter>
     </None>
-    <None Include="core\suku_preset_objects\ui\UILayout.inl">
-      <Filter>头文件</Filter>
-    </None>
     <None Include="core\suku_foundation\suku_type.inl">
       <Filter>头文件</Filter>
     </None>
@@ -457,6 +451,9 @@
       <Filter>头文件</Filter>
     </None>
     <None Include="core\suku_core\action.inl">
+      <Filter>头文件</Filter>
+    </None>
+    <None Include="suku_preset_objects\ui\UILayout.inl">
       <Filter>头文件</Filter>
     </None>
   </ItemGroup>

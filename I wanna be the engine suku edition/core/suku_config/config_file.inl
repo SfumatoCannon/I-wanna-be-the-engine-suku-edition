@@ -29,7 +29,7 @@ namespace suku
 		}
 		else if constexpr (std::is_same_v<T, String>)
 		{
-			defaultValueStr = std::wstring(_defaultValue.content);
+			defaultValueStr = _defaultValue.toWString();
 		}
 		else if constexpr (std::is_integral_v<T> || std::is_floating_point_v<T>)
 		{
@@ -44,7 +44,7 @@ namespace suku
 		auto categoryWStr = _category.toWString();
 		auto nameWStr = _name.toWString();
 		GetPrivateProfileStringW(categoryWStr.c_str(), nameWStr.c_str(), defaultValueStr.c_str(), buffer, 256,
-			filesystem::absolutePath(fileName_.c_str()).wstr);
+			filesystem::absolutePath(fileName_.c_str()).wstr());
 
 		if constexpr (std::is_same_v<T, bool>)
 		{
@@ -96,7 +96,7 @@ namespace suku
 		}
 		else if constexpr (std::is_same_v<T, String>)
 		{
-			valueStr = std::wstring(_value.content);
+			valueStr = _value.toWString();
 		}
 		else if constexpr (std::is_integral_v<T> || std::is_floating_point_v<T>)
 		{
@@ -110,6 +110,6 @@ namespace suku
 		auto categoryWStr = _category.toWString();
 		auto nameWStr = _name.toWString();
 		WritePrivateProfileStringW(categoryWStr.c_str(), nameWStr.c_str(), valueStr.c_str(),
-			filesystem::absolutePath(fileName_.c_str()).wstr);
+			filesystem::absolutePath(fileName_.c_str()).wstr());
 	}
 }

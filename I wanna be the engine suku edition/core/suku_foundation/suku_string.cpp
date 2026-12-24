@@ -1,198 +1,134 @@
 #include "suku_string.h"
-#include <tchar.h>
-#include "windows.h"
-#include <string>
+#include <Windows.h>
+#include <utility>
 
 namespace suku
 {
-	std::wstring String::toWString()const
+	std::wstring String::toWString() const
 	{
-		return std::wstring(wstr);
+		return value_;
 	}
 
-	std::string String::toString()const
+	std::string String::toString() const
 	{
-		char* str = getMultiByteString(wstr);
-		std::string result(str);
-		delete[] str;
-		return result;
+		return getMultiByteString(value_.c_str());
 	}
 
-	String::String(const char* _string)
-	{
-		wstr = getWideString(_string);
-	}
+	String::String(const char* _string) : value_(getWideString(_string))
+	{}
 
-	String::String(std::string _string)
-	{
-		wstr = getWideString(_string.c_str());
-	}
+	String::String(const std::string& _string) : value_(getWideString(_string.c_str()))
+	{}
 
 	String::String(const wchar_t* _wstring)
 	{
-		size_t length = wcslen(_wstring);
-		wstr = new wchar_t[length + 1];
-		memcpy_s(wstr, length * sizeof(wchar_t), _wstring, length * sizeof(wchar_t));
-		wstr[length] = L'\0';
-	}
-
-	String::String(std::wstring _wstring)
-	{
-		const wchar_t* wstring = _wstring.c_str();
-		size_t length = wcslen(wstring);
-		wstr = new wchar_t[length + 1];
-		memcpy_s(wstr, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
-		wstr[length] = L'\0';
-	}
-
-	String::String(const String& _other)
-	{
-		const wchar_t* wstring = _other.wstr;
-		size_t length = wcslen(wstring);
-		wstr = new wchar_t[length + 1];
-		memcpy_s(wstr, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
-		wstr[length] = L'\0';
+		if (_wstring)
+			value_ = _wstring;
+		else
+			value_ = L"";
 	}
 
 	void String::clear()
 	{
-		delete[] wstr;
-		wstr = new wchar_t[1] { L'\0' };
+		value_.clear();
 	}
 
 	bool String::isEmpty() const
 	{
-		return wstr == nullptr || wcslen(wstr) == 0;
+		return value_.empty();
 	}
 
-	bool String::operator==(const String& _other)const
+	String String::operator+(const String& _other) const
 	{
-		if (wstr == nullptr && _other.wstr == nullptr)
-			return true;
-		if (wstr == nullptr || _other.wstr == nullptr)
-			return false;
-		return (lstrcmpW(wstr, _other.wstr) == 0);
+		return String(value_ + _other.value_);
 	}
 
-	void String::operator=(const String& _other)
+	String String::operator+(const char* _string) const
 	{
-		if (wstr != nullptr)
-		{
-			delete[] wstr;
-			wstr = nullptr;
-		}
-		if (_other.wstr == nullptr)
-			return;
-		const wchar_t* wstring = _other.wstr;
-		size_t length = wcslen(wstring);
-		wstr = new wchar_t[length + 1];
-		memcpy_s(wstr, length * sizeof(wchar_t), wstring, length * sizeof(wchar_t));
-		wstr[length] = L'\0';
+		return String(value_ + getWideString(_string));
 	}
 
-	String String::operator+(const String& _other)
+	String String::operator+(const wchar_t* _wstring) const
 	{
-		return String(toWString() + _other.toWString());
+		return String(value_ + (_wstring ? _wstring : L""));
 	}
 
-	String String::operator+(const char* _string)
+	String String::operator+(const std::string& _string) const
 	{
-		return String(toWString() + getWideString(_string));
+		return String(value_ + getWideString(_string.c_str()));
 	}
 
-	String String::operator+(const wchar_t* _wstring)
+	String String::operator+(const std::wstring& _wstring) const
 	{
-		return String(toWString() + std::wstring(_wstring));
+		return String(value_ + _wstring);
 	}
 
-	String String::operator+(std::string _string)
+	String& String::operator+=(const String& _other)
 	{
-		return String(toWString() + getWideString(_string.c_str()));
+		value_ += _other.value_;
+		return *this;
 	}
 
-	String String::operator+(std::wstring _wstring)
+	String& String::operator+=(const char* _string)
 	{
-		return String(toWString() + _wstring);
+		value_ += getWideString(_string);
+		return *this;
 	}
 
-	void String::operator+=(const String& _other)
+	String& String::operator+=(const wchar_t* _wstring)
 	{
-		*this = *this + _other;
+		if (_wstring)
+			value_ += _wstring;
+		return *this;
 	}
 
-	void String::operator+=(const char* _string)
+	String& String::operator+=(const std::string& _string)
 	{
-		*this = *this + _string;
+		value_ += getWideString(_string.c_str());
+		return *this;
 	}
 
-	void String::operator+=(const wchar_t* _wstring)
+	String& String::operator+=(const std::wstring& _wstring)
 	{
-		*this = *this + _wstring;
+		value_ += _wstring;
+		return *this;
 	}
 
-	void String::operator+=(std::string _string)
-	{
-		*this = *this + _string;
-	}
-
-	void String::operator+=(std::wstring _wstring)
-	{
-		*this = *this + _wstring;
-	}
-
-	String::~String()
-	{
-		if (wstr != nullptr)
-			delete[] wstr;
-	}
 	String operator+(const char* _string1, const String& _string2)
 	{
 		String result(_string1);
-		result = result + _string2;
+		result += _string2;
 		return result;
 	}
 
 	String operator+(const wchar_t* _string1, const String& _string2)
 	{
 		String result(_string1);
-		result = result + _string2;
+		result += _string2;
 		return result;
 	}
 
 	String operator+(std::string _string1, const String& _string2)
 	{
 		String result(_string1);
-		result = result + _string2;
+		result += _string2;
 		return result;
 	}
 
 	String operator+(std::wstring _string1, const String& _string2)
 	{
-		String result(_string1);
-		result = result + _string2;
+		String result(std::move(_string1));
+		result += _string2;
 		return result;
 	}
 
 	String getFileTypeFromURL(const String& _url)
 	{
-		wchar_t* content = _url.wstr;
-		size_t length = wcslen(_url.wstr);
-		for (int i = (int)length - 1; i >= 0; i--)
-		{
-			if (content[i] == L'.')
-			{
-				if (i == length - 1)
-					return String();
-
-				String result;
-				result.wstr = new wchar_t[length - i];
-				memcpy_s(result.wstr, (length - i - 1) * sizeof(wchar_t),
-					content + (i + 1), (length - i - 1) * sizeof(wchar_t));
-				result.wstr[length - i - 1] = L'\0';
-				return result;
-			}
-		}
-		return String();
+		const std::wstring value = _url.toWString();
+		const size_t dot = value.find_last_of(L'.');
+		if (dot == std::wstring::npos || dot == value.size() - 1)
+			return String();
+		return String(value.substr(dot + 1));
 	}
 
 	wchar_t getWideChar(char _multiByteChar)
@@ -205,22 +141,39 @@ namespace suku
 		return char(_wideChar);
 	}
 
-	wchar_t* getWideString(const char* _multiByteString)
+	std::wstring getWideString(const char* _multiByteString)
 	{
-		int length = MultiByteToWideChar(CP_ACP, 0, _multiByteString, (int)strlen(_multiByteString), nullptr, 0);
-		wchar_t* result = new wchar_t[length + 1];
-		MultiByteToWideChar(CP_ACP, 0, _multiByteString, (int)strlen(_multiByteString), result, length);
-		result[length] = L'\0';
+		if (!_multiByteString)
+			return {};
+
+		const int length = MultiByteToWideChar(CP_ACP, 0, _multiByteString, -1, nullptr, 0);
+		if (length <= 0)
+			return {};
+
+		std::wstring result(static_cast<size_t>(length), L'\0');
+		const int convertedLength = MultiByteToWideChar(
+			CP_ACP, 0, _multiByteString, -1, result.data(), length);
+		if (convertedLength <= 0)
+			return {};
+		result.resize(static_cast<size_t>(convertedLength - 1));
 		return result;
 	}
 
-	char* getMultiByteString(const wchar_t* _wideString)
+	std::string getMultiByteString(const wchar_t* _wideString)
 	{
-		int length = WideCharToMultiByte(CP_ACP, 0, _wideString, (int)wcslen(_wideString), nullptr, 0, nullptr, nullptr);
-		char* result = new char[length + 1];
-		WideCharToMultiByte(CP_ACP, 0, _wideString, (int)wcslen(_wideString), result, length, nullptr, nullptr);
-		result[length] = '\0';
+		if (!_wideString)
+			return {};
+
+		const int length = WideCharToMultiByte(CP_ACP, 0, _wideString, -1, nullptr, 0, nullptr, nullptr);
+		if (length <= 0)
+			return {};
+
+		std::string result(static_cast<size_t>(length), '\0');
+		const int convertedLength = WideCharToMultiByte(
+			CP_ACP, 0, _wideString, -1, result.data(), length, nullptr, nullptr);
+		if (convertedLength <= 0)
+			return {};
+		result.resize(static_cast<size_t>(convertedLength - 1));
 		return result;
 	}
-
 }

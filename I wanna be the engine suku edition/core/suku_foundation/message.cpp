@@ -36,7 +36,7 @@ namespace suku
 			std::string formatted = std::format("Information sent\nIn function: {}\n{}\n\n{}",
 				_callerInfo.toString(), String(_message).toString(), getStackTrace());
 			MessageBoxExW(NULL,
-				String(formatted).wstr,
+				String(formatted).wstr(),
 				L"Info", MB_OK | MB_ICONINFORMATION, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT));
 #endif
 		}
@@ -47,7 +47,7 @@ namespace suku
 			std::string formatted = std::format("WARNING\nIn function: {}\n{}\n\n{}",
 				_callerInfo.toString(), String(_message).toString(), getStackTrace());
 			MessageBoxExW(NULL,
-				String(formatted).wstr,
+				String(formatted).wstr(),
 				L"Warning", MB_OK | MB_ICONWARNING, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT));
 #endif
 		}
@@ -58,7 +58,7 @@ namespace suku
 			std::string formatted = std::format("An ERROR occurred!\nIn function: {}\n{}\n\n{}",
 				_callerInfo.toString(), String(_message).toString(), getStackTrace());
 			MessageBoxExW(NULL,
-				String(formatted).wstr,
+				String(formatted).wstr(),
 				L"Error", MB_OK | MB_ICONERROR, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT));
 #endif
 		}

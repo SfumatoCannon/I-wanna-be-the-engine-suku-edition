@@ -86,7 +86,7 @@ namespace
 			FileCodec::writeResource(_url);
 
 			String path = filesystem::absolutePath(_url);
-			MFCreateSourceReaderFromURL(path.wstr, nullptr, &reader);
+			MFCreateSourceReaderFromURL(path.wstr(), nullptr, &reader);
 			if (!reader) {
 				ERRORWINDOW_GLOBAL("Failed to create source reader for audio file: " + _url);
 				return;

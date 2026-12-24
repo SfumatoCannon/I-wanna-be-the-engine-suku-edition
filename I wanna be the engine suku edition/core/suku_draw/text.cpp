@@ -155,8 +155,8 @@ namespace suku
 	{
 		IDWriteTextLayout* pTextLayout = nullptr;
 		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
-			_text.wstr,
-			static_cast<UINT32>(wcslen(_text.wstr)),
+			_text.wstr(),
+			static_cast<UINT32>(wcslen(_text.wstr())),
 			pTextFormat_.Get(),
 			_width,
 			FLT_MAX,
@@ -171,8 +171,8 @@ namespace suku
 	{
 		IDWriteTextLayout* pTextLayout = nullptr;
 		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
-			_text.wstr,
-			static_cast<UINT32>(wcslen(_text.wstr)),
+			_text.wstr(),
+			static_cast<UINT32>(wcslen(_text.wstr())),
 			pTextFormat_.Get(),
 			_width,
 			FLT_MAX,
@@ -210,7 +210,7 @@ namespace suku
 		D2D1_RECT_F textBoxArea = getAreaFromPoint(_x, _y, textAlign_);
 
 		graphics_core::setPaintingTransform(_transform);		
-		graphics_core::drawText(_text.wstr, pTextFormat_, textBoxArea, _brush.getD2DBrush());
+		graphics_core::drawText(_text.wstr(), pTextFormat_, textBoxArea, _brush.getD2DBrush());
 	}
 
 	void TextStyle::paint(String _text, float _x, float _y, float _width, float _height, Transform _transform)const
@@ -228,7 +228,7 @@ namespace suku
 	void TextStyle::paint(String _text, float _x, float _y, float _width, float _height, const Brush& _brush, Transform _transform)const
 	{
 		graphics_core::setPaintingTransform(_transform);
-		graphics_core::drawText(_text.wstr, pTextFormat_, D2D1::RectF(_x, _y, _x + _width, _y + _height), _brush.getD2DBrush());
+		graphics_core::drawText(_text.wstr(), pTextFormat_, D2D1::RectF(_x, _y, _x + _width, _y + _height), _brush.getD2DBrush());
 	}
 
 	void TextStyle::paint(String _text, float _x, float _y, TextStyle::Align _align, Transform _transform) const
@@ -255,7 +255,7 @@ namespace suku
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, _align);
 
 		graphics_core::setPaintingTransform(_transform);
-		graphics_core::drawText(_text.wstr, format, textBoxArea, _brush.getD2DBrush());
+		graphics_core::drawText(_text.wstr(), format, textBoxArea, _brush.getD2DBrush());
 
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, textAlign_);
 	}
@@ -284,7 +284,7 @@ namespace suku
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, _align);
 
 		graphics_core::setPaintingTransform(_transform);
-		graphics_core::drawText(_text.wstr, format, D2D1::RectF(_x, _y, _x + _width, _y + _height), _brush.getD2DBrush());
+		graphics_core::drawText(_text.wstr(), format, D2D1::RectF(_x, _y, _x + _width, _y + _height), _brush.getD2DBrush());
 
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, textAlign_);
 	}
@@ -300,7 +300,7 @@ namespace suku
 		{
 			ComPtr<IDWriteTextFormat> pTextFormat = nullptr;
 			HRESULT hr = getDWriteFactory()->CreateTextFormat(
-				_fontName.wstr,
+				_fontName.wstr(),
 				nullptr,
 				_fontWeight,
 				_fontStyle,
@@ -335,7 +335,7 @@ namespace suku
 
 			ComPtr<IDWriteTextFormat> textFormat;
 			HRESULT hr = getDWriteFactory()->CreateTextFormat(
-				actualFamilyName.wstr,
+				actualFamilyName.wstr(),
 				pFontCollection.Get(),
 				_fontWeight,
 				_fontStyle,
@@ -372,7 +372,7 @@ namespace suku
 
 			ComPtr<IDWriteTextFormat> textFormat;
 			HRESULT hr = getDWriteFactory()->CreateTextFormat(
-				actualFamilyName.wstr,
+				actualFamilyName.wstr(),
 				pFontCollection.Get(),
 				_fontWeight,
 				_fontStyle,
@@ -455,7 +455,7 @@ namespace suku
 
 			ComPtr<IDWriteFontFile> fontFile;
 			hr = pFactory->CreateFontFileReference(
-				_localUrl.wstr,
+				_localUrl.wstr(),
 				nullptr,
 				fontFile.GetAddressOf()
 			);
@@ -519,7 +519,7 @@ namespace suku
 
 			UINT32 nameIndex = 0;
 			BOOL exists = FALSE;
-			familyNames->FindLocaleName(_localeName.wstr, &nameIndex, &exists);
+			familyNames->FindLocaleName(_localeName.wstr(), &nameIndex, &exists);
 			if (!exists)
 			{
 				WARNINGWINDOW_GLOBAL("Locale name \"" + _localeName + L"\" not found for font family: \"" + _fontName + L"\" (" + _localUrl + L"). Using default locale.");
