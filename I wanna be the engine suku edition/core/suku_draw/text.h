@@ -122,6 +122,8 @@ namespace suku
 		void setTextWrapOption(TextStyle::WrapOption _option);
 		TextStyle::WrapOption getTextWrapOption() { return textWrapOption_; }
 
+		ComPtr<IDWriteTextFormat> getDWriteTextFormat() const { return pTextFormat_; }
+
 		int getContentLineCount(String _text, float _width);
 		float getContentHeight(String _text, float _width);
 
@@ -167,10 +169,14 @@ namespace suku
 	private:
 	};
 
-	class TextArea
+	class TextBlock
 	{
 	public:
-		TextArea() = default;
+		TextBlock() = default;
+		TextBlock(Text _text, float _maxWidth);
+		TextBlock(Text _text, float _maxWidth, float _maxHeight);
+
+		void paint(float _x, float _y, Transform _transform = Transform());
 	private:
 		ComPtr<IDWriteTextLayout> pTextLayout_;
 		float maxWidth_;

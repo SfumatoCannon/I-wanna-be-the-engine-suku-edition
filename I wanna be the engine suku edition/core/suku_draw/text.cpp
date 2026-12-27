@@ -153,7 +153,7 @@ namespace suku
 
 	int TextStyle::getContentLineCount(String _text, float _width)
 	{
-		IDWriteTextLayout* pTextLayout = nullptr;
+		ComPtr<IDWriteTextLayout> pTextLayout = nullptr;
 		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
 			_text.wstr(),
 			static_cast<UINT32>(wcslen(_text.wstr())),
@@ -169,7 +169,7 @@ namespace suku
 
 	float TextStyle::getContentHeight(String _text, float _width)
 	{
-		IDWriteTextLayout* pTextLayout = nullptr;
+		ComPtr<IDWriteTextLayout> pTextLayout = nullptr;
 		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
 			_text.wstr(),
 			static_cast<UINT32>(wcslen(_text.wstr())),
@@ -565,5 +565,18 @@ namespace suku
 	void Text::paint(float _x, float _y, float _width, float _height, Transform _transform)
 	{
 		style.paint(content, _x, _y, _width, _height, _transform);
+	}
+
+	TextBlock::TextBlock(Text _text, float _maxWidth)
+	{
+		auto wstr = _text.content.wstr();
+		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
+			wstr,
+			static_cast<UINT32>(wcslen(wstr)),
+			 _text.style.getDWriteTextFormat().Get(),
+			_maxWidth,
+			FLT_MAX,
+			&pTextLayout_
+		);
 	}
 }
