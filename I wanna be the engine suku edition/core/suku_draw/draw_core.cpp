@@ -273,6 +273,16 @@ namespace suku
 			);
 		}
 
+		void drawTextLayout(const D2D1_POINT_2F& _position, const ComPtr<IDWriteTextLayout>& _layout, const ComPtr<ID2D1Brush>& _brush, D2D1_DRAW_TEXT_OPTIONS _option)
+		{
+			pD2DContext->DrawTextLayout(
+				_position,
+				_layout.Get(),
+				_brush.Get(),
+				_option
+			);
+		}
+
 		ComPtr<ID2D1Bitmap1> createBitmapFromWicBitmap(const ComPtr<IWICBitmap>& _wicBitmap)
 		{
 			ComPtr<ID2D1Bitmap1> bitmap;

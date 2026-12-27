@@ -32,7 +32,7 @@ namespace suku
 		virtual void onUpdate() override;
 		virtual void onPaint() override;
 
-		void setHeight(int _height) { height_ = originalHeight_ = _height; }
+		virtual void onResized() override;
 	private:
 		friend class OptionPool;
 		std::function<void()> onValueChanged_ = nullptr;
@@ -42,7 +42,7 @@ namespace suku
 		Text valueText_;
 		bool hasInfo_ = false;
 		String info_;
-		Text infoText_;
+		TextBlock infoTextBlock_;
 		real originalHeight_;
 	};
 
@@ -51,14 +51,14 @@ namespace suku
 		real _x, real _y, real _width, real _height, 
 		String _info, std::function<void(T)> _onValueChanged)
 		: UIElement(_x, _y, _width, _height), label_(_label), originalHeight_(_height),
-		labelText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleLeft }), valueText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleRight }), infoText_({ "Consolas", 16, TextStyle::Align::TopLeft, TextStyle::WrapOption::WrapWord }),
+		labelText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleLeft }), valueText_({ "Consolas", _height / 2.0f, TextStyle::Align::MiddleRight }), 
+		infoTextBlock_(_info, { "Consolas", 16, TextStyle::Align::TopLeft, TextStyle::WrapOption::WrapWord }, _width - 16),
 		pBindedConfig_(&_bindedConfig)
 	{
 		if (!_info.isEmpty())
 		{
 			hasInfo_ = true;
 			info_ = _info;
-			infoText_.content = _info;
 		}
 		if (_onValueChanged)
 		{

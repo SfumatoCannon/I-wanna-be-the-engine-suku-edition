@@ -5,12 +5,16 @@ namespace suku
 	void ConfigOptionUIElement::onFocus()
 	{
 		if (hasInfo_)
-			height_ = originalHeight_ + 8 + infoText_.getContentHeight(getWidth() - 16);
+		{
+			height_ = originalHeight_ + 8 + infoTextBlock_.getHeight();
+			UIElement::onResized();
+		}
 	}
 
 	void ConfigOptionUIElement::onUnfocus()
 	{
-		height_ = originalHeight_;
+		height_ = originalHeight_; 
+		UIElement::onResized();
 	}
 
 	void ConfigOptionUIElement::onUpdate()
@@ -32,9 +36,8 @@ namespace suku
 
 	void ConfigOptionUIElement::onPaint()
 	{
-		RectangleShape area(getWidth(), getHeight());
-		area.setFill(isFocused() ? Color(128, 128, 128, 0.5f) : Color(64, 64, 64, 0.5f));
-		area.paint(x, y, getTransform());
+		areaShape_.setFill(isFocused() ? Color(128, 128, 128, 0.5f) : Color(64, 64, 64, 0.5f));
+		areaShape_.paint(x, y, getTransform());
 
 		// label text
 		labelText_.style.setBrush(Color(255, 255, 255));
@@ -48,14 +51,21 @@ namespace suku
 
 		if (hasInfo_ && isFocused())
 		{
-			float height = infoText_.getContentHeight(getWidth() - 16);
-			infoText_.paint(x + 16, y + originalHeight_ + 4, getWidth() - 32, height);
+			float height = infoTextBlock_.getHeight();
+			infoTextBlock_.paint(x + 8, y + originalHeight_ + 4);
 		}
 
 		if (isLocked())
 		{
-			area.setFill(Color(0, 0, 0, 0.4f));
-			area.paint(x, y, getTransform());
+			areaShape_.setFill(Color(0, 0, 0, 0.4f));
+			areaShape_.paint(x, y, getTransform());
 		}
+	}
+
+	void ConfigOptionUIElement::onResized()
+	{
+		UIElement::onResized();
+		originalHeight_ = height_;
+		infoTextBlock_.setMaxWidth(width_ - 16);
 	}
 }

@@ -82,6 +82,13 @@ namespace suku
 			const ComPtr<ID2D1Brush>& _brush
 		);
 
+		void drawTextLayout(
+			const D2D1_POINT_2F& _position,
+			const ComPtr<IDWriteTextLayout>& _layout,
+			const ComPtr<ID2D1Brush>& _brush,
+			D2D1_DRAW_TEXT_OPTIONS _option = D2D1_DRAW_TEXT_OPTIONS_NONE
+		);
+
 		ComPtr<ID2D1Bitmap1> createBitmapFromWicBitmap(const ComPtr<IWICBitmap>& _wicBitmap);
 		ComPtr<ID2D1Bitmap1> createBitmap(UINT _width, UINT _height);
 		ComPtr<ID2D1Bitmap1> createLayerBitmap(UINT _width, UINT _height);

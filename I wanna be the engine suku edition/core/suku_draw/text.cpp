@@ -151,38 +151,6 @@ namespace suku
 		pTextFormat_->SetWordWrapping(static_cast<DWRITE_WORD_WRAPPING>(_option));
 	}
 
-	int TextStyle::getContentLineCount(String _text, float _width)
-	{
-		ComPtr<IDWriteTextLayout> pTextLayout = nullptr;
-		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
-			_text.wstr(),
-			static_cast<UINT32>(wcslen(_text.wstr())),
-			pTextFormat_.Get(),
-			_width,
-			FLT_MAX,
-			&pTextLayout
-		);
-		DWRITE_TEXT_METRICS textMetrics;
-		pTextLayout->GetMetrics(&textMetrics);
-		return textMetrics.lineCount;
-	}
-
-	float TextStyle::getContentHeight(String _text, float _width)
-	{
-		ComPtr<IDWriteTextLayout> pTextLayout = nullptr;
-		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
-			_text.wstr(),
-			static_cast<UINT32>(wcslen(_text.wstr())),
-			pTextFormat_.Get(),
-			_width,
-			FLT_MAX,
-			&pTextLayout
-		);
-		DWRITE_TEXT_METRICS textMetrics;
-		pTextLayout->GetMetrics(&textMetrics);
-		return textMetrics.height;
-	}
-
 	void TextStyle::paint(String _text, Transform _transform)const
 	{
 		paint(_text, 0, 0, _transform);
@@ -287,11 +255,6 @@ namespace suku
 		graphics_core::drawText(_text.wstr(), format, D2D1::RectF(_x, _y, _x + _width, _y + _height), _brush.getD2DBrush());
 
 		graphics_core::TextFactoryGlobal::setTextFormatAlign(format, textAlign_);
-	}
-
-	void TextStyle::setBrush(const Brush& _brush)
-	{
-		brush_ = _brush;
 	}
 
 	namespace graphics_core
@@ -549,11 +512,11 @@ namespace suku
 	{
 	}
 
-	Text::Text(String _text, const TextStyle& _textStyle) : content(_text), style(_textStyle)
+	Text::Text(String _content, const TextStyle& _textStyle) : content(_content), style(_textStyle)
 	{
 	}
 
-	Text::Text(String _text) : content(_text), style(TextStyle(L"Arial", 16.0f))
+	Text::Text(String _content) : content(_content), style(TextStyle(L"Arial", 16.0f))
 	{
 	}
 
@@ -567,7 +530,7 @@ namespace suku
 		style.paint(content, _x, _y, _width, _height, _transform);
 	}
 
-	TextBlock::TextBlock(Text _text, float _maxWidth)
+	TextBlock::TextBlock(const Text& _text, float _maxWidth)
 	{
 		auto wstr = _text.content.wstr();
 		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
@@ -578,5 +541,62 @@ namespace suku
 			FLT_MAX,
 			&pTextLayout_
 		);
+		pTextLayout_->GetMetrics(&textMetrics_);
+		brush_ = _text.style.getBrush();
+	}
+
+	TextBlock::TextBlock(const Text& _text, float _maxWidth, float _maxHeight)
+	{
+		auto wstr = _text.content.wstr();
+		graphics_core::TextFactoryGlobal::getDWriteFactory()->CreateTextLayout(
+			wstr,
+			static_cast<UINT32>(wcslen(wstr)),
+			_text.style.getDWriteTextFormat().Get(),
+			_maxWidth,
+			_maxHeight,
+			&pTextLayout_
+		);
+		pTextLayout_->GetMetrics(&textMetrics_);
+		brush_ = _text.style.getBrush();
+	}
+
+	float TextBlock::getWidth()const
+	{
+		return textMetrics_.width;
+	}
+
+	float TextBlock::getHeight()const
+	{
+		return textMetrics_.height;
+	}
+
+	int TextBlock::getLineCount()const
+	{
+		return textMetrics_.lineCount;
+	}
+
+	void TextBlock::setMaxWidth(float _maxWidth)
+	{
+		pTextLayout_->SetMaxWidth(_maxWidth);
+		pTextLayout_->GetMetrics(&textMetrics_);
+	}
+
+	void TextBlock::setMaxHeight(float _maxHeight)
+	{
+		pTextLayout_->SetMaxHeight(_maxHeight);
+		pTextLayout_->GetMetrics(&textMetrics_);
+	}
+
+	void TextBlock::paint(float _x, float _y, Transform _transform)
+	{
+		graphics_core::setPaintingTransform(_transform);
+		if (brush_.isValid())
+		{
+			graphics_core::drawTextLayout({ _x, _y }, pTextLayout_, brush_.getD2DBrush());
+		}
+		else
+		{
+			graphics_core::drawTextLayout({ _x, _y }, pTextLayout_, Brush::defaultBrush().getD2DBrush());
+		}
 	}
 }

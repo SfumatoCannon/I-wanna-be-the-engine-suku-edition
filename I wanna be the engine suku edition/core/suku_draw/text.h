@@ -124,9 +124,6 @@ namespace suku
 
 		ComPtr<IDWriteTextFormat> getDWriteTextFormat() const { return pTextFormat_; }
 
-		int getContentLineCount(String _text, float _width);
-		float getContentHeight(String _text, float _width);
-
 		void paint(String _text, Transform _transform = Transform())const;
 		void paint(String _text, float _x, float _y, Transform _transform = Transform())const;
 		void paint(String _text, float _x, float _y, const Brush& _brush, Transform _transform = Transform())const;
@@ -137,7 +134,9 @@ namespace suku
 		void paint(String _text, float _x, float _y, float _width, float _height, TextStyle::Align _align, Transform _transform = Transform())const;
 		void paint(String _text, float _x, float _y, float _width, float _height, TextStyle::Align _align, const Brush& _brush, Transform _transform = Transform())const;
 
-		void setBrush(const Brush& _brush);
+		void setBrush(const Brush& _brush) { brush_ = _brush; }
+		const Brush& getBrush()const { return brush_; }
+
 	private:
 		String fontName_;
 		String source_;
@@ -152,16 +151,13 @@ namespace suku
 	{
 	public:
 		Text(const TextStyle& _textStyle);
-		Text(String _text, const TextStyle& _textStyle);
-		Text(String _text);
+		Text(String _content, const TextStyle& _textStyle);
+		Text(String _content);
 
 		TextStyle style;
 		String content;
 
 		void setStyle(const TextStyle& _textStyle) { style = _textStyle; }
-
-		int getContentLineCount(float _width) { return style.getContentLineCount(content, _width); }
-		float getContentHeight(float _width) { return style.getContentHeight(content, _width); }
 
 		void paint(float _x, float _y, Transform _transform = Transform());
 		void paint(float _x, float _y, float _width, float _height, Transform _transform = Transform());
@@ -172,15 +168,26 @@ namespace suku
 	class TextBlock
 	{
 	public:
-		TextBlock() = default;
-		TextBlock(Text _text, float _maxWidth);
-		TextBlock(Text _text, float _maxWidth, float _maxHeight);
+		TextBlock(const Text& _text, float _maxWidth);
+		TextBlock(const Text& _text, float _maxWidth, float _maxHeight);
+		TextBlock(const String& _content, const TextStyle& _style, float _maxWidth) : TextBlock(Text(_content, _style), _maxWidth) {}
+		TextBlock(const String& _content, const TextStyle& _style, float _maxWidth, float _maxHeight) : TextBlock(Text(_content, _style), _maxWidth, _maxHeight) {}
+
+		float getWidth()const;
+		float getHeight()const;
+		int getLineCount()const;
+
+		void setMaxWidth(float _maxWidth);
+		void setMaxHeight(float _maxHeight);
+
+		void setBrush(const Brush& _brush) { brush_ = _brush; }
+		const Brush& getBrush()const { return brush_; }
 
 		void paint(float _x, float _y, Transform _transform = Transform());
 	private:
+		Brush brush_;
 		ComPtr<IDWriteTextLayout> pTextLayout_;
-		float maxWidth_;
-		float maxHeight_;
+		DWRITE_TEXT_METRICS textMetrics_;
 	};
 
 	namespace graphics_core
