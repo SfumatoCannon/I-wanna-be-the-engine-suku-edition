@@ -61,18 +61,12 @@ namespace suku
 				return;
 			}
 
-			UINT logicalWidth = GetSystemMetrics(SM_CXSCREEN);
-			UINT logicalHeight = GetSystemMetrics(SM_CYSCREEN);
-
-			RECT clientRect{};
-			GetClientRect(_hWnd, &clientRect);
-
-			UINT pixelWidth = clientRect.right - clientRect.left;
-			UINT pixelHeight = clientRect.bottom - clientRect.top;
+			UINT screenWidth = GetSystemMetrics(SM_CXSCREEN);
+			UINT screenHeight = GetSystemMetrics(SM_CYSCREEN);
 
 			DXGI_SWAP_CHAIN_DESC1 desc = {};
-			desc.Width = pixelWidth;
-			desc.Height = pixelHeight;
+			desc.Width = screenWidth;
+			desc.Height = screenHeight;
 			desc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
 			desc.SampleDesc.Count = 1;
 			desc.Scaling = DXGI_SCALING_NONE;
