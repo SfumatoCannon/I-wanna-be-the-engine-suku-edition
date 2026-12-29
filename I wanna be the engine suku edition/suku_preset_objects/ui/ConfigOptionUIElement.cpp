@@ -25,12 +25,18 @@ namespace suku
 		if (input::isKeyDown(input::key_code::LEFT_ARROW))
 		{
 			pBindedConfig_->selectPrev();
-			onValueChanged_();
+			if (onValueChanged_)
+			{
+				onValueChanged_();
+			}
 		}
 		else if (input::isKeyDown(input::key_code::RIGHT_ARROW))
 		{
 			pBindedConfig_->selectNext();
-			onValueChanged_();
+			if (onValueChanged_)
+			{
+				onValueChanged_();
+			}
 		}
 	}
 
