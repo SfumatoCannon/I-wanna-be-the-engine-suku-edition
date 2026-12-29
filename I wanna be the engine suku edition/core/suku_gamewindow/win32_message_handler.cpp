@@ -58,9 +58,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		}
 		if (inputResult.first == key_code::INPUT_KEYDOWN && inputResult.second == VK_F4)
 		{
-			static bool fullscreenTag = false;
-			fullscreenTag = !fullscreenTag;
-			suku::GameWindow::setFullscreen(fullscreenTag);
 		}
 		break;
 	}

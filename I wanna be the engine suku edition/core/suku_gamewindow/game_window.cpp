@@ -85,13 +85,13 @@ namespace suku
 			TRUE);
 	}
 
-	void GameWindow::setFullscreen(bool _isFullscreen)
+	void GameWindow::setFullscreen(FullscreenMode _mode)
 	{
-		//config::GameWindowConfig::fullscreen = _isFullscreen;
-		if (isFullscreen_ == _isFullscreen)
+		if (fullscreenMode_ == _mode)
 			return;
+		fullscreenMode_ = _mode;
 		DWORD dwStyle = GetWindowLong(hWnd, GWL_STYLE);
-		if (_isFullscreen == true)
+		if (_mode == FullscreenMode::Borderless)
 		{
 			MONITORINFO mi = { sizeof(mi) };
 			if (GetWindowPlacement(hWnd, &previousWindowPlacement_)
@@ -104,16 +104,17 @@ namespace suku
 					mi.rcMonitor.bottom - mi.rcMonitor.top,
 					SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
 			}
-			isFullscreen_ = true;
 		}
-		else
+		else if (_mode == FullscreenMode::Exclusive)
+		{
+		}
+		else if (_mode == FullscreenMode::None)
 		{
 			SetWindowLong(hWnd, GWL_STYLE, dwStyle | WS_OVERLAPPEDWINDOW);
 			SetWindowPlacement(hWnd, &previousWindowPlacement_);
 			SetWindowPos(hWnd, NULL, 0, 0, 0, 0,
 				SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER |
 				SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
-			isFullscreen_ = false;
 		}
 	}
 

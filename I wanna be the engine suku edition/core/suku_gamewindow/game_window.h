@@ -11,6 +11,13 @@ namespace suku
 	class GameWindow
 	{
 	public:
+		enum class FullscreenMode
+		{
+			None,
+			Borderless,
+			Exclusive
+		};
+
 		GameWindow() = delete;
 		inline static HWND hWnd;
 		static String GetTitle() { return title_; }
@@ -23,7 +30,7 @@ namespace suku
 		static std::pair<UINT, UINT> getLogicalSize() { return { logicalWidth_, logicalHeight_ }; }
 		static UINT getLogicalWidth() { return logicalWidth_; }
 		static UINT getLogicalHeight() { return logicalHeight_; }
-		static bool isFullscreen() { return isFullscreen_; }
+		static FullscreenMode getFullscreenMode() { return fullscreenMode_; }
 		static bool isFocused() { return isFocused_; }
 		static bool isMaximized();
 		static bool isMinimized();
@@ -31,7 +38,7 @@ namespace suku
 		static void setLogicalSize(UINT _width, UINT _height);
 
 		static void resetDisplaySizeToDefault();
-		static void setFullscreen(bool _isFullscreen);
+		static void setFullscreen(FullscreenMode _mode);
 		static void refreshSizeInfo();
 		static void refreshPositionInfo();
 		static void refreshPositionInfo(int _posX, int _posY);
@@ -60,7 +67,7 @@ namespace suku
 		inline static bool sizeUpdateTag_ = true;
 		inline static bool positionUpdateTag_ = true;
 		inline static bool pixelMappingTransformUpdateTag_ = true;
-		inline static bool isFullscreen_ = false;
+		inline static FullscreenMode fullscreenMode_ = FullscreenMode::None;
 		inline static bool isFocused_ = false;
 		inline static WINDOWPLACEMENT previousWindowPlacement_ = { sizeof(WINDOWPLACEMENT) };
 	};
