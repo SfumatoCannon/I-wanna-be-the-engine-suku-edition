@@ -87,7 +87,7 @@ namespace suku
 
 	void GameWindow::setFullscreen(bool _isFullscreen)
 	{
-		config::GameWindowConfig::isFullScreen = _isFullscreen;
+		//config::GameWindowConfig::fullscreen = _isFullscreen;
 		if (isFullscreen_ == _isFullscreen)
 			return;
 		DWORD dwStyle = GetWindowLong(hWnd, GWL_STYLE);

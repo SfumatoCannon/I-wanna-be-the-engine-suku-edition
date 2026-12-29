@@ -72,7 +72,7 @@ namespace suku
 		public:
 			// configs about window
 			inline static ConfigElement<bool> isMaximized = { "Window", "isMaximized", false };
-			inline static ConfigElement<bool> isFullScreen = { "Window", "isFullScreen", false };
+			inline static ConfigElement<String> fullscreen = { "Window", "fullscreen", "None", { "None", "Borderless", "Exclusive" }};
 			inline static ConfigElement<int> windowWidth = { "Window", "width", -1 };
 			inline static ConfigElement<int> windowHeight = { "Window", "height", -1 };
 			inline static ConfigElement<int> windowPosX = { "Window", "posX", -1 };

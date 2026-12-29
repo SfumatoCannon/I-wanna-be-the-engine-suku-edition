@@ -136,6 +136,10 @@ namespace suku
 			else
 				return "false";
 		}
+		else if constexpr (std::is_same_v<T, String>)
+		{
+			return value_;
+		}
 		else
 		{
 			return String(std::to_wstring(value_));
@@ -147,11 +151,14 @@ namespace suku
 	{
 		if (hasRangeConstraint())
 		{
-			auto range = getRange();
-			T newValue = getValue() - 1;
-			if (newValue < range.first)
-				newValue = range.first;
-			setValue(newValue);
+			if constexpr (std::is_arithmetic_v<T>)
+			{
+				auto range = getRange();
+				T newValue = getValue() - 1;
+				if (newValue < range.first)
+					newValue = range.first;
+				setValue(newValue);
+			}
 		}
 		else if (hasListConstraint())
 		{
@@ -178,11 +185,14 @@ namespace suku
 	{
 		if (hasRangeConstraint())
 		{
-			auto range = getRange();
-			T newValue = getValue() + 1;
-			if (newValue > range.second)
-				newValue = range.second;
-			setValue(newValue);
+			if constexpr (std::is_arithmetic_v<T>)
+			{
+				auto range = getRange();
+				T newValue = getValue() + 1;
+				if (newValue > range.second)
+					newValue = range.second;
+				setValue(newValue);
+			}
 		}
 		else if (hasListConstraint())
 		{

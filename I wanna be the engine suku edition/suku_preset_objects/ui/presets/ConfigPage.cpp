@@ -26,7 +26,7 @@ namespace suku
 			}, "render-fps")
 			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
 
-		make({ GameWindowConfig::isFullScreen, "Fullscreen" }, "fullscreen");
+		make({ GameWindowConfig::fullscreen, "Fullscreen" }, "fullscreen");
 
 		make({ config::PaintLayerConfig::layerScaler, "Layer Scaler",
 			"Sets the scaling factor for the internal rendering layer. Increasing this value can improve rendering quality at the cost of memory usage."
