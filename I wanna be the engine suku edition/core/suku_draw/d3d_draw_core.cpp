@@ -1,10 +1,12 @@
 #include "pch.h"
 #include "d3d_draw_core.h"
+#include "draw_core.h"
 #include <suku_foundation/includes.h>
 
 namespace
 {
-	Microsoft::WRL::ComPtr<IDXGISwapChain1>         pSwapChain_;
+	Microsoft::WRL::ComPtr<IDXGISwapChain1> pSwapChain_;
+	bool isExclusiveFullscreen_;
 }
 
 namespace suku
@@ -126,6 +128,63 @@ namespace suku
 			_pD3DDeviceContext.Reset();
 
 			_pD3DDevice.Reset();
+		}
+
+		void setExclusiveFullscreenMode(bool _isExclusiveFullscreen)
+		{
+			isExclusiveFullscreen_ = _isExclusiveFullscreen;
+		}
+
+		void refreshExclusiveFullscreenState()
+		{
+			BOOL currentState = FALSE;
+
+			HRESULT hr = pSwapChain_->GetFullscreenState(
+				&currentState,
+				nullptr
+			);
+
+			if (FAILED(hr))
+			{
+				WARNINGWINDOW_GLOBAL("Failed to get current fullscreen state");
+				return;
+			}
+
+			if (isExclusiveFullscreen_ && currentState == FALSE)
+			{
+				graphics_core::suku_drawing_unbind_buffer();
+				HRESULT hr = pSwapChain_->SetFullscreenState(TRUE, nullptr);
+				if (FAILED(hr))
+				{
+					ERRORWINDOW_GLOBAL("Failed to set exclusive fullscreen mode");
+				}
+				refreshBufferSize();
+				graphics_core::suku_drawing_bind_buffer();
+			}
+			else if (!isExclusiveFullscreen_ && currentState == TRUE)
+			{
+				graphics_core::suku_drawing_unbind_buffer();
+				HRESULT hr = pSwapChain_->SetFullscreenState(FALSE, nullptr);
+				if (FAILED(hr))
+				{
+					ERRORWINDOW_GLOBAL("Failed to set exclusive fullscreen mode");
+				}
+				refreshBufferSize();
+				graphics_core::suku_drawing_bind_buffer();
+			}
+		}
+
+		void refreshBufferSize()
+		{
+			HRESULT hr = pSwapChain_->ResizeBuffers(2,
+				0, 0,
+				DXGI_FORMAT_UNKNOWN,
+				NULL
+			);
+			if (FAILED(hr))
+			{
+				ERRORWINDOW_GLOBAL("Failed to resize buffers");
+			}
 		}
 	}
 }

@@ -22,6 +22,8 @@ namespace suku
 		void suku_d2d_preinit(ComPtr<ID2D1Factory1>* ppD2DFactory);
 		void suku_drawing_postinit(HWND _hWnd);
 		void suku_drawing_uninit();
+		void suku_drawing_bind_buffer();
+		void suku_drawing_unbind_buffer();
 
 		void setPaintingTransform(Transform _transform);
 		ComPtr<ID2D1SolidColorBrush> createSolidColorBrush(Color _color);

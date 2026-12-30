@@ -83,9 +83,24 @@ namespace suku
 				return;
 			}
 
+			suku_drawing_bind_buffer();
+		}
+
+		void suku_drawing_uninit()
+		{
+			if (pD2DContext)
+			{
+				pD2DContext->SetTarget(nullptr);
+				pD2DContext.Reset();
+			}
+			if (pD2DDevice) pD2DDevice.Reset();
+		}
+
+		void suku_drawing_bind_buffer()
+		{			
 			// Set D2D Device Context Target
 			ComPtr<IDXGISurface> dxgiBackBuffer;
-			hr = graphics_core::getSwapChain()->GetBuffer(0, IID_PPV_ARGS(&dxgiBackBuffer));
+			HRESULT hr = graphics_core::getSwapChain()->GetBuffer(0, IID_PPV_ARGS(&dxgiBackBuffer));
 			if (FAILED(hr))
 			{
 				ERRORWINDOW_GLOBAL("Failed to create dxgiBackBuffer");
@@ -111,14 +126,10 @@ namespace suku
 			pD2DContext->SetTarget(pScreenTargetBitmap.Get());
 		}
 
-		void suku_drawing_uninit()
+		void suku_drawing_unbind_buffer()
 		{
-			if (pD2DContext)
-			{
-				pD2DContext->SetTarget(nullptr);
-				pD2DContext.Reset();
-			}
-			if (pD2DDevice) pD2DDevice.Reset();
+			pD2DContext->SetTarget(nullptr);
+			pScreenTargetBitmap.Reset();
 		}
 
 		void setPaintingTransform(Transform _transform)
@@ -354,9 +365,19 @@ namespace suku
 
 		void endDrawGlobal()
 		{
-			pD2DContext->EndDraw();
+			HRESULT hr;
+			hr = pD2DContext->EndDraw();
+			if (FAILED(hr))
+			{
+				ERRORWINDOW_GLOBAL("Failed to end drawing on D2D context");
+			}
 			pD2DContext->SetTarget(nullptr);
-			graphics_core::getSwapChain()->Present(1, 0);
+			hr = graphics_core::getSwapChain()->Present(1, 0);
+			if (FAILED(hr))
+			{
+				ERRORWINDOW_GLOBAL("Failed to present swap chain");
+			}
+			graphics_core::refreshExclusiveFullscreenState();
 		}
 
 		void clearScreen()

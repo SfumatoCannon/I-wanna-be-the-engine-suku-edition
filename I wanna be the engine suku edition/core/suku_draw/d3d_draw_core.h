@@ -22,6 +22,10 @@ namespace suku
 		void suku_d3d_uninit(ComPtr<ID3D11Device>& _pD3DDevice,
 			ComPtr<ID3D11DeviceContext>& _pD3DDeviceContext);
 
+		void setExclusiveFullscreenMode(bool _isExclusiveFullscreen);
+		void refreshExclusiveFullscreenState();
+		void refreshBufferSize();
+
 		class D3DFactoryGlobal
 		{
 		public:

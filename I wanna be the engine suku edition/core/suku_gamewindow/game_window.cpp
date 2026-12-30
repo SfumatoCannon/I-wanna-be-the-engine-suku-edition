@@ -93,11 +93,12 @@ namespace suku
 		DWORD dwStyle = GetWindowLong(hWnd, GWL_STYLE);
 		if (_mode == FullscreenMode::Borderless)
 		{
+			graphics_core::setExclusiveFullscreenMode(false);
 			MONITORINFO mi = { sizeof(mi) };
 			if (GetWindowPlacement(hWnd, &previousWindowPlacement_)
 				&& GetMonitorInfo(MonitorFromWindow(hWnd, MONITOR_DEFAULTTOPRIMARY), &mi))
 			{
-				SetWindowLong(hWnd, GWL_STYLE, dwStyle & ~WS_OVERLAPPEDWINDOW);
+				SetWindowLong(hWnd, GWL_STYLE, dwStyle & ~(WS_OVERLAPPEDWINDOW | WS_MAXIMIZE));
 				SetWindowPos(hWnd, HWND_TOP,
 					mi.rcMonitor.left, mi.rcMonitor.top,
 					mi.rcMonitor.right - mi.rcMonitor.left,
@@ -107,9 +108,22 @@ namespace suku
 		}
 		else if (_mode == FullscreenMode::Exclusive)
 		{
+			MONITORINFO mi = { sizeof(mi) };
+			if (GetWindowPlacement(hWnd, &previousWindowPlacement_)
+				&& GetMonitorInfo(MonitorFromWindow(hWnd, MONITOR_DEFAULTTOPRIMARY), &mi))
+			{
+				SetWindowLong(hWnd, GWL_STYLE, dwStyle & ~(WS_OVERLAPPEDWINDOW | WS_MAXIMIZE));
+				SetWindowPos(hWnd, HWND_TOP,
+					mi.rcMonitor.left, mi.rcMonitor.top,
+					mi.rcMonitor.right - mi.rcMonitor.left,
+					mi.rcMonitor.bottom - mi.rcMonitor.top,
+					SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+			}
+			graphics_core::setExclusiveFullscreenMode(true);
 		}
 		else if (_mode == FullscreenMode::None)
 		{
+			graphics_core::setExclusiveFullscreenMode(false);
 			SetWindowLong(hWnd, GWL_STYLE, dwStyle | WS_OVERLAPPEDWINDOW);
 			SetWindowPlacement(hWnd, &previousWindowPlacement_);
 			SetWindowPos(hWnd, NULL, 0, 0, 0, 0,
