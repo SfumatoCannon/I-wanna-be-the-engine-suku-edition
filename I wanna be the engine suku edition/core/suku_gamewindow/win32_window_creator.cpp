@@ -49,7 +49,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	GameWindow::defaultDisplayHeight = static_cast<UINT>(GameWindow::getLogicalHeight() * scale);
 
 	int windowWidth, windowHeight;
-	if (config::GameWindowConfig::windowWidth.value() == -1 || config::GameWindowConfig::windowHeight.value() == -1)
+	if (config::GameWindowConfig::windowWidth.value() <= 0 || config::GameWindowConfig::windowHeight.value() <= 0)
 	{
 		RECT rc = { 0, 0,
 			static_cast<LONG>(suku::GameWindow::defaultDisplayWidth),

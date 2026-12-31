@@ -89,47 +89,49 @@ namespace suku
 	{
 		if (fullscreenMode_ == _mode)
 			return;
-		fullscreenMode_ = _mode;
 		DWORD dwStyle = GetWindowLong(hWnd, GWL_STYLE);
 		if (_mode == FullscreenMode::Borderless)
 		{
-			graphics_core::setExclusiveFullscreenMode(false);
-			MONITORINFO mi = { sizeof(mi) };
-			if (GetWindowPlacement(hWnd, &previousWindowPlacement_)
-				&& GetMonitorInfo(MonitorFromWindow(hWnd, MONITOR_DEFAULTTOPRIMARY), &mi))
+			if (fullscreenMode_ == FullscreenMode::None)
 			{
-				SetWindowLong(hWnd, GWL_STYLE, dwStyle & ~(WS_OVERLAPPEDWINDOW | WS_MAXIMIZE));
-				SetWindowPos(hWnd, HWND_TOP,
-					mi.rcMonitor.left, mi.rcMonitor.top,
-					mi.rcMonitor.right - mi.rcMonitor.left,
-					mi.rcMonitor.bottom - mi.rcMonitor.top,
-					SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+				MONITORINFO mi = { sizeof(mi) };
+				if (GetWindowPlacement(hWnd, &previousWindowPlacement_)
+					&& GetMonitorInfo(MonitorFromWindow(hWnd, MONITOR_DEFAULTTOPRIMARY), &mi))
+				{
+					SetWindowLong(hWnd, GWL_STYLE, dwStyle & ~(WS_OVERLAPPEDWINDOW | WS_MAXIMIZE));
+					SetWindowPos(hWnd, HWND_TOP,
+						mi.rcMonitor.left, mi.rcMonitor.top,
+						mi.rcMonitor.right - mi.rcMonitor.left,
+						mi.rcMonitor.bottom - mi.rcMonitor.top,
+						SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+				}
+			}
+			else
+			{
+				graphics_core::setExclusiveFullscreenMode(false);
 			}
 		}
 		else if (_mode == FullscreenMode::Exclusive)
 		{
-			MONITORINFO mi = { sizeof(mi) };
-			if (GetWindowPlacement(hWnd, &previousWindowPlacement_)
-				&& GetMonitorInfo(MonitorFromWindow(hWnd, MONITOR_DEFAULTTOPRIMARY), &mi))
+			if (fullscreenMode_ == FullscreenMode::None)
 			{
-				SetWindowLong(hWnd, GWL_STYLE, dwStyle & ~(WS_OVERLAPPEDWINDOW | WS_MAXIMIZE));
-				SetWindowPos(hWnd, HWND_TOP,
-					mi.rcMonitor.left, mi.rcMonitor.top,
-					mi.rcMonitor.right - mi.rcMonitor.left,
-					mi.rcMonitor.bottom - mi.rcMonitor.top,
-					SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+				GetWindowPlacement(hWnd, &previousWindowPlacement_);
 			}
 			graphics_core::setExclusiveFullscreenMode(true);
 		}
 		else if (_mode == FullscreenMode::None)
 		{
-			graphics_core::setExclusiveFullscreenMode(false);
-			SetWindowLong(hWnd, GWL_STYLE, dwStyle | WS_OVERLAPPEDWINDOW);
-			SetWindowPlacement(hWnd, &previousWindowPlacement_);
-			SetWindowPos(hWnd, NULL, 0, 0, 0, 0,
-				SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER |
-				SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
+			if (fullscreenMode_ != FullscreenMode::Exclusive)
+			{
+				restorePlacement();
+			}
+			else
+			{
+				// delay the placement restore until exclusive fullscreen is actually exited
+				graphics_core::setExclusiveFullscreenMode(false);
+			}
 		}
+		fullscreenMode_ = _mode;
 	}
 
 	void GameWindow::refreshSizeInfo()
@@ -152,6 +154,16 @@ namespace suku
 		x_ = _posX;
 		y_ = _posY;
 		positionUpdateTag_ = false;
+	}
+
+	void GameWindow::restorePlacement()
+	{
+		DWORD dwStyle = GetWindowLong(hWnd, GWL_STYLE);
+		SetWindowLong(hWnd, GWL_STYLE, dwStyle | WS_OVERLAPPEDWINDOW);
+		SetWindowPlacement(hWnd, &previousWindowPlacement_);
+		SetWindowPos(hWnd, NULL, 0, 0, 0, 0,
+			SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER |
+			SWP_NOOWNERZORDER | SWP_FRAMECHANGED);
 	}
 
 	void GameWindow::onMinimize()

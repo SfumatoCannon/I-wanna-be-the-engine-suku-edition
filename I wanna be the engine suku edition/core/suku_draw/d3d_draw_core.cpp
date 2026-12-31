@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "d3d_draw_core.h"
 #include "draw_core.h"
+#include <suku_gamewindow/game_window.h>
 #include <suku_foundation/includes.h>
 
 namespace
@@ -171,6 +172,10 @@ namespace suku
 				}
 				refreshBufferSize();
 				graphics_core::suku_drawing_bind_buffer();
+				if (GameWindow::getFullscreenMode() == GameWindow::FullscreenMode::None)
+				{
+					GameWindow::restorePlacement();
+				}
 			}
 		}
 
