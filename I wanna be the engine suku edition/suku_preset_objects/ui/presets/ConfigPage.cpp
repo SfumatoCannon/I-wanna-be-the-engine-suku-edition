@@ -14,12 +14,17 @@ namespace suku
 		using namespace suku::config;
 
 		make({ GameLoopConfig::isVSyncOn, "Vsync" }, "vsync")
-			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
+			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); })
+			->addMapping("true", "On")
+			->addMapping("false", "Off");
 
 		make({ GameLoopConfig::vsyncFrameRate, "Vsync Frame Rate",
 			"When Vsync is enabled, this sets how many times rendering runs between two logic frames. For example, if set to 2, the game performs two draw calls per frame interval, resulting in an actual frame rate of 50 * 2 = 100 fps. Setting it to 1 uses standard rendering behavior."
 			}, "vsync-frame-rate")
-			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); });
+			->onValueChanged([]() { GeneralGameLoopController::requestRestart(); })
+			->addMapping("1", "1x")
+			->addMapping("2", "2x (recommended)")
+			->addMapping("3", "3x");
 
 		make({ GameLoopConfig::renderFPS, "Max Render FPS",
 			"Sets the maximum frames per second for rendering. (Needs Vsync off)"
@@ -38,7 +43,11 @@ namespace suku
 		make({ config::PaintLayerConfig::layerScaler, "Layer Scaler",
 			"Sets the scaling factor for the internal rendering layer. Increasing this value can improve rendering quality at the cost of memory usage."
 			}, "layer-scaler")
-			->onValueChanged([]() { Room* r = RoomPool::getNowRoom(); if (r) r->getDisplayLayer().refreshScaler(); });
+			->onValueChanged([]() { Room* r = RoomPool::getNowRoom(); if (r) r->getDisplayLayer().refreshScaler(); })
+			->addMapping("1", "1x")
+			->addMapping("2", "2x (recommended)")
+			->addMapping("3", "3x")
+			->addMapping("4", "4x");
 
 		unfocus();
 	}

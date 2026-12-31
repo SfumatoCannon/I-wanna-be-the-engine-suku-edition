@@ -51,3 +51,15 @@ namespace suku
 	std::wstring getWideString(const char* _multiByteString);
 	std::string getMultiByteString(const wchar_t* _wideString);
 }
+
+namespace std
+{
+	template<>
+	struct hash<suku::String>
+	{
+		size_t operator()(const suku::String& str) const noexcept
+		{
+			return hash<std::wstring>{}(str.wstr());
+		}
+	};
+}

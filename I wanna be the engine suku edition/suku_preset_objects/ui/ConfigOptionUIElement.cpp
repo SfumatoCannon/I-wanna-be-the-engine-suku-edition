@@ -46,13 +46,21 @@ namespace suku
 		areaShape_.paint(x, y, getTransform());
 
 		// label text
-		labelText_.style.setBrush(Color(255, 255, 255));
 		labelText_.content = label_;
 		labelText_.paint(x + 16, y + 8, getWidth() - 32, originalHeight_ - 16);
 
 		// value text
-		valueText_.style.setBrush(Color(255, 255, 255));
-		valueText_.content = pBindedConfig_->getValueString();
+		String rawValueString = pBindedConfig_->getValueString();
+		auto iter = displayMapping_.find(rawValueString);
+		if (iter != displayMapping_.end())
+		{
+			valueText_.content = iter->second;
+		}
+		else
+		{
+			valueText_.content = rawValueString;
+		}
+
 		valueText_.paint(x + 16, y + 8, getWidth() - 32, originalHeight_ - 16);
 
 		if (hasInfo_ && isFocused())
