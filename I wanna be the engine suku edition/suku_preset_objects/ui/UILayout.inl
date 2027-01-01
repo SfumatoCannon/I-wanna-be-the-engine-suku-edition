@@ -123,6 +123,20 @@ namespace suku
 
 	template<typename T>
 		requires std::is_base_of_v<UIElement, T>
+	inline int UILayoutVertical<T>::getElementIndex(const std::string& _name) const
+	{
+		auto iter = subElementsNameMap_.find(_name);
+		if (iter != subElementsNameMap_.end())
+		{
+			size_t index = iter->second;
+			if (index < subElements_.size())
+				return static_cast<int>(index);
+		}
+		return -1;
+	}
+
+	template<typename T>
+		requires std::is_base_of_v<UIElement, T>
 	inline void UILayoutVertical<T>::setLayoutVisible(bool _visible)
 	{
 		for (auto& element : subElements_)
@@ -174,12 +188,23 @@ namespace suku
 		bool flag = false;
 		if (selectedElementIndex_ == _index)
 		{
-			for (int i = 1; i < max(selectedElementIndex_ + 1, size - selectedElementIndex_); i++)
+			for (int i = 1; ; i++)
 			{
 				if (selectedElementIndex_ + i < size && this->subElements_[selectedElementIndex_ + i]->isLocked() == false)
 				{
-					selectedElementIndex_ = selectedElementIndex_ + i;
+					selectedElementIndex_ = static_cast<int>(selectedElementIndex_) + i;
 					flag = true;
+					break;
+				}
+				if (selectedElementIndex_ - i >= 0 && this->subElements_[selectedElementIndex_ - i]->isLocked() == false)
+				{
+					selectedElementIndex_ = static_cast<int>(selectedElementIndex_) - i;
+					flag = true;
+					break;
+				}
+
+				if (selectedElementIndex_ + i >= size && selectedElementIndex_ - i < 0)
+				{
 					break;
 				}
 			}
@@ -204,7 +229,7 @@ namespace suku
 		this->subElements_[_index]->unlock();
 		if (selectedElementIndex_ == -1)
 		{
-			selectedElementIndex_ = _index;
+			selectedElementIndex_ = static_cast<int>(_index);
 		}
 	}
 

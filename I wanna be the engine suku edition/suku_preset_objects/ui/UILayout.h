@@ -33,6 +33,7 @@ namespace suku
 			T* getSubElement(const std::string& _name) const { return getElement(_name); }
 			T* operator[](size_t _index) const { return getElement(_index); }
 			T* operator[](const std::string& _name) const { return getElement(_name); }
+		int getElementIndex(const std::string& _name) const; // -1 -> not found
 
 		void setLayoutVisible(bool _visible);
 
@@ -60,9 +61,9 @@ namespace suku
 		int getSelectedElementIndex() const { return selectedElementIndex_; }
 
 		void lockElement(size_t _index);
-		void lockElement(const std::string& _name) { auto element = this->getElement(_name); if (element) element->lock(); }
+		void lockElement(const std::string& _name) { int elementId = this->getElementIndex(_name); if (elementId >= 0) lockElement(elementId); }
 		void unlockElement(size_t _index);
-		void unlockElement(const std::string& _name) { auto element = this->getElement(_name); if (element) element->unlock(); }
+		void unlockElement(const std::string& _name) { int elementId = this->getElementIndex(_name); if (elementId >= 0) unlockElement(elementId); }
 
 		// Implement IFocusable interface
 		virtual void onFocus() override;

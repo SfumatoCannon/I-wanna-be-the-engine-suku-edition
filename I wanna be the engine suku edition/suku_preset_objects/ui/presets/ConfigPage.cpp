@@ -81,6 +81,7 @@ namespace suku
 	void ConfigPage::onUpdate()
 	{
 		refreshSubElementLockState();
+
 		UILayoutVerticalSelectable<ConfigOptionUIElement>::onUpdate();
 		if (!isFocused())
 			return;
